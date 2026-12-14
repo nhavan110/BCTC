@@ -49,6 +49,7 @@ Chạy:
     python merge_financials.py HPG,TCB,FPT,PNJ            # nhiều mã, period=year
     python merge_financials.py HPG,TCB,FPT,PNJ quarter     # nhiều mã, period=quarter
     python merge_financials.py HPG,TCB,FPT,PNJ both        # nhiều mã, cả năm và quý
+    python merge_financials.py "" auto                     # tự đọc thư mục financials/<MÃ>/ để biết gộp năm/quý
 """
 
 import difflib
@@ -496,7 +497,7 @@ def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
 
 
 def main():
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1].strip():
         symbols = [s.strip().upper() for s in sys.argv[1].split(",") if s.strip()]
     else:
         # Mặc định: gộp tất cả các mã đang có sẵn trong financials/
@@ -514,13 +515,13 @@ def main():
         print(f"Không tìm thấy mã nào trong '{FINANCIALS_DIR}/'.")
         sys.exit(1)
 
-    period_arg = sys.argv[2].strip().lower() if len(sys.argv) > 2 else "year"
-    if period_arg == "both":
+    period_arg = sys.argv[2].strip().lower() if len(sys.argv) > 2 else "auto"
+    if period_arg in ("both", "auto"):
         periods = ["year", "quarter"]
     elif period_arg in PERIOD_FILE_SUFFIX:
         periods = [period_arg]
     else:
-        print(f"Tham số period không hợp lệ: '{period_arg}'. Chỉ chấp nhận 'year', 'quarter' hoặc 'both'.")
+        print(f"Tham số period không hợp lệ: '{period_arg}'. Chỉ chấp nhận 'year', 'quarter', 'both' hoặc 'auto'.")
         sys.exit(1)
 
     all_changed = []
@@ -532,6 +533,17 @@ def main():
         failed_symbols = []
         report = {}
         for symbol in symbols:
+            if period_arg == "auto":
+                sym_dir = os.path.join(FINANCIALS_DIR, symbol)
+                xlsx_exists = os.path.exists(os.path.join(sym_dir, f"{symbol}{file_suffix}.xlsx"))
+                csv_exists = any(
+                    os.path.exists(os.path.join(sym_dir, f"{symbol}{file_suffix}_{s}.csv"))
+                    for s in STATEMENT_SHEETS.values()
+                )
+                if not xlsx_exists and not (period == "year" and csv_exists):
+                    continue
+                if not csv_exists:
+                    continue
             print(f"\n=== Mã {symbol} ({period}) ===")
             try:
                 status = process_symbol(symbol, report, file_suffix)

@@ -11,6 +11,7 @@ Chạy:
     python fetch_full_financials.py HPG,TCB,FPT,PNJ           # nhiều mã, period=year
     python fetch_full_financials.py HPG,TCB,FPT,PNJ quarter   # nhiều mã, period=quarter
     python fetch_full_financials.py HPG,TCB,FPT,PNJ both      # lấy cả năm và quý trong 1 lần gọi API
+    python fetch_full_financials.py "" auto                  # tự đọc thư mục financials/<MÃ>/ để biết có năm/quý hay không
 """
 
 import csv
@@ -226,23 +227,34 @@ def _resolve_symbols() -> list:
     return DEFAULT_SYMBOLS
 
 
+def _periods_for_symbol(symbol: str, period_arg: str) -> list:
+    if period_arg == "both":
+        return ["year", "quarter"]
+    if period_arg == "auto":
+        sym_dir = os.path.join(OUTPUT_DIR, symbol)
+        periods = []
+        if os.path.exists(os.path.join(sym_dir, f"{symbol}.xlsx")):
+            periods.append("year")
+        if os.path.exists(os.path.join(sym_dir, f"{symbol}_Q.xlsx")):
+            periods.append("quarter")
+        return periods or ["year"]
+    return [period_arg]
+
+
 def main():
     symbols = _resolve_symbols()
 
-    period_arg = sys.argv[2].strip().lower() if len(sys.argv) > 2 else "year"
-    if period_arg == "both":
-        periods = ["year", "quarter"]
-    elif period_arg in PERIOD_FILE_SUFFIX:
-        periods = [period_arg]
-    else:
-        print(f"Tham số period không hợp lệ: '{period_arg}'. Chỉ chấp nhận 'year', 'quarter' hoặc 'both'.")
+    period_arg = sys.argv[2].strip().lower() if len(sys.argv) > 2 else "auto"
+    if period_arg not in ("year", "quarter", "both", "auto"):
+        print(f"Tham số period không hợp lệ: '{period_arg}'. Chỉ chấp nhận 'year', 'quarter', 'both' hoặc 'auto'.")
         sys.exit(1)
 
     statement_forms = _load_statement_forms(STATEMENT_FORMS_PATH)
     any_success = False
 
     for symbol in symbols:
-        print(f"\n=== Mã {symbol} ({period_arg}) ===")
+        periods = _periods_for_symbol(symbol, period_arg)
+        print(f"\n=== Mã {symbol} ({', '.join(periods)}) ===")
         out_dir = os.path.join(OUTPUT_DIR, symbol)
         os.makedirs(out_dir, exist_ok=True)
 

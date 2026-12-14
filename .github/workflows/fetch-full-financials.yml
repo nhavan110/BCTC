@@ -5,11 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       symbols:
-        description: "Mã chứng khoán, cách nhau bởi dấu phẩy (vd HPG,TCB,FPT)"
+        description: "Mã chứng khoán, cách nhau bởi dấu phẩy (để trống = tự động đọc tất cả thư mục trong financials/)"
         required: false
-        default: "HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX"
+        default: ""
       fetch_quarter:
-        description: "Có lấy thêm dữ liệu theo QUÝ không (tạo/cập nhật <MÃ>_Q.xlsx)"
+        description: "Có cập nhật dữ liệu theo QUÝ cho các mã có file <MÃ>_Q.xlsx không"
         type: boolean
         required: false
         default: true
@@ -39,18 +39,18 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Tải file Excel "chuẩn" (năm + quý, đã có sheet chỉ số tự tạo) từ Google Drive về
-        run: python gdrive_download.py
+        run: python gdrive_download.py "${{ github.event.inputs.symbols }}"
 
-      - name: Fetch BCTC trực tiếp từ Vietcap IQ (năm${{ github.event.inputs.fetch_quarter != 'false' && ' + quý' || '' }})
+      - name: Fetch BCTC trực tiếp từ Vietcap IQ (tự nhận diện năm / quý theo thư mục)
         run: |
-          PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'both' || 'year' }}"
-          python fetch_full_financials.py "${{ github.event.inputs.symbols || 'HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX' }}" "$PERIOD"
+          PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'auto' || 'year' }}"
+          python fetch_full_financials.py "${{ github.event.inputs.symbols }}" "$PERIOD"
 
       - name: Merge CSV -> Excel (giữ lịch sử nhiều năm/quý & giữ nguyên sheet chi_so_tai_chinh)
         id: merge
         run: |
-          PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'both' || 'year' }}"
-          python merge_financials.py "${{ github.event.inputs.symbols || 'HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX' }}" "$PERIOD"
+          PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'auto' || 'year' }}"
+          python merge_financials.py "${{ github.event.inputs.symbols }}" "$PERIOD"
 
       - name: Xoá CSV tạm (chỉ giữ lại file Excel)
         run: find financials -name "*.csv" -delete
