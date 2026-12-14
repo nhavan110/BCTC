@@ -409,6 +409,7 @@ def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
     existing_sheets = {}
     if os.path.exists(out_path):
         try:
+            print(f"  [1/3] Đọc dữ liệu cũ từ {out_path} ({os.path.getsize(out_path):,} bytes)...")
             existing_sheets = _read_existing_sheets(
                 out_path, list(STATEMENT_SHEETS.keys()))
         except Exception as e:
@@ -455,6 +456,7 @@ def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
         wb = None
         if os.path.exists(out_path):
             try:
+                print(f"  [2/3] Mở workbook cũ {out_path} bằng openpyxl...")
                 wb = openpyxl.load_workbook(out_path)
             except Exception as e:
                 print(f"  CẢNH BÁO: không mở được workbook cũ {out_path} bằng openpyxl "
