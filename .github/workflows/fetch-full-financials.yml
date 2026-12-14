@@ -18,6 +18,7 @@ permissions:
   contents: write
 
 env:
+  PYTHONUNBUFFERED: "1"
   # Dùng cho gdrive_download.py / gdrive_upload.py (đồng bộ Google Drive).
   GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
   GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}

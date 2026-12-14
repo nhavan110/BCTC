@@ -360,13 +360,30 @@ def _read_existing_sheets(out_path: str, sheet_names: list) -> dict:
             if name not in wb.sheetnames:
                 continue
             ws = wb[name]
-            rows = list(ws.iter_rows(values_only=True))
-            if not rows:
+            row_iter = ws.iter_rows(values_only=True)
+            first_row = next(row_iter, None)
+            if not first_row:
                 continue
-            headers = [str(c) if c is not None else "" for c in rows[0]]
-            df = pd.DataFrame(rows[1:], columns=headers)
-            if "item" in df.columns:
-                df = df[df["item"].notna()].reset_index(drop=True)
+            # Chỉ lấy tới cột tiêu đề cuối cùng khác rỗng (tránh đọc 16384 cột XFD)
+            last_col = 0
+            for idx, val in enumerate(first_row, 1):
+                if val is not None and str(val).strip() != "":
+                    last_col = idx
+            if last_col == 0:
+                continue
+            headers = [str(c) if c is not None else "" for c in first_row[:last_col]]
+            data_rows = []
+            empty_streak = 0
+            for row in row_iter:
+                sliced = row[:last_col]
+                if sliced[0] is None or str(sliced[0]).strip() == "":
+                    empty_streak += 1
+                    if empty_streak >= 20:
+                        break
+                    continue
+                empty_streak = 0
+                data_rows.append(sliced)
+            df = pd.DataFrame(data_rows, columns=headers)
             result[name] = df
     finally:
         wb.close()
