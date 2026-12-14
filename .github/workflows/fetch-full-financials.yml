@@ -8,14 +8,16 @@ on:
         description: "Mã chứng khoán, cách nhau bởi dấu phẩy (vd HPG,TCB,FPT)"
         required: false
         default: "HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX"
+      fetch_quarter:
+        description: "Có lấy thêm dữ liệu theo QUÝ không (tạo/cập nhật <MÃ>_Q.xlsx)"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
 
 env:
-  # API key được lưu trong GitHub Settings > Secrets and variables > Actions.
-  # Không ghi key trực tiếp vào workflow.
-  VNSTOCK_API_KEY: ${{ secrets.VNSTOCK_API_KEY }}
   # Dùng cho gdrive_download.py / gdrive_upload.py (đồng bộ Google Drive).
   GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
   GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
@@ -36,29 +38,24 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # `vnstock` và `vnai` đang bị PyPI "quarantined" -> cài workaround (giống repo P).
-      - name: Install vnai stub (PyPI quarantine workaround)
-        run: pip install ./vendor/vnai_stub
-
-      - name: Install vnstock from GitHub (PyPI quarantine workaround)
-        run: pip install --no-deps git+https://github.com/thinh-vu/vnstock.git@v4.0.4
-
-      - name: Tải file Excel "chuẩn" (đã có sheet chỉ số tự tạo) từ Google Drive về
+      - name: Tải file Excel "chuẩn" (năm + quý, đã có sheet chỉ số tự tạo) từ Google Drive về
         run: python gdrive_download.py
 
-      - name: Run fetch script
-        run: python fetch_full_financials.py "${{ github.event.inputs.symbols || 'HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX' }}"
+      - name: Fetch BCTC trực tiếp từ Vietcap IQ (năm${{ github.event.inputs.fetch_quarter != 'false' && ' + quý' || '' }})
+        run: |
+          PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'both' || 'year' }}"
+          python fetch_full_financials.py "${{ github.event.inputs.symbols || 'HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX' }}" "$PERIOD"
 
-      # Script ghi `changed=<các mã có dữ liệu mới>` vào $GITHUB_OUTPUT và
-      # cảnh báo khoản mục không khớp tên vào tab Summary của run.
-      - name: Merge CSV -> Excel (3 sheet/mã, giữ lại lịch sử nhiều năm)
+      - name: Merge CSV -> Excel (giữ lịch sử nhiều năm/quý & giữ nguyên sheet chi_so_tai_chinh)
         id: merge
-        run: python merge_financials.py "${{ github.event.inputs.symbols || 'HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX' }}"
+        run: |
+          PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'both' || 'year' }}"
+          python merge_financials.py "${{ github.event.inputs.symbols || 'HPG,TCB,FPT,PNJ,MWG,FRT,MBB,TCX' }}" "$PERIOD"
 
       - name: Xoá CSV tạm (chỉ giữ lại file Excel)
         run: find financials -name "*.csv" -delete
 
-      - name: Đẩy file Excel đã cập nhật lên lại Google Drive (chỉ các mã có thay đổi)
+      - name: Đẩy các file Excel có thay đổi lên lại Google Drive
         if: steps.merge.outputs.changed != ''
         run: python gdrive_upload.py "${{ steps.merge.outputs.changed }}"
 

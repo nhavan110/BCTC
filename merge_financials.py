@@ -8,42 +8,54 @@ về vài năm gần nhất mỗi lần fetch):
     - Dữ liệu mới được đối chiếu với dữ liệu cũ đã có trong file Excel theo
       cột "item" (tên khoản mục). Khi so khớp, KHÔNG phân biệt hoa/thường và
       bỏ qua khoảng trắng thừa; mọi khác biệt khác đều coi là KHÔNG khớp.
-    - Nếu "item" KHỚP với 1 dòng đã có -> merge các cột năm mới vào dòng đó
-      (đè giá trị nếu năm đã tồn tại, thêm cột nếu là năm mới). Giá trị mới
-      rỗng (NaN) không đè lên số cũ.
-    - Nếu "item" KHÔNG KHỚP -> KHÔNG đụng tới khối dữ liệu cũ (cột A + các
-      cột năm). Toàn bộ các khoản mục không khớp của lần chạy đó được ghi
-      thành 1 KHỐI CỘT MỚI ở NGOÀI CÙNG BÊN PHẢI của sheet: 1 cột tên khoản
-      mục mới (tiêu đề "item_khong_khop_N") + các cột năm của chính các khoản
-      mục đó, cách khối trước 1 cột trống. Script in cảnh báo (hiện thành
-      annotation trên GitHub Actions + tab Summary) kèm vị trí cột và gợi ý
-      "có thể là đổi tên của ..." để đối chiếu thủ công.
-    - Lần chạy sau, khoản mục từng bị ghi sang khối bên phải mà xuất hiện lại
-      sẽ được ghép vào đúng dòng của khối đó (không tạo khối mới nữa).
+    - Nếu "item" KHỚP với 1 dòng đã có -> merge các cột kỳ mới vào dòng đó
+      (đè giá trị nếu kỳ đã tồn tại, thêm cột nếu là kỳ mới) -> qua nhiều
+      lần chạy sẽ tích luỹ dữ liệu nhiều năm/quý. Giá trị mới rỗng (NaN)
+      không đè lên số cũ.
+    - Nếu "item" KHÔNG KHỚP -> thêm nguyên dòng đó từ dữ liệu mới thành 1
+      dòng MỚI ở CUỐI sheet (không chèn giữa để không làm lệch địa chỉ ô mà
+      các sheet công thức tự tạo đang tham chiếu). Dòng cũ giữ nguyên. Script
+      in cảnh báo kèm gợi ý "có thể là đổi tên của ..." để đối chiếu thủ công.
     - Tên khoản mục trùng nhau trong cùng 1 báo cáo được ghép theo thứ tự
       xuất hiện (dòng trùng thứ n bên mới ghép với dòng trùng thứ n bên cũ).
     - Nếu file Excel chưa tồn tại (lần chạy đầu tiên) -> dùng toàn bộ CSV
       hiện tại làm dữ liệu nền ban đầu.
 
 Chỉ ghi lại file Excel của 1 mã khi dữ liệu thực sự thay đổi. Mã không có gì
-mới thì file giữ nguyên và không cần upload lên Google Drive. Danh sách mã có
-thay đổi được ghi vào $GITHUB_OUTPUT (changed=HPG,TCB) để workflow quyết định
-có upload hay không; cảnh báo/tóm tắt ghi vào $GITHUB_STEP_SUMMARY.
+mới thì file giữ nguyên và không cần upload lên Google Drive. Danh sách file
+có thay đổi được ghi vào $GITHUB_OUTPUT (changed=HPG.xlsx,TCB.xlsx hoặc
+changed=HPG_Q.xlsx,... với period=quarter) để workflow quyết định có upload
+hay không; cảnh báo/tóm tắt ghi vào $GITHUB_STEP_SUMMARY.
 
 Nếu file Excel đã có thêm sheet khác (vd "chi_so_tai_chinh" tự thêm sau
-này), sheet đó được giữ nguyên, không bị đụng tới.
+này, có thể chứa công thức link tới workbook khác), sheet đó được giữ
+nguyên 100%, không bị đụng tới: cách làm là MỞ THẲNG workbook cũ bằng
+openpyxl rồi chỉ xoá/ghi lại đúng 3 sheet báo cáo TRONG CHÍNH workbook đó,
+không tạo workbook mới rồi chép nội dung các sheet khác sang (cách chép
+thủ công từng phần dễ bỏ sót các thứ nằm ở cấp WORKBOOK chứ không phải cấp
+sheet - ví dụ external links khi 1 công thức tham chiếu sang file Excel
+khác - làm Excel báo lỗi "unreadable content" dù openpyxl vẫn đọc được).
+
+Hỗ trợ cả 2 kỳ báo cáo, chạy độc lập, ra 2 file Excel riêng biệt cho mỗi mã:
+    - period=year (mặc định)  -> đọc CSV "<MÃ>_<report>.csv"      -> ghi "<MÃ>.xlsx"
+    - period=quarter          -> đọc CSV "<MÃ>_Q_<report>.csv"    -> ghi "<MÃ>_Q.xlsx"
+Cách merge dữ liệu qua thời gian (theo cột "item") áp dụng như nhau cho cả
+2 kỳ; với period=quarter, tên cột kỳ có dạng "2024-Q1", "2024-Q2"... (sắp
+xếp tăng dần đúng thứ tự thời gian nhờ định dạng chuỗi cố định độ dài).
 
 Chạy:
-    python merge_financials.py                    # gộp tất cả mã có trong financials/
-    python merge_financials.py HPG                 # 1 mã
-    python merge_financials.py HPG,TCB,FPT,PNJ      # nhiều mã, cách nhau dấu phẩy
+    python merge_financials.py                          # gộp tất cả mã, period=year
+    python merge_financials.py HPG                       # 1 mã, period=year
+    python merge_financials.py HPG,TCB,FPT,PNJ            # nhiều mã, period=year
+    python merge_financials.py HPG,TCB,FPT,PNJ quarter     # nhiều mã, period=quarter
+    python merge_financials.py HPG,TCB,FPT,PNJ both        # nhiều mã, cả năm và quý
 """
 
-import sys
-import os
-import copy
 import difflib
+import os
 import shutil
+import sys
+import tempfile
 import numpy as np
 import pandas as pd
 import openpyxl
@@ -54,7 +66,6 @@ FINANCIALS_DIR = "financials"
 
 FONT_NAME = "Tahoma"
 HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
-EXTRA_HEADER_FILL = PatternFill("solid", fgColor="C55A11")  # khối khoản mục không khớp
 THIN = Side(style="thin", color="BFBFBF")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 
@@ -67,10 +78,9 @@ STATEMENT_SHEETS = {
 
 DROP_COLUMNS = ["item_en", "item_id"]
 
-# Tiêu đề cột tên khoản mục: khối chính là "item"; các khối không khớp ghi ở
-# bên phải là "item_khong_khop_1", "item_khong_khop_2", ...
-ITEM_PREFIX = "item"
-EXTRA_ITEM_HEADER = "item_khong_khop_{n}"
+# period="year" -> hậu tố rỗng (giữ nguyên hành vi cũ: "<MÃ>_<report>.csv" -> "<MÃ>.xlsx").
+# period="quarter" -> hậu tố "_Q" ("<MÃ>_Q_<report>.csv" -> "<MÃ>_Q.xlsx").
+PERIOD_FILE_SUFFIX = {"year": "", "quarter": "_Q"}
 
 # Số dòng tối đa in ra / ghi vào summary cho mỗi danh sách cảnh báo.
 MAX_LISTED = 30
@@ -82,18 +92,6 @@ def _load_csv(path: str) -> pd.DataFrame:
     if drop_cols:
         df = df.drop(columns=drop_cols)
     return df
-
-
-def _year_label(h) -> str:
-    """Chuẩn hoá tiêu đề cột năm về chuỗi: 2018, 2018.0, '2018' -> '2018'."""
-    s = str(h).strip()
-    try:
-        f = float(s)
-        if f == int(f):
-            return str(int(f))
-    except (TypeError, ValueError):
-        pass
-    return s
 
 
 def _sort_year_columns(cols):
@@ -129,184 +127,89 @@ def _keys_with_occurrence(items):
     return keys
 
 
-def _to_numeric_years(df: pd.DataFrame) -> pd.DataFrame:
-    for c in df.columns:
-        if c != "item":
-            df[c] = pd.to_numeric(df[c], errors="coerce")
-    return df
+def merge_sheet(old_df: pd.DataFrame, new_df: pd.DataFrame):
+    """Merge new_df vào old_df theo cột 'item'. Xem quy tắc ở đầu file.
 
-
-# --------------------------------------------------------------------------
-# Đọc / ghi sheet báo cáo gồm nhiều KHỐI cột (khối chính + các khối bên phải)
-# --------------------------------------------------------------------------
-
-def _read_statement_blocks(path: str, sheet_name: str):
-    """Đọc 1 sheet báo cáo thành danh sách khối [DataFrame, ...].
-
-    Khối 0 = khối chính (cột A 'item' + các cột năm liền sau). Mỗi cột có tiêu
-    đề bắt đầu bằng 'item' (vd 'item_khong_khop_1') mở đầu 1 khối mới; các cột
-    năm liền sau nó (cho đến cột 'item' kế tiếp) thuộc khối đó. Cột trống phân
-    cách giữa các khối bị bỏ qua. Mỗi DataFrame có cột 'item' + các cột năm
-    (tên chuỗi, giá trị số, ô rỗng = NaN). Trả về None nếu không đọc được."""
-    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
-    if sheet_name not in wb.sheetnames:
-        return None
-    rows = list(wb[sheet_name].iter_rows(values_only=True))
-    if not rows:
-        return None
-    header = list(rows[0])
-    starts = [
-        j for j, h in enumerate(header)
-        if h is not None and str(h).strip().lower().startswith(ITEM_PREFIX)
-    ]
-    if not starts or starts[0] != 0:
-        starts = [0] + [s for s in starts if s != 0]
-
-    blocks = []
-    for bi, s in enumerate(starts):
-        end = starts[bi + 1] if bi + 1 < len(starts) else len(header)
-        cols = [j for j in range(s + 1, end)
-                if header[j] is not None and str(header[j]).strip() != ""]
-        data = []
-        for r in rows[1:]:
-            item = r[s] if s < len(r) else None
-            if item is None or str(item).strip() == "":
-                continue
-            data.append([item] + [r[j] if j < len(r) else None for j in cols])
-        df = pd.DataFrame(data, columns=["item"] + [_year_label(header[j]) for j in cols])
-        blocks.append(_to_numeric_years(df))
-    return blocks
-
-
-def _block_layout(blocks):
-    """Vị trí cột (chỉ số bắt đầu 1-based, số cột) của từng khối khi ghi ra
-    Excel; giữa 2 khối có 1 cột trống."""
-    layout = []
-    col = 1
-    for b in blocks:
-        n = b.shape[1]
-        layout.append((col, n))
-        col += n + 1
-    return layout
-
-
-def _block_range_text(blocks, bi) -> str:
-    start, n = _block_layout(blocks)[bi]
-    return f"{get_column_letter(start)}:{get_column_letter(start + n - 1)}"
-
-
-def merge_sheet(old_blocks, new_df: pd.DataFrame):
-    """Merge new_df vào danh sách khối old_blocks. Xem quy tắc ở đầu file.
-
-    Trả về (blocks, info) với info = {
-        "appended": [(tên khoản mục không khớp, gợi ý tên cũ hoặc None)],
-        "orphans":  [tên khoản mục cũ (khối chính) không có trong dữ liệu mới],
-        "new_block_index": chỉ số khối vừa tạo ở bên phải (None nếu không tạo),
+    Trả về (merged_df, info) với info = {
+        "appended": [(tên khoản mục mới không khớp, gợi ý tên cũ hoặc None)],
+        "orphans":  [tên khoản mục cũ không xuất hiện trong dữ liệu mới],
     }"""
-    info = {"appended": [], "orphans": [], "new_block_index": None}
+    info = {"appended": [], "orphans": []}
 
     new_df = new_df.copy()
-    new_df.columns = [_year_label(c) if c != "item" else c for c in new_df.columns]
-    new_df = _to_numeric_years(new_df)
-    year_cols_new = [c for c in new_df.columns if c != "item"]
+    new_df.columns = [str(c) for c in new_df.columns]
+    period_cols_new = [c for c in new_df.columns if c != "item"]
 
-    if not old_blocks:
-        # Chưa có dữ liệu cũ -> dùng dữ liệu mới làm nền (khối chính).
+    if old_df is None or old_df.empty:
+        # Chưa có dữ liệu cũ -> dùng dữ liệu mới làm nền.
         merged = new_df.copy()
-        merged = merged[["item"] + _sort_year_columns(year_cols_new)]
-        return [merged], info
+    else:
+        merged = old_df.copy().reset_index(drop=True)
+        merged.columns = [str(c) for c in merged.columns]
 
-    blocks = [b.copy().reset_index(drop=True) for b in old_blocks]
-    main = blocks[0]
+        # Đảm bảo các cột kỳ mới tồn tại trong merged.
+        for pc in period_cols_new:
+            if pc not in merged.columns:
+                merged[pc] = np.nan
 
-    def put(block, idx, row):
-        """Ghi các giá trị khác rỗng của `row` vào dòng idx của block
-        (tạo cột năm nếu chưa có, không đè số cũ bằng rỗng)."""
-        wrote = False
-        for yc in year_cols_new:
-            val = row[yc]
-            if pd.isna(val):
+        old_keys = _keys_with_occurrence(merged["item"])
+        key_to_index = {}
+        for i, k in enumerate(old_keys):
+            key_to_index.setdefault(k, i)
+
+        matched = set()
+        matched_in_new_order = []
+        unmatched_rows = []
+        new_keys = _keys_with_occurrence(new_df["item"])
+        for key, (_, row) in zip(new_keys, new_df.iterrows()):
+            old_idx = key_to_index.get(key)
+            if old_idx is None:
+                unmatched_rows.append(row)
                 continue
-            if yc not in block.columns:
-                block[yc] = np.nan
-            block.loc[idx, yc] = val
-            wrote = True
-        return wrote
+            matched.add(old_idx)
+            matched_in_new_order.append(old_idx)
+            for pc in period_cols_new:
+                val = row[pc]
+                if pd.isna(val):
+                    continue  # không đè số cũ bằng giá trị rỗng
+                merged.loc[old_idx, pc] = val
 
-    # 1) Khớp với khối chính.
-    main_keys = _keys_with_occurrence(main["item"])
-    key_to_index = {}
-    for i, k in enumerate(main_keys):
-        key_to_index.setdefault(k, i)
+        # Khoản mục cũ không còn xuất hiện trong dữ liệu mới.
+        # Chỉ giữ lại khoản mục cũ có dữ liệu thực sự (bỏ qua dòng rỗng hoàn toàn
+        # từ schema ngành khác như trong bản vnstock cũ).
+        val_cols = [c for c in merged.columns if c != "item"]
+        non_empty_orphan_indices = []
+        orphan_items = []
+        for i in range(len(old_keys)):
+            if i not in matched:
+                if merged.loc[i, val_cols].notna().any():
+                    non_empty_orphan_indices.append(i)
+                    orphan_items.append(str(merged["item"].iloc[i]))
+        info["orphans"] = orphan_items
+        lookup = {o.casefold(): o for o in orphan_items}
 
-    matched_main = set()
-    unmatched_rows = []
-    new_keys = _keys_with_occurrence(new_df["item"])
-    for key, (_, row) in zip(new_keys, new_df.iterrows()):
-        old_idx = key_to_index.get(key)
-        if old_idx is None:
-            unmatched_rows.append(row)
-            continue
-        matched_main.add(old_idx)
-        put(main, old_idx, row)
+        # Sắp xếp lại thứ tự dòng theo đúng chuẩn VAS/TT200 của new_df,
+        # giữ các dòng cũ có dữ liệu (không khớp) ở cuối trước khi nối dòng mới.
+        reorder_indices = matched_in_new_order + non_empty_orphan_indices
+        merged = merged.iloc[reorder_indices].reset_index(drop=True)
 
-    info["orphans"] = [
-        str(main["item"].iloc[i]) for i in range(len(main_keys)) if i not in matched_main
-    ]
-    lookup = {o.casefold(): o for o in info["orphans"]}
+        # Không khớp -> thêm nguyên dòng mới xuống CUỐI sheet.
+        if unmatched_rows:
+            for row in unmatched_rows:
+                name = str(row["item"])
+                guess = difflib.get_close_matches(name.casefold(), list(lookup), n=1, cutoff=0.6)
+                info["appended"].append((name, lookup[guess[0]] if guess else None))
+            add_df = pd.DataFrame(unmatched_rows).reindex(columns=merged.columns)
+            merged = pd.concat([merged, add_df], ignore_index=True)
 
-    # 2) Dòng không khớp khối chính: thử ghép vào các khối không khớp đã có
-    #    ở bên phải (từ các lần chạy trước), khoá = (tên chuẩn hoá, thứ tự
-    #    xuất hiện trong nhóm các dòng không khớp).
-    extra_key_maps = []
-    for b in blocks[1:]:
-        m = {}
-        for i, k in enumerate(_keys_with_occurrence(b["item"])):
-            m.setdefault(k, i)
-        extra_key_maps.append(m)
-
-    counter = {}
-    remaining = []
-    for row in unmatched_rows:
-        n = _norm_item(row["item"])
-        j = counter.get(n, 0)
-        counter[n] = j + 1
-        placed = False
-        for bi, m in enumerate(extra_key_maps, start=1):
-            idx = m.get((n, j))
-            if idx is not None:
-                put(blocks[bi], idx, row)
-                placed = True
-                break
-        if not placed:
-            remaining.append(row)
-
-    # 3) Còn lại -> 1 khối mới ở ngoài cùng bên phải. Bỏ qua dòng không có
-    #    bất kỳ giá trị nào (khoản mục rỗng hoàn toàn, không có gì để ghi).
-    remaining = [r for r in remaining if any(not pd.isna(r[yc]) for yc in year_cols_new)]
-    if remaining:
-        for row in remaining:
-            name = str(row["item"])
-            guess = difflib.get_close_matches(name.casefold(), list(lookup), n=1, cutoff=0.6)
-            info["appended"].append((name, lookup[guess[0]] if guess else None))
-        add_df = pd.DataFrame(remaining).reset_index(drop=True)
-        used_years = _sort_year_columns(
-            [yc for yc in year_cols_new if add_df[yc].notna().any()]
-        )
-        blocks.append(add_df[["item"] + used_years])
-        info["new_block_index"] = len(blocks) - 1
-
-    # 4) Sắp xếp cột năm trong từng khối (cũ -> mới).
-    out = []
-    for b in blocks:
-        yrs = _sort_year_columns([c for c in b.columns if c != "item"])
-        out.append(b[["item"] + yrs])
-    return out, info
+    period_cols = _sort_year_columns([c for c in merged.columns if c != "item"])
+    merged = merged[["item"] + period_cols]
+    return merged, info
 
 
-def _frame_same(old_df, new_df) -> bool:
-    """True nếu 2 khối giống nhau: cùng cột, cùng danh sách khoản mục theo thứ
-    tự, giá trị số bằng nhau (có dung sai)."""
+def _frames_same(old_df, new_df) -> bool:
+    """True nếu merged (new_df) không khác gì dữ liệu cũ (old_df): cùng cột,
+    cùng danh sách khoản mục theo thứ tự, giá trị số bằng nhau (có dung sai)."""
     if old_df is None:
         return False
     a = old_df.reset_index(drop=True).copy()
@@ -327,24 +230,16 @@ def _frame_same(old_df, new_df) -> bool:
     return True
 
 
-def _blocks_same(old_blocks, new_blocks) -> bool:
-    if old_blocks is None or len(old_blocks) != len(new_blocks):
-        return False
-    return all(_frame_same(o, n) for o, n in zip(old_blocks, new_blocks))
-
-
-def _report_mismatch(symbol: str, sheet_info: dict) -> None:
-    """In cảnh báo khoản mục không khớp tên (hiện thành annotation trên GitHub Actions)."""
+def _report_mismatch(label: str, sheet_info: dict) -> None:
+    """In cảnh báo khoản mục không khớp tên (hiện thành annotation trên GitHub
+    Actions). `label` là tên file không đuôi, vd HPG hoặc HPG_Q."""
     for sheet, info in sheet_info.items():
         appended = info["appended"]
         orphans = info["orphans"]
         if appended:
-            where = info.get("new_block_range")
-            where_txt = f" (cột {where})" if where else ""
             print(
-                f"::warning::{symbol}/{sheet}: {len(appended)} khoản mục KHÔNG khớp tên với "
-                f"dữ liệu cũ -> đã ghi thành khối cột mới ở ngoài cùng bên phải{where_txt}, "
-                f"cần đối chiếu thủ công"
+                f"::warning::{label}/{sheet}: {len(appended)} khoản mục KHÔNG khớp tên với "
+                f"dữ liệu cũ -> đã thêm thành dòng mới ở cuối sheet, cần đối chiếu thủ công"
             )
             for name, guess in appended[:MAX_LISTED]:
                 hint = f"  (có thể là đổi tên của: {guess})" if guess else ""
@@ -352,17 +247,18 @@ def _report_mismatch(symbol: str, sheet_info: dict) -> None:
             if len(appended) > MAX_LISTED:
                 print(f"    ... và {len(appended) - MAX_LISTED} khoản mục khác")
         if orphans:
-            print(f"  [{symbol}/{sheet}] {len(orphans)} khoản mục cũ không có trong dữ liệu mới:")
+            print(f"  [{label}/{sheet}] {len(orphans)} khoản mục cũ không có trong dữ liệu mới:")
             for name in orphans[:MAX_LISTED]:
                 print(f"    - {name}")
             if len(orphans) > MAX_LISTED:
                 print(f"    ... và {len(orphans) - MAX_LISTED} khoản mục khác")
 
 
-def _write_github_outputs(changed, unchanged, report) -> None:
-    """Ghi output cho workflow (changed=...) và tóm tắt hiển thị trên tab Actions."""
+def _write_github_outputs(period, changed, unchanged, report, write_changed_output: bool = True) -> None:
+    """Ghi output cho workflow (changed=<file .xlsx có thay đổi>) và tóm tắt
+    hiển thị trên tab Actions."""
     out_path = os.environ.get("GITHUB_OUTPUT")
-    if out_path:
+    if out_path and write_changed_output:
         with open(out_path, "a", encoding="utf-8") as f:
             f.write(f"changed={','.join(changed)}\n")
 
@@ -370,33 +266,39 @@ def _write_github_outputs(changed, unchanged, report) -> None:
     if not summary_path:
         return
 
-    lines = ["## Kết quả gộp BCTC", ""]
+    lines = [f"## Kết quả gộp BCTC ({period})", ""]
     if changed:
         lines.append(f"- Có cập nhật (sẽ upload Google Drive): **{', '.join(changed)}**")
     if unchanged:
         lines.append(f"- Không có dữ liệu mới: {', '.join(unchanged)}")
     if not changed:
-        lines += ["", "**Không có nội dung cập nhật -> bỏ qua upload Google Drive.**"]
+        lines += ["", f"**Không có nội dung cập nhật ({period}) -> bỏ qua upload Google Drive.**"]
 
     mismatch_lines = []
-    for symbol, sheet_info in report.items():
+    for label, sheet_info in report.items():
         for sheet, info in sheet_info.items():
-            where = info.get("new_block_range")
-            where_txt = f" (cột {where})" if where else ""
             for name, guess in info["appended"][:MAX_LISTED]:
                 hint = f" — có thể là đổi tên của `{guess}`" if guess else ""
-                mismatch_lines.append(f"- `{symbol}/{sheet}`{where_txt}: `{name}`{hint}")
+                mismatch_lines.append(f"- `{label}/{sheet}`: `{name}`{hint}")
     if mismatch_lines:
         lines += [
             "",
             "### Khoản mục không khớp tên",
-            "Đã ghi thành khối cột mới (tên khoản mục + các năm) ở ngoài cùng bên phải "
-            "của sheet, cần đối chiếu thủ công:",
+            "Đã thêm thành dòng mới ở cuối sheet, cần đối chiếu thủ công:",
             *mismatch_lines,
         ]
 
     with open(summary_path, "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+
+def _write_dataframe(ws, df: pd.DataFrame) -> None:
+    """Ghi DataFrame vào worksheet openpyxl trống (tương đương df.to_excel
+    nhưng thao tác trực tiếp trên 1 sheet của workbook đang mở, không qua
+    pandas ExcelWriter/workbook riêng). NaN/NA -> ô trống (giống to_excel)."""
+    ws.append(list(df.columns))
+    for row in df.itertuples(index=False):
+        ws.append([None if pd.isna(v) else v for v in row])
 
 
 def _autofit_number_column_width(ws, col_idx, min_width=10, max_width=24, padding=2):
@@ -415,201 +317,182 @@ def _autofit_number_column_width(ws, col_idx, min_width=10, max_width=24, paddin
     return max(min_width, min(max_width, max_len + padding))
 
 
-def _format_statement_sheet(ws, layout) -> None:
+def _format_statement_sheet(ws) -> None:
     """Định dạng chuẩn cho 1 sheet báo cáo (balance_sheet/income_statement/
-    cash_flow) vừa được ghi ra: font Tahoma, dòng tiêu đề in đậm/nền màu
-    (khối chính màu xanh, các khối không khớp bên phải màu cam), số có dấu
-    phân cách nghìn, cố định dòng 1 + cột A, viền mảnh cho vùng dữ liệu của
-    từng khối. `layout` = [(cột bắt đầu 1-based, số cột), ...] từng khối.
-    Cột tên khoản mục giữ độ rộng cố định; các cột năm autofit theo nội dung;
-    cột trống phân cách giữa các khối hẹp."""
+    cash_flow) vừa được ghi: font Tahoma, dòng tiêu đề (năm) in đậm/nền
+    màu, số có dấu phân cách nghìn, cố định dòng 1 + cột A, viền mảnh cho
+    toàn vùng dữ liệu.
+    Độ rộng cột: cột A (khoản mục) giữ cố định vì tên khoản mục dài, không
+    autofit theo nội dung (sẽ ra cột quá rộng); các cột năm (số) thì autofit
+    theo nội dung thực tế để hiển thị đủ luôn, không cần mở file chỉnh tay."""
     if ws.max_row < 1 or ws.max_column < 1:
         return
 
     ws.sheet_view.showGridLines = False
+    ws.column_dimensions["A"].width = 42
+    for col_idx in range(2, ws.max_column + 1):
+        width = _autofit_number_column_width(ws, col_idx)
+        ws.column_dimensions[get_column_letter(col_idx)].width = width
 
-    for bi, (start, n) in enumerate(layout):
-        fill = HEADER_FILL if bi == 0 else EXTRA_HEADER_FILL
-        ws.column_dimensions[get_column_letter(start)].width = 42
-        for col_idx in range(start + 1, start + n):
-            ws.column_dimensions[get_column_letter(col_idx)].width = (
-                _autofit_number_column_width(ws, col_idx)
-            )
-        if bi + 1 < len(layout):
-            ws.column_dimensions[get_column_letter(start + n)].width = 3  # cột phân cách
-
-        for row in ws.iter_rows(min_row=1, max_row=ws.max_row,
-                                min_col=start, max_col=start + n - 1):
-            for cell in row:
-                cell.border = BORDER
-                if cell.row == 1:
-                    cell.font = Font(name=FONT_NAME, bold=True, color="FFFFFF")
-                    cell.fill = fill
-                    cell.alignment = Alignment(
-                        horizontal="center" if cell.column > start else "left")
-                else:
-                    cell.font = Font(name=FONT_NAME, size=10)
-                    if cell.column > start:
-                        cell.number_format = "#,##0;(#,##0);\"-\""
+    for row in ws.iter_rows(min_row=1, max_row=ws.max_row, max_col=ws.max_column):
+        for cell in row:
+            cell.border = BORDER
+            if cell.row == 1:
+                cell.font = Font(name=FONT_NAME, bold=True, color="FFFFFF")
+                cell.fill = HEADER_FILL
+                cell.alignment = Alignment(horizontal="center" if cell.column > 1 else "left")
+            else:
+                cell.font = Font(name=FONT_NAME, size=10)
+                if cell.column > 1:
+                    cell.number_format = "#,##0;(#,##0);\"-\""
 
     ws.freeze_panes = "B2"
 
 
-def _write_statement_blocks(writer, sheet_name, blocks):
-    """Ghi các khối cạnh nhau trên cùng 1 sheet (cách nhau 1 cột trống)."""
-    n_extra = 0
-    for bi, (b, (start, _n)) in enumerate(zip(blocks, _block_layout(blocks))):
-        df = b.copy()
-        if bi == 0:
-            item_header = "item"
-        else:
-            n_extra += 1
-            item_header = EXTRA_ITEM_HEADER.format(n=n_extra)
-        df.columns = [item_header] + [c for c in df.columns if c != "item"]
-        df.to_excel(writer, sheet_name=sheet_name, index=False, startcol=start - 1)
-    _format_statement_sheet(writer.sheets[sheet_name], _block_layout(blocks))
+def _read_existing_sheets(out_path: str, sheet_names: list) -> dict:
+    """Đọc các sheet báo cáo từ workbook cũ bằng openpyxl (không phụ thuộc
+    version check của pandas.read_excel) và đóng file ngay sau khi đọc."""
+    result = {}
+    wb = openpyxl.load_workbook(out_path, read_only=True, data_only=True)
+    try:
+        for name in sheet_names:
+            if name not in wb.sheetnames:
+                continue
+            ws = wb[name]
+            rows = list(ws.iter_rows(values_only=True))
+            if not rows:
+                continue
+            headers = [str(c) if c is not None else "" for c in rows[0]]
+            df = pd.DataFrame(rows[1:], columns=headers)
+            if "item" in df.columns:
+                df = df[df["item"].notna()].reset_index(drop=True)
+            result[name] = df
+    finally:
+        wb.close()
+    return result
 
 
-def process_symbol(symbol: str, report: dict) -> str:
+def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
     """Xử lý 1 mã. Trả về 'changed' (đã ghi file mới), 'unchanged' (không có
     dữ liệu mới, không ghi file) hoặc 'skipped' (không xử lý được)."""
     sym_dir = os.path.join(FINANCIALS_DIR, symbol)
-    out_path = os.path.join(sym_dir, f"{symbol}.xlsx")
+    out_path = os.path.join(sym_dir, f"{symbol}{file_suffix}.xlsx")
+    label = f"{symbol}{file_suffix}"
 
     if not os.path.isdir(sym_dir):
         print(f"  Bỏ qua {symbol}: không tìm thấy thư mục {sym_dir}")
         return "skipped"
 
-    # Chỉ đọc 3 sheet báo cáo gốc (dữ liệu thuần, không công thức), mỗi sheet
-    # thành danh sách khối (khối chính + các khối không khớp bên phải).
-    # KHÔNG ghi lại các sheet khác qua pandas: pandas chỉ đọc được giá trị đã
-    # tính sẵn của ô công thức nên sẽ "phẳng hoá" công thức (vd sheet
-    # "chi_so_tai_chinh"). Các sheet ngoài 3 sheet báo cáo được giữ nguyên
-    # 100% (kể cả công thức, định dạng) bằng cách copy trực tiếp qua openpyxl.
-    existing_blocks = {}
-    other_sheet_names = []
+    # Chỉ đọc bằng pandas 3 sheet báo cáo gốc (dữ liệu thuần, không công
+    # thức) để lấy dữ liệu NỀN cho merge_sheet(). Việc GHI thì làm trực
+    # tiếp trên workbook openpyxl mở từ out_path (xem bên dưới) chứ không
+    # dùng pandas ExcelWriter, để các sheet/thứ khác (external links, named
+    # ranges, comment, v.v.) không hề bị workbook mới "quên" mất.
+    existing_sheets = {}
     if os.path.exists(out_path):
-        for sheet_name in STATEMENT_SHEETS:
-            try:
-                blocks = _read_statement_blocks(out_path, sheet_name)
-            except Exception as e:
-                print(f"  CẢNH BÁO: không đọc được sheet '{sheet_name}' trong {out_path} ({e}) -> tạo mới.")
-                blocks = None
-            if blocks is not None:
-                existing_blocks[sheet_name] = blocks
         try:
-            other_sheet_names = [
-                s for s in openpyxl.load_workbook(out_path, read_only=True).sheetnames
-                if s not in STATEMENT_SHEETS
-            ]
-        except Exception:
-            other_sheet_names = []
+            existing_sheets = _read_existing_sheets(
+                out_path, list(STATEMENT_SHEETS.keys()))
+        except Exception as e:
+            print(f"  CẢNH BÁO: không đọc được file Excel cũ {out_path} ({e}) -> tạo mới.")
+            existing_sheets = {}
 
     output_sheets = {}
     sheet_info = {}
     changed = not os.path.exists(out_path)  # chưa có file -> coi là có thay đổi
 
     for sheet_name, suffix in STATEMENT_SHEETS.items():
-        csv_path = os.path.join(sym_dir, f"{symbol}_{suffix}.csv")
-        old_blocks = existing_blocks.get(sheet_name)
+        csv_path = os.path.join(sym_dir, f"{symbol}{file_suffix}_{suffix}.csv")
         if not os.path.exists(csv_path):
             print(f"  Bỏ qua sheet '{sheet_name}': không tìm thấy {csv_path}")
-            if old_blocks is not None:
-                output_sheets[sheet_name] = old_blocks  # giữ nguyên sheet cũ, không làm mất
             continue
 
         new_df = _load_csv(csv_path)
-        merged_blocks, info = merge_sheet(old_blocks, new_df)
-        if info["new_block_index"] is not None:
-            info["new_block_range"] = _block_range_text(merged_blocks, info["new_block_index"])
-        output_sheets[sheet_name] = merged_blocks
+        old_df = existing_sheets.get(sheet_name)
+        merged, info = merge_sheet(old_df, new_df)
+        output_sheets[sheet_name] = merged
         sheet_info[sheet_name] = info
-        if not _blocks_same(old_blocks, merged_blocks):
+        if not _frames_same(old_df, merged):
             changed = True
 
     if not sheet_info:
         print(f"  Không có CSV nào cho {symbol}, bỏ qua.")
         return "skipped"
 
-    report[symbol] = sheet_info
-    _report_mismatch(symbol, sheet_info)
+    report[label] = sheet_info
+    _report_mismatch(label, sheet_info)
 
     if not changed:
-        print(f"  Không có dữ liệu mới cho {symbol} -> giữ nguyên file, không cần upload.")
+        print(f"  Không có dữ liệu mới cho {label} -> giữ nguyên file, không cần upload.")
         return "unchanged"
 
-    backup_path = out_path + ".bak_other_sheets.xlsx"
-    if other_sheet_names and os.path.exists(out_path):
-        shutil.copyfile(out_path, backup_path)
+    tmp_path = None
+    try:
+        ordered_names = [n for n in STATEMENT_SHEETS if n in output_sheets]
 
-    ordered_names = [n for n in STATEMENT_SHEETS if n in output_sheets]
+        # Mở NGUYÊN workbook cũ (nếu có) bằng openpyxl - giữ nguyên 100%
+        # mọi thứ (sheet khác, công thức, external links, named ranges,
+        # conditional formatting, comment...) vì chưa hề đụng tới. Nếu chưa
+        # có file cũ hoặc file cũ đọc lỗi -> tạo workbook mới trống.
+        wb = None
+        if os.path.exists(out_path):
+            try:
+                wb = openpyxl.load_workbook(out_path)
+            except Exception as e:
+                print(f"  CẢNH BÁO: không mở được workbook cũ {out_path} bằng openpyxl "
+                      f"({e}) -> tạo workbook mới (CÁC SHEET TỰ TẠO KHÁC SẼ MẤT).")
+                wb = None
+        is_new_wb = wb is None
+        if wb is None:
+            wb = openpyxl.Workbook()
 
-    with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
+        # Ghi lại đúng 3 sheet báo cáo: nếu đã tồn tại -> xoá rồi tạo lại
+        # ĐÚNG VỊ TRÍ CŨ (giữ nguyên thứ tự sheet); nếu chưa có -> thêm mới
+        # theo đúng thứ tự STATEMENT_SHEETS.
         for name in ordered_names:
-            _write_statement_blocks(writer, name, output_sheets[name])
+            if name in wb.sheetnames:
+                idx = wb.sheetnames.index(name)
+                del wb[name]
+                ws = wb.create_sheet(name, idx)
+            else:
+                ws = wb.create_sheet(name)
+            _write_dataframe(ws, output_sheets[name])
+            _format_statement_sheet(ws)
 
-    # Copy nguyên trạng (công thức + định dạng) các sheet khác từ file cũ
-    # (vd "chi_so_tai_chinh") sang file vừa ghi ở trên.
-    final_order = list(ordered_names)
-    if other_sheet_names:
-        _copy_other_sheets(out_path, other_sheet_names)
-        final_order += other_sheet_names
+        # Xoá sheet mặc định "Sheet" nếu là workbook mới tạo trống.
+        if is_new_wb and "Sheet" in wb.sheetnames and "Sheet" not in ordered_names:
+            del wb["Sheet"]
 
-    print(f"  Đã ghi {out_path}  (sheets: {', '.join(final_order)})")
+        # Đảm bảo 3 sheet báo cáo luôn đứng đầu, đúng thứ tự cố định; các
+        # sheet khác (tự tạo, vd "chi_so_tai_chinh") theo sau, giữ nguyên
+        # thứ tự tương đối cũ của chúng.
+        desired_order = list(ordered_names) + [n for n in wb.sheetnames if n not in ordered_names]
+        wb._sheets = [wb[n] for n in desired_order]
+
+        # Ghi an toàn (atomic write): lưu ra file tạm CÙNG THƯ MỤC với
+        # out_path rồi mới os.replace ở bước cuối (atomic, cùng
+        # filesystem). Nếu có lỗi giữa chừng, out_path thật không hề bị
+        # đụng tới -> không bao giờ bị hỏng/dở dang.
+        tmp_fd, tmp_path = tempfile.mkstemp(
+            suffix=".xlsx", prefix=f".{symbol}{file_suffix}_", dir=sym_dir)
+        os.close(tmp_fd)
+        wb.save(tmp_path)
+        wb.close()
+        wb = None
+        try:
+            os.replace(tmp_path, out_path)
+        except PermissionError:
+            shutil.copyfile(tmp_path, out_path)
+            os.remove(tmp_path)
+        tmp_path = None  # đã đổi tên thành out_path, không còn để dọn dẹp
+    finally:
+        if wb is not None:
+            wb.close()
+        if tmp_path and os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+    print(f"  Đã ghi {out_path}  (sheets: {', '.join(desired_order)})")
     return "changed"
-
-
-def _copy_other_sheets(out_path, sheet_names):
-    """Copy NGUYÊN TRẠNG (giá trị, công thức, style, độ rộng cột/dòng, ô
-    merge, freeze panes, Conditional Formatting, Comment, Data Validation,
-    Hyperlink) các sheet có tên trong `sheet_names` từ BẢN CŨ (backup tạm
-    lấy trước khi pandas ghi đè) sang file `out_path` vừa được pandas ghi
-    lại (chỉ chứa 3 sheet báo cáo). Đây là các sheet do người dùng tự tạo
-    (vd sheet chỉ số tài chính tự nhập công thức) -> không được đụng tới,
-    kể cả các phần định dạng nâng cao mà trước đây (bản cũ) từng bị bỏ sót
-    khi copy (conditional formatting/comment/data validation/hyperlink)."""
-    backup_path = out_path + ".bak_other_sheets.xlsx"
-    if not os.path.exists(backup_path):
-        return
-    src_wb = openpyxl.load_workbook(backup_path, data_only=False)
-    dst_wb = openpyxl.load_workbook(out_path)
-    for name in sheet_names:
-        if name not in src_wb.sheetnames:
-            continue
-        src_ws = src_wb[name]
-        dst_ws = dst_wb.create_sheet(name)
-        dst_ws.sheet_view.showGridLines = src_ws.sheet_view.showGridLines
-        for col, dim in src_ws.column_dimensions.items():
-            dst_ws.column_dimensions[col].width = dim.width
-        for row_dim_idx, row_dim in src_ws.row_dimensions.items():
-            if row_dim.height:
-                dst_ws.row_dimensions[row_dim_idx].height = row_dim.height
-        for merged_range in src_ws.merged_cells.ranges:
-            dst_ws.merge_cells(str(merged_range))
-        for row in src_ws.iter_rows():
-            for cell in row:
-                new_cell = dst_ws.cell(row=cell.row, column=cell.column, value=cell.value)
-                if cell.has_style:
-                    new_cell.font = cell.font.copy()
-                    new_cell.fill = cell.fill.copy()
-                    new_cell.border = cell.border.copy()
-                    new_cell.alignment = cell.alignment.copy()
-                    new_cell.number_format = cell.number_format
-                if cell.comment:
-                    new_cell.comment = copy.copy(cell.comment)
-                if cell.hyperlink:
-                    new_cell.hyperlink = copy.copy(cell.hyperlink)
-        if src_ws.freeze_panes:
-            dst_ws.freeze_panes = src_ws.freeze_panes
-        # Conditional Formatting (vd tô màu theo ngưỡng giá trị đặt trong Excel).
-        for cf in src_ws.conditional_formatting:
-            for rule in cf.rules:
-                dst_ws.conditional_formatting.add(str(cf.sqref), copy.copy(rule))
-        # Data Validation (vd dropdown list, ràng buộc nhập liệu).
-        for dv in src_ws.data_validations.dataValidation:
-            dst_ws.add_data_validation(copy.copy(dv))
-    dst_wb.save(out_path)
-    os.remove(backup_path)
 
 
 def main():
@@ -631,25 +514,54 @@ def main():
         print(f"Không tìm thấy mã nào trong '{FINANCIALS_DIR}/'.")
         sys.exit(1)
 
-    changed_symbols = []
-    unchanged_symbols = []
-    report = {}
-    for symbol in symbols:
-        print(f"\n=== Mã {symbol} ===")
-        status = process_symbol(symbol, report)
-        if status == "changed":
-            changed_symbols.append(symbol)
-        elif status == "unchanged":
-            unchanged_symbols.append(symbol)
+    period_arg = sys.argv[2].strip().lower() if len(sys.argv) > 2 else "year"
+    if period_arg == "both":
+        periods = ["year", "quarter"]
+    elif period_arg in PERIOD_FILE_SUFFIX:
+        periods = [period_arg]
+    else:
+        print(f"Tham số period không hợp lệ: '{period_arg}'. Chỉ chấp nhận 'year', 'quarter' hoặc 'both'.")
+        sys.exit(1)
 
-    if not changed_symbols and not unchanged_symbols:
+    all_changed = []
+    all_unchanged = []
+    for period in periods:
+        file_suffix = PERIOD_FILE_SUFFIX[period]
+        changed_files = []
+        unchanged_files = []
+        failed_symbols = []
+        report = {}
+        for symbol in symbols:
+            print(f"\n=== Mã {symbol} ({period}) ===")
+            try:
+                status = process_symbol(symbol, report, file_suffix)
+            except Exception as e:
+                print(f"  LỖI khi xử lý {symbol}: {e} -> bỏ qua mã này, giữ nguyên file cũ.")
+                failed_symbols.append(symbol)
+                continue
+            file_name = f"{symbol}{file_suffix}.xlsx"
+            if status == "changed":
+                changed_files.append(file_name)
+            elif status == "unchanged":
+                unchanged_files.append(file_name)
+
+        if failed_symbols:
+            print(f"\nCác mã lỗi ({period}), đã bỏ qua: {', '.join(failed_symbols)}")
+        all_changed.extend(changed_files)
+        all_unchanged.extend(unchanged_files)
+        _write_github_outputs(period, changed_files, unchanged_files, report, write_changed_output=False)
+
+    out_path = os.environ.get("GITHUB_OUTPUT")
+    if out_path:
+        with open(out_path, "a", encoding="utf-8") as f:
+            f.write(f"changed={','.join(all_changed)}\n")
+
+    if not all_changed and not all_unchanged:
         print("\nKhông gộp được dữ liệu cho bất kỳ mã nào.")
         sys.exit(1)
 
-    _write_github_outputs(changed_symbols, unchanged_symbols, report)
-
-    if changed_symbols:
-        print(f"\nCó cập nhật: {', '.join(changed_symbols)}")
+    if all_changed:
+        print(f"\nCó cập nhật: {', '.join(all_changed)}")
     else:
         print("\nKhông có nội dung cập nhật ở mã nào -> không cần upload Google Drive.")
     print("\nHoàn tất.")

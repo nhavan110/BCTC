@@ -1,0 +1,948 @@
+com_type,statement_type,position,metric_code,level,parent_code,is_total,name_vi,name_en,unit,sign_note,name_source
+BH,BS,1,bsa53,1,,0,TỔNG CỘNG TÀI SẢN,TOTAL ASSETS,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,2,bsa1,1,,0,TÀI SẢN NGẮN HẠN,CURRENT ASSETS,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,3,bsa2,1,,1,Tiền và tương đương tiền,Cash and cash equivalents,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,4,bsa3,2,bsa2,0,Tiền,Cash,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,5,bsa4,2,bsa2,0,Các khoản tương đương tiền,Cash equivalents,VND,"dương (0 % ô âm, n=85)",bundle JS nguồn
+BH,BS,6,bsa5,1,,1,Đầu tư tài chính ngắn hạn,Short-term investments,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,7,bsa6,2,bsa5,0,Đầu tư ngắn hạn,Short-term investments,VND,"dương (0 % ô âm, n=119)",bundle JS nguồn
+BH,BS,8,bsa7,2,bsa5,0,Dự phòng giảm giá chứng khoán kinh doanh,Provision for diminution,VND,"âm theo quy ước nguồn (99 % ô âm, n=110)",bundle JS nguồn
+BH,BS,9,bsb108,2,bsa5,0,Đầu tư nắm giữ đến ngày đáo hạn — Đầu tư tài chính ngắn hạn,Held-to-maturity Investments,VND,"dương (1 % ô âm, n=112)",bundle JS nguồn
+BH,BS,10,bsa165,2,bsa43,0,Đầu tư nắm giữ đến ngày đáo hạn — Các khoản đầu tư tài chính dài hạn,Held-to-maturity investment,VND,"dương (0 % ô âm, n=92)",bundle JS nguồn
+BH,BS,11,bsa8,1,,1,Các khoản phải thu,Accounts receivables,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,12,bsa9,2,bsa8,1,Phải thu của khách hàng,Trade accounts receivables,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,13,bsi198,3,bsa9,0,Phải thu về hợp đồng Bảo hiểm,Receivable from insurance contract,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,14,bsi199,3,bsa9,0,Phải thu khác của khách hàng,Other receivables from customers,VND,"dương (0 % ô âm, n=94)",bundle JS nguồn
+BH,BS,15,bsa10,2,bsa8,0,Trả trước cho người bán,Prepayments to suppliers,VND,"dương (0 % ô âm, n=117)",bundle JS nguồn
+BH,BS,16,bsa11,2,bsa8,0,Phải thu nội bộ,Intercompany receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,17,bsa12,2,bsa8,0,Phải thu về XDCB,Construction contract in progress receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,18,bsa159,2,bsa8,0,Phải thu về cho vay ngắn hạn,Short-term loans receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,19,bsi139,2,bsa8,0,Tạm ứng,Advanced payment,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,20,bsi140,2,bsa8,0,Phải thu từ hoạt động đầu tư tài chính,Receivable from trading stocks,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,21,bsa13,2,bsa8,0,Các khoản phải thu khác,Other receivables,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,22,bsa14,2,bsa8,0,Dự phòng các khoản phải thu khó đòi,Provision for doubful debts,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,BS,23,bsa15,1,,1,Hàng tồn kho (Ròng),Inventories (Net),VND,"dương (0 % ô âm, n=121)",bundle JS nguồn
+BH,BS,24,bsa16,2,bsa15,0,Hàng tồn kho,Inventories,VND,"dương (0 % ô âm, n=119)",bundle JS nguồn
+BH,BS,25,bsa17,2,bsa15,0,Dự phòng giảm giá hàng tồn kho,Provision for decline in inventories,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,26,bsa18,1,,1,Tài sản ngắn hạn khác — tổng,Other current assets,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,27,bsa22,2,bsa18,0,Tài sản ngắn hạn khác — chi tiết,Other current assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,28,bsa19,2,bsa18,0,Chi phí trả trước ngắn hạn,Short-term prepayments,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,29,bsi190,2,bsa18,0,Chi phí hoa hồng chưa phân bổ,Undistributed commision expenses,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,30,bsi191,2,bsa18,0,Chi phí trả trước ngắn hạn khác,Other short-term prepayments,VND,"dương (0 % ô âm, n=137)",bundle JS nguồn
+BH,BS,31,bsi141,2,bsa18,0,Tài sản thiếu chờ xử lý,Shortage of current assets waiting for solution,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,32,bsa20,2,bsa18,0,Thuế GTGT được khấu trừ,VAT to be claimed,VND,"dương (0 % ô âm, n=103)",bundle JS nguồn
+BH,BS,33,bsa21,2,bsa18,0,Thuế và các khoản phải thu của nhà nước,Other taxes receivable,VND,"dương (0 % ô âm, n=64)",bundle JS nguồn
+BH,BS,34,bsi142,2,bsa18,0,"Các khoản cầm cố, ký cược và ký quỹ",Margin deposits,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,35,bsa160,2,bsa18,0,Giao dịch mua bán lại trái phiếu Chính phủ,Government bonds purchased for resale,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,36,bsi192,1,,1,Tài sản tái bảo hiểm,Reinsurance assets,VND,"dương (0 % ô âm, n=132)",bundle JS nguồn
+BH,BS,37,bsi193,2,bsi192,0,Dự phòng phí nhượng tái bảo hiểm,Provision for Premium outward reinsurance,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,38,bsi194,2,bsi192,0,Dự phòng bồi thường nhượng tái bảo hiểm,Provision for claim form outward reinsurance,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,39,bsi143,1,,0,CHO VAY VÀ ỨNG TRƯỚC CHO VAY,LOANS AND ADVANCES TO CUSTOMERS,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,40,bsi144,1,,0,Cho vay và ứng trước cho khách hàng,Loans and advances to customers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,41,bsi145,1,,0,Dự phòng rủi ro tín dụng,Provision for credit loss,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,42,bsa23,1,,0,TÀI SẢN DÀI HẠN,LONG-TERM ASSTES,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,43,bsa24,1,,1,Phải thu dài hạn,Long term trade receivables,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,44,bsa25,2,bsa24,0,Phải thu khách hàng dài hạn,Long-term trade receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,45,bsa161,2,bsa24,0,Trả trước người bán dài hạn,Long-term prepayments to suppliers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,46,bss134,2,bsa24,0,Vốn kinh doanh ở các đơn vị trực thuộc,Paid-in capital in wholly-owned subsidiaries,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,47,bsa26,2,bsa24,0,Phải thu nội bộ dài hạn,Long-term intercompany receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,48,bsa162,2,bsa24,0,Phải thu về cho vay dài hạn,Long-term loans receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,49,bsa27,2,bsa24,1,Phải thu dài hạn khác — Phải thu dài hạn — tổng,Other long-term receivables,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,50,bsi196,3,bsa27,0,Phải thu dài hạn khác — Phải thu dài hạn — chi tiết,Other long-term receivables,VND,"dương (0 % ô âm, n=124)",bundle JS nguồn
+BH,BS,51,bsi195,3,bsa27,0,Ký quỹ bảo hiểm,Insurance deposits,VND,"dương (0 % ô âm, n=121)",bundle JS nguồn
+BH,BS,52,bsa28,2,bsa24,0,Dự phòng phải thu dài hạn,Provision for doubful long-term receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,53,bsa29,1,,1,Tài sản cố định,Fixed assets,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,54,bsa30,2,bsa29,1,Tài sản cố định hữu hình,Tangible fixed assets,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,55,bsa31,3,bsa30,0,Nguyên giá — Tài sản cố định hữu hình,Cost,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,56,bsa32,3,bsa30,0,Giá trị hao mòn lũy kế — Tài sản cố định hữu hình,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,BS,57,bsa33,2,bsa29,1,Tài sản cố định thuê tài chính,Finance lease assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,58,bsa34,3,bsa33,0,Nguyên giá — Tài sản cố định thuê tài chính,Cost,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,59,bsa35,3,bsa33,0,Giá trị hao mòn lũy kế — Tài sản cố định thuê tài chính,Accumulated depreciation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,60,bsa36,2,bsa29,1,Tài sản cố định vô hình,Intagible fixed assets,VND,"dương (0 % ô âm, n=136)",bundle JS nguồn
+BH,BS,61,bsa37,3,bsa36,0,Nguyên giá — Tài sản cố định vô hình,Cost,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,62,bsa38,3,bsa36,0,Giá trị hao mòn lũy kế — Tài sản cố định vô hình,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,BS,63,bsa39,2,bsa29,0,Chi phí xây dựng cơ bản dở dang — Tài sản cố định,Construction in progress (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,64,bsa40,1,,1,Bất động sản đầu tư,Investment properties,VND,"dương (0 % ô âm, n=66)",bundle JS nguồn
+BH,BS,65,bsa41,2,bsa40,0,Nguyên giá — Bất động sản đầu tư,Cost,VND,"dương (0 % ô âm, n=67)",bundle JS nguồn
+BH,BS,66,bsa42,2,bsa40,0,Giá trị hao mòn lũy kế — Bất động sản đầu tư,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=59)",bundle JS nguồn
+BH,BS,67,bsa163,1,,1,Tài sản dở dang dài hạn,Long-term incomplete assets,VND,"dương (0 % ô âm, n=76)",bundle JS nguồn
+BH,BS,68,bsa164,2,bsa163,0,"Chi phí sản xuất, kinh doanh dở dang",Long-term cost of work in progress,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,69,bsa188,2,bsa163,0,Chi phí xây dựng cơ bản dở dang — Tài sản dở dang dài hạn,Construction in progress,VND,"dương (0 % ô âm, n=75)",bundle JS nguồn
+BH,BS,70,bsa43,1,,1,Các khoản đầu tư tài chính dài hạn,Long-term investments,VND,"dương (0 % ô âm, n=139)",bundle JS nguồn
+BH,BS,71,bsa44,2,bsa43,0,Đầu tư vào công ty con,Investment in subsidiaries,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,72,bsa45,2,bsa43,0,"Đầu tư vào công ty liên kết, liên doanh",Investement in associates,VND,"dương (0 % ô âm, n=63)",bundle JS nguồn
+BH,BS,73,bsa46,2,bsa43,0,Đầu tư dài hạn khác,Other long-term investements,VND,"dương (0 % ô âm, n=124)",bundle JS nguồn
+BH,BS,74,bsa47,2,bsa43,0,Dự phòng giảm giá đầu tư tài chính,Provision for long-term investments,VND,"âm theo quy ước nguồn (100 % ô âm, n=92)",bundle JS nguồn
+BH,BS,75,bsa48,1,,0,Lợi thế thương mại (trước 2015),Good will (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,76,bsa49,1,,1,Tài sản dài hạn khác — tổng,Other long-term assets,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,77,bsa52,2,bsa49,0,Tài sản dài hạn khác — chi tiết,Other long-term assets,VND,"dương (0 % ô âm, n=34)",bundle JS nguồn
+BH,BS,78,bsa50,2,bsa49,0,Chi phí trả trước dài hạn,Long-term prepayments,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,79,bsa51,2,bsa49,0,Tài sản thuế thu nhập hoãn lại,Deferred income tax assests,VND,"dương (0 % ô âm, n=73)",bundle JS nguồn
+BH,BS,80,bsi146,2,bsa49,0,Tài sản ký quỹ dài hạn,Long-term deposit,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,81,bsa166,2,bsa49,0,"Thiết bị, vật tư, phụ tùng thay thế","Long-term equiment, material and spare",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,82,bsa209,2,bsa49,0,Lợi thế thương mại,Good will,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,83,bsa54,1,,0,NỢ PHẢI TRẢ,LIABILITIES,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,84,bsa55,1,,1,Nợ ngắn hạn,Current liabilities,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,85,bsa56,2,bsa55,0,Vay và nợ ngắn hạn,Short-term loans,VND,"dương (0 % ô âm, n=42)",bundle JS nguồn
+BH,BS,86,bsa57,2,bsa55,1,Phải trả thương mại,Trade accounts payable,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,87,bsi200,3,bsa57,0,Phải trả về hợp đồng bảo hiểm,Payables from insurance contract,VND,"dương (0 % ô âm, n=130)",bundle JS nguồn
+BH,BS,88,bsi201,3,bsa57,0,Phải trả khác cho người bán,Payables to suppliers,VND,"dương (0 % ô âm, n=120)",bundle JS nguồn
+BH,BS,89,bsa58,2,bsa55,0,Người mua trả tiền trước,Advances from customers,VND,"dương (0 % ô âm, n=98)",bundle JS nguồn
+BH,BS,90,bsa59,2,bsa55,0,Thuế và các khoản phải nộp nhà nước,Taxes and other payable to State Budget,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,91,bsa60,2,bsa55,0,Phải trả người lao động,Payable to employees,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,92,bsa61,2,bsa55,0,Chi phí phải trả,Accrued expenses,VND,"dương (0 % ô âm, n=91)",bundle JS nguồn
+BH,BS,93,bsa62,2,bsa55,0,Phải trả nội bộ,Intercompany payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,94,bsa63,2,bsa55,0,Phải trả về xây dựng cơ bản,Construction contract in progress payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,95,bsa167,2,bsa55,0,Doanh thu chưa thực hiện ngắn hạn,Short-term unrealized revenue,VND,"dương (0 % ô âm, n=86)",bundle JS nguồn
+BH,BS,96,bsi197,2,bsa55,0,Doanh thu hoa hồng chưa được hưởng,Unearned commission income,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,97,bsa64,2,bsa55,0,"Các khoản phải trả, phải nộp khác",Other payables,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,98,bsa65,2,bsa55,0,Dự phòng các khoản phải trả ngắn hạn,Provision for short-term liabilities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,99,bsa66,2,bsa55,0,Quỹ khen thưởng phúc lợi,Bonus and welfare funds,VND,"dương (0 % ô âm, n=122)",bundle JS nguồn
+BH,BS,100,bsa168,2,bsa55,0,Quỹ bình ổn giá,Price stablization fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,101,bsa169,2,bsa55,0,Giao dịch mua bán lại trái phiếu,Government bonds purchased for resales,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,102,bsi202,2,bsa55,1,Dự phòng nghiệp vụ bảo hiểm,Insurance reserve,VND,"dương (0 % ô âm, n=132)",bundle JS nguồn
+BH,BS,103,bsi203,3,bsi202,0,Dự phòng phí bảo hiểm gốc và nhận tái bảo hiểm,Unearned premium reserve,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,104,bsi204,3,bsi202,0,Dự phòng toán học,Mathematical reserve,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,105,bsi205,3,bsi202,0,Dự phòng bồi thường bảo hiểm gốc nhận tái bảo hiểm,Claim reserve,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,106,bsi206,3,bsi202,0,Dự phòng dao động lớn,Catastrophe reserve,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,BS,107,bsi207,3,bsi202,0,Dự phòng chia lãi,Dividend reserve,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,108,bsi208,3,bsi202,0,Dự phòng đảm bảo cân đối,Equalization reserve,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,109,bsi147,1,,1,Tiền gửi của khách hàng và các tổ chức tín dụng khác,Amount due to customers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,110,bsi148,2,bsi147,0,Tiền gửi của tổ chức tín dụng,Deposit from Commercial Banks,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,111,bsi149,2,bsi147,0,Tiền gửi của khách hàng,Deposit from customers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,112,bsa67,1,,1,Nợ dài hạn,Long-term liabilites,VND,"dương (0 % ô âm, n=124)",bundle JS nguồn
+BH,BS,113,bsa68,2,bsa67,0,Phải trả nhà cung cấp dài hạn,Long-term trade payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,114,bsa170,2,bsa67,0,Người mua trả tiền trước dài hạn,Long-term advances from customers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,115,bsa171,2,bsa67,0,Chi phí phải trả dài hạn,Long-term accrued expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,116,bsa172,2,bsa67,0,Phải trả nội bộ về vốn kinh doanh,Intra-company payables for operating capital,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,117,bsa69,2,bsa67,0,Phải tả nội bộ dài hạn,Long-term intercompany payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,118,bsa70,2,bsa67,0,Phải trả dài hạn khác,Other long-term payables,VND,"dương (0 % ô âm, n=116)",bundle JS nguồn
+BH,BS,119,bsa71,2,bsa67,0,Vay và nợ dài hạn,Long-term loans,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,120,bsa173,2,bsa67,0,Trái phiếu chuyển đổi,Convertible bonds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,121,bsa174,2,bsa67,0,Cổ phiếu ưu đãi — Nợ dài hạn,Preferred shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,122,bsi150,2,bsa67,0,"Ký quỹ, ký cược dài hạn","Long-term deposit, mortage",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,123,bsa72,2,bsa67,0,Thuế thu nhập hoãn lại phải trả,Deferred income taxes liabilities,VND,"dương (0 % ô âm, n=37)",bundle JS nguồn
+BH,BS,124,bsa73,2,bsa67,0,Dự phòng trợ cấp mất việc làm,Provision for severance allowances,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,125,bsa74,2,bsa67,0,Dự phòng các khoản công nợ dài hạn,Provision for long-term liabilites,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,126,bsa76,2,bsa67,0,Doanh thu chưa thực hiện,Deferred revenue,VND,"dương (0 % ô âm, n=44)",bundle JS nguồn
+BH,BS,127,bsa77,2,bsa67,0,Quỹ phát triển khoa học và công nghệ,Technology-science development fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,128,bsa75,1,,1,Dự phòng nghiệp vụ bảo hiểm (trước 2014),Reserves (before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,129,bsi151,2,bsa75,0,Dự phòng phí chưa được hưởng (trước 2014),Unearned premium reserve (before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,130,bsi152,2,bsa75,0,Dự phòng toán học (trước 2014),Technical reserve (before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,131,bsi153,2,bsa75,0,Dự phòng bồi thường (trước 2014),Claim reserve (before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,132,bsi154,2,bsa75,0,Dự phòng dao động lớn (trước 2014),Catastrophe reserve (before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,133,bsi155,2,bsa75,0,Dự phòng chia lãi (trước 2014),Dividend reseve (before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,134,bsi156,2,bsa75,0,Dự phòng bảo đảm cân đối (trước 2014),Equalization Reserve (Before 2014),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,135,bsa78,1,,0,VỐN CHỦ SỞ HỮU,OWNER'S EQUITY,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,136,bsa79,1,,1,Vốn chủ sở hữu,Capital and reserves,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,137,bsa80,2,bsa79,1,Vốn đầu tư của chủ sở hữu,Paid-in capital,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,138,bsb120,3,bsa80,0,Cổ phiếu ưu đãi — Vốn đầu tư của chủ sở hữu,Preferred shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,139,bsa175,3,bsa80,0,Cổ phiếu phổ thông,Common shares,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,BS,140,bsa81,2,bsa79,0,Thặng dư vốn cổ phần,Capital surplus,VND,"hai dấu (10 % ô âm, n=102)",bundle JS nguồn
+BH,BS,141,bsa82,2,bsa79,0,Vốn khác,Owner's other capital,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,142,bsa83,2,bsa79,0,Cổ phiếu quỹ,Treasury Shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,143,bsa84,2,bsa79,0,Chêch lệch đánh giá lại tài sản,Differences upon assets revaluation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,144,bsa85,2,bsa79,0,Chêch lệch tỷ giá,Foreign exchange differences,VND,"hai dấu (43 % ô âm, n=30)",bundle JS nguồn
+BH,BS,145,bsa86,2,bsa79,0,Quỹ đầu tư và phát triển,Investment and development funds,VND,"dương (0 % ô âm, n=87)",bundle JS nguồn
+BH,BS,146,bsa87,2,bsa79,0,Quỹ dự phòng tài chính,Financial reserve funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,147,bsa88,2,bsa79,0,Quỹ dự trữ bắt buộc,Statutory reserve,VND,"dương (0 % ô âm, n=130)",bundle JS nguồn
+BH,BS,148,bsa89,2,bsa79,0,Quỹ khác,Other funds,VND,"dương (0 % ô âm, n=35)",bundle JS nguồn
+BH,BS,149,bsa90,2,bsa79,1,Lợi nhuận sau thuế chưa phân phối,Undistributed earnings,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,BS,150,bsa177,3,bsa90,0,LNST chưa phân phối lũy kế đến cuối kỳ trước,Beginning accumulated undistritbuted earning,VND,"dương (0 % ô âm, n=72)",bundle JS nguồn
+BH,BS,151,bsa178,3,bsa90,0,LNST chưa phân phối kỳ này,Current period undistributed earnings,VND,"dương (1 % ô âm, n=142)",bundle JS nguồn
+BH,BS,152,bsa91,2,bsa79,0,Quỹ hỗ trợ sắp xếp doanh nghiệp,Enterprise arragement fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,153,bsa210,2,bsa79,0,Lợi ích cổ đông thiểu số,Minority interest,VND,"dương (0 % ô âm, n=64)",bundle JS nguồn
+BH,BS,154,bsa92,1,,1,Vốn ngân sách nhà nước — tổng,Budget sources and other funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,155,bsa94,2,bsa92,0,Vốn ngân sách nhà nước — chi tiết,Budget sources and other funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,156,bsa93,2,bsa92,0,Quỹ khen thưởng phúc lợi (trước 2010),Bonus and welfare funds (before 2010),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,157,bsa211,2,bsa92,0,Nguồn kinh phí đã hình thành TSCĐ,Funds used for fixed asset acquisitions,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,158,bsa95,1,,0,LỢI ÍCH CỔ ĐÔNG THIỂU SỐ (trước 2015),MINORITY INTEREST (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,BS,159,bsa96,1,,0,TỔNG CỘNG NGUỒN VỐN,TOTAL RESOURCES,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+CK,BS,1,bsa53,1,,0,TỔNG CỘNG TÀI SẢN,TOTAL ASSETS,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,2,bsa1,1,,0,TÀI SẢN NGẮN HẠN,CURRENT ASSETS,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,3,bss214,1,,1,Tài sản tài chính ngắn hạn,Short-term financial assets,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CK,BS,4,bsa2,2,bss214,1,Tiền và tương đương tiền,Cash and cash equivalents,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,5,bsa3,3,bsa2,0,Tiền,Cash,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,6,bsa4,3,bsa2,0,Các khoản tương đương tiền,Cash equivalents,VND,"dương (0 % ô âm, n=231)",bundle JS nguồn
+CK,BS,7,bsa5,2,bss214,1,Giá trị thuần đầu tư tài sản tài chính ngắn hạn,Short-term investments,VND,"dương (0 % ô âm, n=457)",bundle JS nguồn
+CK,BS,8,bsa6,3,bsa5,0,Các tài sản tài chính ghi nhận thông qua lãi/lỗ (FVTPL),Short-term investmets,VND,"dương (0 % ô âm, n=428)",bundle JS nguồn
+CK,BS,9,bsb108,3,bsa5,0,Các khoản đầu tư nắm giữ đến ngày đáo hạn (HTM),Held-to-maturity investment,VND,"dương (0 % ô âm, n=252)",bundle JS nguồn
+CK,BS,10,bss215,3,bsa5,0,Các khoản cho vay,Loans,VND,"dương (0 % ô âm, n=437)",bundle JS nguồn
+CK,BS,11,bss216,3,bsa5,0,Các khoản tài chính sẵn sàng để bán (AFS),Available for sales assets,VND,"dương (0 % ô âm, n=210)",bundle JS nguồn
+CK,BS,12,bsa7,3,bsa5,0,Dự phòng giảm giá chứng khoán kinh doanh,Provision for diminution,VND,"âm theo quy ước nguồn (100 % ô âm, n=308)",bundle JS nguồn
+CK,BS,13,bsa8,2,bss214,1,Tổng các khoản phải thu,Accounts receivables,VND,"dương (1 % ô âm, n=473)",bundle JS nguồn
+CK,BS,14,bss217,3,bsa8,0,Các khoản phải thu (từ 2016),Receivables (from 2016),VND,"dương (0 % ô âm, n=431)",bundle JS nguồn
+CK,BS,15,bsa9,3,bsa8,0,Phải thu khách hàng,Trade accounts receivable,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,16,bss223,3,bsa8,0,Thuế giá trị gia tăng được khấu trừ,Deductible value added tax,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,17,bss224,3,bsa8,0,Phải thu các dịch vụ CTCK cung cấp,Receivables from services provided by the securities,VND,"dương (0 % ô âm, n=442)",bundle JS nguồn
+CK,BS,18,bsa10,3,bsa8,0,Trả trước người bán,Prepayments to suppliers,VND,"dương (0 % ô âm, n=426)",bundle JS nguồn
+CK,BS,19,bsa11,3,bsa8,0,Phải thu nội bộ,Intercompany receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,20,bss225,3,bsa8,0,Phải thu về lỗi giao dịch CK,Receivables arise from transaction errors,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,21,bss133,3,bsa8,0,Phải thu về hoạt động giao dịch chứng khoán,Receivable from trading stocks,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,22,bsa12,3,bsa8,0,Phải thu về XDCB,Construction contract in progress,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,23,bsa159,3,bsa8,0,Phải thu về cho vay ngắn hạn,Short-term loans receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,24,bsa13,3,bsa8,0,Phải thu khác,Other receivables,VND,"dương (0 % ô âm, n=420)",bundle JS nguồn
+CK,BS,25,bss226,3,bsa8,0,Dự phòng suy giảm giá trị các khoản phải thu,Provision for short-term receivables,VND,"âm theo quy ước nguồn (100 % ô âm, n=346)",bundle JS nguồn
+CK,BS,26,bsa14,3,bsa8,0,Dự phòng nợ khó đòi,Provision for doubtful debts,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,27,bsi141,3,bsa8,0,Tài sản thiếu chờ xử lý,Shortage of current assets watiting for solution,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,28,bsa15,2,bss214,1,Hàng tồn kho (Ròng),Inventories (Net),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,29,bsa16,3,bsa15,0,Hàng tồn kho,Inventories,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,30,bsa17,3,bsa15,0,Dự phòng giảm giá HTK,Provision for decline in inventories,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,31,bsa18,1,,1,Tài sản lưu động khác — tổng,Other current assets,VND,"dương (0 % ô âm, n=469)",bundle JS nguồn
+CK,BS,32,bss227,2,bsa18,0,Tạm ứng,Advance payment,VND,"dương (0 % ô âm, n=402)",bundle JS nguồn
+CK,BS,33,bss228,2,bsa18,0,"Vật tư văn phòng, công cụ, dụng cụ",Tools and equipments,VND,"dương (0 % ô âm, n=164)",bundle JS nguồn
+CK,BS,34,bsa19,2,bsa18,0,Chi phí trả trước ngắn hạn,Short-term prepayments,VND,"dương (0 % ô âm, n=446)",bundle JS nguồn
+CK,BS,35,bss229,2,bsa18,0,"Cầm cố, thế chấp, ký quỹ và ký cược ngắn hạn",Short-term Collaterals,VND,"dương (0 % ô âm, n=275)",bundle JS nguồn
+CK,BS,36,bsa20,2,bsa18,0,Thuế VAT được khấu trừ,VAT to be claimed,VND,"dương (0 % ô âm, n=107)",bundle JS nguồn
+CK,BS,37,bsa21,2,bsa18,0,Phải thu thuế khác,Other taxes receivables,VND,"dương (0 % ô âm, n=175)",bundle JS nguồn
+CK,BS,38,bsa160,2,bsa18,0,Giao dịch mua bán lại trái phiếu chính phủ — Tài sản lưu động khác,Government bonds purchased for resales,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,39,bsa22,2,bsa18,0,Tài sản lưu động khác — chi tiết,Other current assets,VND,"dương (0 % ô âm, n=120)",bundle JS nguồn
+CK,BS,40,bss230,2,bsa18,0,Dự phòng suy giảm giá trị TSNH khác,Provision for other current assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,41,bsa23,1,,0,TÀI SẢN DÀI HẠN,LONG-TERM ASSETS,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,42,bss231,1,,1,Tài sản tài chính dài hạn,Long-term financial assets,VND,"dương (0 % ô âm, n=203)",bundle JS nguồn
+CK,BS,43,bsa24,2,bss231,1,Phải thu dài hạn,Long-term trade receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,44,bsa25,3,bsa24,0,Phải thu khách hàng dài hạn,Long-term trade receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,45,bsa161,3,bsa24,0,Trả trước người bán dài hạn,Long-term prepayments to suppliers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,46,bss134,3,bsa24,0,Vốn kinh doanh ở các đơn vị trực thuộc,Paid-in capital in wholly-owned subsidiaries,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,47,bsa26,3,bsa24,0,Phải thu nội bộ dài hạn,Long-term intercompany receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,48,bsa162,3,bsa24,0,Phải thu về cho vay dài hạn,Long-term loans receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,49,bsa27,3,bsa24,0,Phải thu dài hạn khác,Other long-term receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,50,bsa28,3,bsa24,0,Dự phòng phải thu dài hạn,Provision for doubtful long-term receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,51,bsa43,2,bss231,1,Đầu tư dài hạn,Long-term investments,VND,"dương (1 % ô âm, n=202)",bundle JS nguồn
+CK,BS,52,bsa44,3,bsa43,0,Đầu tư vào các công ty con,Investments in subsidiaries,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,53,bsa45,3,bsa43,0,Đầu tư vào công ty liên kết,Investments in associates,VND,"dương (0 % ô âm, n=31)",bundle JS nguồn
+CK,BS,54,bss189,3,bsa43,0,Đầu tư chứng khoán dài hạn,Long-term securities investment,VND,"dương (0 % ô âm, n=100)",bundle JS nguồn
+CK,BS,55,bsa46,3,bsa43,0,Đầu tư dài hạn khác,Other long-term investment,VND,"dương (0 % ô âm, n=122)",bundle JS nguồn
+CK,BS,56,bsa47,3,bsa43,0,Dự phòng giảm giá tài sản tài chính dài hạn,Provision for long-term investments,VND,"âm theo quy ước nguồn (100 % ô âm, n=50)",bundle JS nguồn
+CK,BS,57,bsa29,1,,1,Tài sản cố định,Fixed assets,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CK,BS,58,bsa30,2,bsa29,1,GTCL TSCĐ hữu hình,Tangible fixed assets,VND,"dương (0 % ô âm, n=467)",bundle JS nguồn
+CK,BS,59,bsa31,3,bsa30,0,Nguyên giá TSCĐ hữu hình,Cost,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,60,bsa32,3,bsa30,0,Khấu hao lũy kế TSCĐ hữu hình,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=473)",bundle JS nguồn
+CK,BS,61,bss232,3,bsa30,0,Đánh giá TSCĐHH theo giá trị hợp lý,Revaluation of tangible fixed assets using fair value model,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,62,bsa33,2,bsa29,1,GTCL tài sản thuê tài chính,Finance lease assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,63,bsa34,3,bsa33,0,Nguyên giá tài sản thuê tài chính,Cost,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,64,bsa35,3,bsa33,0,Khấu hao lũy kế tài sản thuê tài chính,Accumulated depreciation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,65,bss233,3,bsa33,0,Đánh giá TSCĐTTC theo giá trị hợp lý,Revaluation of fixed assets in financial lease using fair value model,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,66,bsa36,2,bsa29,1,GTCL tài sản cố định vô hình,Intangible fixed assets,VND,"dương (0 % ô âm, n=455)",bundle JS nguồn
+CK,BS,67,bsa37,3,bsa36,0,Nguyên giá TSCĐ vô hình,Cost,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,68,bsa38,3,bsa36,0,Khấu hao lũy kế TSCĐ vô hình,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=473)",bundle JS nguồn
+CK,BS,69,bss234,3,bsa36,0,Đánh giá TSCĐVH theo giá trị hợp lý,Revaluation of intangible fixed assets using fair value model,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,70,bsa39,2,bsa29,0,Xây dựng cơ bản dở dang (trước 2015),Construction in progress (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,71,bsa40,1,,1,Giá trị ròng bất động sản đầu tư,Investment properties,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,72,bsa41,2,bsa40,0,Nguyên giá bất động sản đầu tư,Cost,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,73,bsa42,2,bsa40,0,Khấu hao lũy kế bất động sản đầu tư,Accumulated depreciation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,74,bss235,2,bsa40,0,Đánh giá BĐSĐT theo giá trị hợp lý,Revaluation of investment property using fair value model,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,75,bsa163,1,,1,Tài sản dở dang dài hạn,Long-term incomplete assets,VND,"dương (0 % ô âm, n=146)",bundle JS nguồn
+CK,BS,76,bsa164,2,bsa163,0,"Chi phí sản xuất, kinh doanh dở dang dài hạn",Long-term cost of work in progress,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,77,bsa188,2,bsa163,0,Xây dựng cơ bản dở dang,Construction in Progress,VND,"dương (0 % ô âm, n=146)",bundle JS nguồn
+CK,BS,78,bsa49,1,,1,Tài sản dài hạn khác,Other long-term assets,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CK,BS,79,bss236,2,bsa49,0,"Cầm cố, thế chấp, ký quỹ và ký cược dài hạn",Long-term collaterals,VND,"dương (0 % ô âm, n=390)",bundle JS nguồn
+CK,BS,80,bsa50,2,bsa49,0,Trả trước dài hạn,Long-term prepayments,VND,"dương (0 % ô âm, n=427)",bundle JS nguồn
+CK,BS,81,bsa51,2,bsa49,0,Thuế thu nhập hoãn lại phải thu,Deferred income tax assets,VND,"dương (0 % ô âm, n=113)",bundle JS nguồn
+CK,BS,82,bsa166,2,bsa49,0,"Thiết bị, vật tư, phụ tùng thay thế dài hạn","Long-term equipment, material and spare parts",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,83,bss212,2,bsa49,0,Tiền chi nộp quỹ hỗ trợ thanh toán,Payments to Settlement Assistance Fund,VND,"dương (0 % ô âm, n=460)",bundle JS nguồn
+CK,BS,84,bsa52,2,bsa49,0,Các tài sản dài hạn khác,Other long-term assets,VND,"dương (0 % ô âm, n=123)",bundle JS nguồn
+CK,BS,85,bsa209,2,bsa49,0,Lợi thế thương mại,Goodwill,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,86,bss237,1,,0,Dự phòng suy giảm giá trị tài sản dài hạn,Provision for long term assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,87,bsa54,1,,0,NỢ PHẢI TRẢ,LIABILITIES,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,88,bsa55,1,,1,Nợ ngắn hạn,Current liabilities,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,89,bsa56,2,bsa55,1,Vay và nợ thuê tài chính ngắn hạn,Short-term loans,VND,"dương (0 % ô âm, n=285)",bundle JS nguồn
+CK,BS,90,bss238,3,bsa56,0,Vay nợ ngắn hạn,Short-term loans,VND,"dương (0 % ô âm, n=284)",bundle JS nguồn
+CK,BS,91,bss239,3,bsa56,0,Nợ thuê tài chính ngắn hạn,Short-term finance lease,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,92,bss240,2,bsa55,0,Vay tài sản tài chính ngắn hạn,Short-term financial assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,93,bss241,2,bsa55,0,Trái phiếu chuyển đổi ngắn hạn,Short-term convertible bonds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,94,bss242,2,bsa55,0,Trái phiếu phát hành ngắn hạn,Short-term bonds issued,VND,"dương (0 % ô âm, n=93)",bundle JS nguồn
+CK,BS,95,bss243,2,bsa55,0,Vay quỹ hỗ trợ thanh toán,Loans from payable assistance fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,96,bss135,2,bsa55,0,Phải trả hoạt động giao dịch chứng khoán,Payables to securities trading,VND,"dương (0 % ô âm, n=359)",bundle JS nguồn
+CK,BS,97,bss244,2,bsa55,0,Phải trả về lỗi giao dịch các tài sản tài chính,Payable arise from transaction errors,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,98,bsa57,2,bsa55,0,Phải trả người bán ngắn hạn,Trade accounts payable,VND,"dương (0 % ô âm, n=419)",bundle JS nguồn
+CK,BS,99,bsa58,2,bsa55,0,Người mua trả tiền trước ngắn hạn,Advances from customers,VND,"dương (0 % ô âm, n=364)",bundle JS nguồn
+CK,BS,100,bsa59,2,bsa55,0,Các khoản phải trả về thuế,Taxes and other payable to State Budget,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CK,BS,101,bsa60,2,bsa55,0,Phải trả người lao động,Payable to employees,VND,"dương (0 % ô âm, n=417)",bundle JS nguồn
+CK,BS,102,bss245,2,bsa55,0,Các khoản trích nộp phúc lợi nhân viên,Employees' welfare payable to authorities,VND,"dương (0 % ô âm, n=345)",bundle JS nguồn
+CK,BS,103,bsa61,2,bsa55,0,Chi phí phải trả,Accrued expenses,VND,"dương (0 % ô âm, n=442)",bundle JS nguồn
+CK,BS,104,bsa62,2,bsa55,0,Phải trả nội bộ,Intercompany payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,105,bsa167,2,bsa55,0,Doanh thu chưa thực hiện ngắn hạn,Short-term unrealized revenue,VND,"dương (0 % ô âm, n=93)",bundle JS nguồn
+CK,BS,106,bss246,2,bsa55,0,"Nhận ký quỹ, ký cược ngắn hạn",Short-term collaterals receivables,VND,"dương (0 % ô âm, n=78)",bundle JS nguồn
+CK,BS,107,bsa63,2,bsa55,0,Phải trả về xây dựng cơ bản,Construction contract in progress,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,108,bss136,2,bsa55,0,"Phải trả cổ tức, gốc và lãi trái phiếu","Dividend, principal and interests payables",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,109,bss137,2,bsa55,0,Phải trả tổ chức phát hành chứng khoán,Payables to securities issues,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,110,bsa64,2,bsa55,0,Phải trả khác,Other payables,VND,"dương (0 % ô âm, n=449)",bundle JS nguồn
+CK,BS,111,bsa65,2,bsa55,0,Dự phòng các khoản phải trả ngắn hạn,Provision for short-term liabilities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,112,bsa66,2,bsa55,0,Quỹ khen thưởng phúc lợi,Bonus and welfare funds,VND,"dương (0 % ô âm, n=295)",bundle JS nguồn
+CK,BS,113,bsa168,2,bsa55,0,Quỹ bình ổn giá,Price stabilization fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,114,bsa169,2,bsa55,0,Giao dịch mua bán lại trái phiếu chính phủ — Nợ ngắn hạn,Government bonds purchased for resale,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,115,bsa67,1,,1,Nợ dài hạn,Long-term liabilities,VND,"dương (0 % ô âm, n=269)",bundle JS nguồn
+CK,BS,116,bsa71,2,bsa67,1,Vay và nợ thuê tài sàn tài chính dài hạn,Long-term loans,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,117,bss247,3,bsa71,0,Vay dài hạn,Long-term loans,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,118,bss248,3,bsa71,0,Nợ thuê tài chính dài hạn,Long-term finance lease,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,119,bss249,2,bsa67,0,Vay tài sản tài chính dài hạn,Long-term financial assets loans,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,120,bsa173,2,bsa67,0,Trái phiếu chuyển đổi dài hạn,Convertible bonds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,121,bss250,2,bsa67,0,Trái phiếu phát hành dài hạn,Long-term bonds,VND,"dương (0 % ô âm, n=88)",bundle JS nguồn
+CK,BS,122,bsa68,2,bsa67,0,Phải trả nhà cung cấp dài hạn,Long-term trade payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,123,bsa170,2,bsa67,0,Người mua trả tiền trước dài hạn,Long-term advances from customers,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,124,bsa171,2,bsa67,0,Chi phí phải trả dài hạn,Long-term accrued expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,125,bsa69,2,bsa67,0,Phải trả nội bộ dài hạn,Long-term intercompany payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,126,bsa172,2,bsa67,0,Phải trả nội bộ về vốn kinh doanh,Intra-company payables for operating capital received,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,127,bsa76,2,bsa67,0,Doanh thu chưa thực hiện,Deferred revenue,VND,"dương (0 % ô âm, n=40)",bundle JS nguồn
+CK,BS,128,bss251,2,bsa67,0,"Nhận ký quỹ, ký cược dài hạn",Long-term collaterals received,VND,"dương (0 % ô âm, n=44)",bundle JS nguồn
+CK,BS,129,bsa70,2,bsa67,0,Phải trả dài hạn khác,Other long-term payables,VND,"dương (0 % ô âm, n=31)",bundle JS nguồn
+CK,BS,130,bsa174,2,bsa67,0,Cổ phiếu ưu đãi,Preferred shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,131,bsa73,2,bsa67,0,Dự phòng trợ cấp thôi việc,Provision for severance allowances,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,132,bsa74,2,,0,Dự phòng các khoản công nợ dài hạn,Provision for long-term liabilities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,133,bss138,2,bsa67,0,Quỹ bảo vệ nhà đầu tư,Provision for compensation of investors,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,134,bsa72,2,bsa67,0,Thuế thu nhập hoãn lại phải trả,Deferred income tax liabilities,VND,"dương (0 % ô âm, n=147)",bundle JS nguồn
+CK,BS,135,bsa77,2,bsa67,0,Quỹ phát triển khoa học công nghệ,Technology-science development fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,136,bsa78,1,,0,VỐN CHỦ SỞ HỮU,OWNER'S EQUITY,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,137,bsa79,1,,1,Vốn và các quỹ,Capital and reserves,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,138,bss252,2,bsa79,1,Vốn đầu tư của chủ sở hữu,Sharholders' equity,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CK,BS,139,bsa80,3,bss252,0,Vốn góp,Paid-in capital,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,140,bsa81,3,bss252,0,Thặng dư vốn cổ phần,Capital surplus,VND,"hai dấu (10 % ô âm, n=251)",bundle JS nguồn
+CK,BS,141,bsa176,3,bss252,0,Quyền chọn chuyển đổi trái phiếu,Conversion options on convertible bonds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,142,bsa82,3,bss252,0,Vốn khác,Owner's other capital,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,143,bsa83,3,bss252,0,Cổ phiếu quỹ,Treasury shares,VND,"âm theo quy ước nguồn (100 % ô âm, n=121)",bundle JS nguồn
+CK,BS,144,bsa84,2,bsa79,0,Chêch lệch đánh giá lại tài sản,Differences upon asset revaluation,VND,"hai dấu (42 % ô âm, n=113)",bundle JS nguồn
+CK,BS,145,bsa85,2,bsa79,0,Chêch lệch tỷ giá,Foreign exchange differences,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,146,bss253,2,bsa79,0,Quỹ dự trữ điều lệ,Charter reserve,VND,"dương (0 % ô âm, n=332)",bundle JS nguồn
+CK,BS,147,bsa86,2,bsa79,0,Quỹ đầu tư và phát triển,Investment and development,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,148,bsa87,2,bsa79,0,Quỹ dự phòng tài chính,Financial reserve funds,VND,"dương (0 % ô âm, n=371)",bundle JS nguồn
+CK,BS,149,bsa89,2,bsa79,0,Quỹ khác,Other funds,VND,"dương (0 % ô âm, n=82)",bundle JS nguồn
+CK,BS,150,bsa90,2,bsa79,1,Lợi nhuận chưa phân phối,Undistributed earnings,VND,"hai dấu (23 % ô âm, n=472)",bundle JS nguồn
+CK,BS,151,bss254,3,bsa90,0,Lợi nhuận đã thực hiện,Realized gain,VND,"hai dấu (21 % ô âm, n=469)",bundle JS nguồn
+CK,BS,152,bss255,3,bsa90,0,Lợi nhuận chưa thực hiện,Unrealized gain,VND,"hai dấu (47 % ô âm, n=355)",bundle JS nguồn
+CK,BS,153,bsa210,2,bsa79,0,Lợi ích cổ đông thiểu số,Minority interest,VND,"dương (0 % ô âm, n=36)",bundle JS nguồn
+CK,BS,154,bsa92,1,,1,Vốn Ngân sách nhà nước và quỹ khác,Budget sources and other funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,155,bsa93,2,bsa92,0,"Quỹ khen thưởng , phúc lợi (trước 2010)",Bonus and welfare funds (before 2010),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,156,bsa94,2,bsa92,0,Vốn ngân sách nhà nước,Budget sources and other funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,157,bsa211,2,bsa92,0,Nguồn kinh phí đã hình thành TSCĐ,Funds used for fixed asset acquisitions,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,158,bsa95,1,,0,LỢI ÍCH CỦA CỔ ĐÔNG THIỂU SỐ (trước 2015),MINORITY INTEREST (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,159,bsa96,1,,0,TỔNG CỘNG NGUỒN VỐN,TOTAL RESOURCES,VND,"dương (0 % ô âm, n=473)",bundle JS nguồn
+CK,BS,160,bss256,1,,0,LỢI NHUẬN ĐÃ PHÂN PHỐI CHO NHÀ ĐẦU TƯ,DISTRIBUTED PROFIT TO INVESTOR,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,BS,161,bss257,1,,0,Lợi nhuận đã phân phối cho nhà đầu trong năm,Distributed profit to investor during the year,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,1,bsa53,1,,0,TỔNG TÀI SẢN,TOTAL ASSETS,VND,"dương (0 % ô âm, n=15017)",bundle JS nguồn
+CT,BS,2,bsa1,1,,0,TÀI SẢN NGẮN HẠN,CURRENT ASSETS,VND,"dương (0 % ô âm, n=15015)",bundle JS nguồn
+CT,BS,3,bsa2,1,,1,Tiền và tương đương tiền,Cash and cash equivalents,VND,"dương (0 % ô âm, n=15016)",bundle JS nguồn
+CT,BS,4,bsa3,2,bsa2,0,Tiền,Cash,VND,"dương (0 % ô âm, n=15014)",bundle JS nguồn
+CT,BS,5,bsa4,2,bsa2,0,Các khoản tương đương tiền,Cash equivalents,VND,"dương (0 % ô âm, n=8029)",bundle JS nguồn
+CT,BS,6,bsa5,1,,1,Giá trị thuần đầu tư ngắn hạn,Short-term investments,VND,"dương (0 % ô âm, n=8792)",bundle JS nguồn
+CT,BS,7,bsa6,2,bsa5,0,Đầu tư ngắn hạn,Short-term investments,VND,"dương (0 % ô âm, n=2413)",bundle JS nguồn
+CT,BS,8,bsa7,2,bsa5,0,Dự phòng đầu tư ngắn hạn,Provision for diminution,VND,"âm theo quy ước nguồn (100 % ô âm, n=1492)",bundle JS nguồn
+CT,BS,9,bsb108,2,bsa5,0,Đầu tư nắm giữ đến ngày đáo hạn — Giá trị thuần đầu tư ngắn hạn,Held-to-maturity investment,VND,"dương (0 % ô âm, n=7920)",bundle JS nguồn
+CT,BS,10,bsa8,1,,1,Các khoản phải thu,Accounts receivable,VND,"dương (0 % ô âm, n=15009)",bundle JS nguồn
+CT,BS,11,bsa9,2,bsa8,0,Phải thu khách hàng,Trade accounts receivable,VND,"dương (0 % ô âm, n=14842)",bundle JS nguồn
+CT,BS,12,bsa10,2,bsa8,0,Trả trước người bán,Prepayments to suppliers,VND,"dương (0 % ô âm, n=14642)",bundle JS nguồn
+CT,BS,13,bsa11,2,bsa8,0,Phải thu nội bộ,Intercompany receivables,VND,"dương (1 % ô âm, n=133)",bundle JS nguồn
+CT,BS,14,bsa12,2,bsa8,0,Phải thu về XDCB,Construction contract in progress receivables,VND,"dương (0 % ô âm, n=132)",bundle JS nguồn
+CT,BS,15,bsa159,2,bsa8,0,Phải thu về cho vay ngắn hạn,Short-term loans receivables,VND,"dương (0 % ô âm, n=3299)",bundle JS nguồn
+CT,BS,16,bsa13,2,bsa8,0,Phải thu khác,Other receivables,VND,"dương (0 % ô âm, n=14870)",bundle JS nguồn
+CT,BS,17,bsa14,2,bsa8,0,Dự phòng nợ khó đòi,Provision for doubtful debts,VND,"âm theo quy ước nguồn (100 % ô âm, n=11230)",bundle JS nguồn
+CT,BS,18,bsi141,2,bsa8,0,Tài sản thiếu chờ xử lý,Shortage of current assets waiting for solution,VND,"dương (0 % ô âm, n=1757)",bundle JS nguồn
+CT,BS,19,bsa15,1,,1,"Hàng tồn kho, ròng",Inventories,VND,"dương (0 % ô âm, n=14394)",bundle JS nguồn
+CT,BS,20,bsa16,2,bsa15,0,Hàng tồn kho,Inventories,VND,"dương (0 % ô âm, n=14422)",bundle JS nguồn
+CT,BS,21,bsa17,2,bsa15,0,Dự phòng giảm giá HTK,Provision for decline in inventories,VND,"âm theo quy ước nguồn (100 % ô âm, n=4959)",bundle JS nguồn
+CT,BS,22,bsa18,1,,1,Tài sản lưu động khác — tổng,Other current assets,VND,"dương (0 % ô âm, n=14292)",bundle JS nguồn
+CT,BS,23,bsa19,2,bsa18,0,Trả trước ngắn hạn,Short-term prepaid expenses,VND,"dương (0 % ô âm, n=12109)",bundle JS nguồn
+CT,BS,24,bsa20,2,bsa18,0,Thuế VAT phải thu,VAT to be claimed,VND,"dương (0 % ô âm, n=10534)",bundle JS nguồn
+CT,BS,25,bsa21,2,bsa18,0,Phải thu thuế khác,Other taxes receivable,VND,"dương (0 % ô âm, n=9172)",bundle JS nguồn
+CT,BS,26,bsa160,2,bsa18,0,Giao dịch mua bán lại trái phiếu chính phủ — Tài sản lưu động khác,Government bonds purchased for resale,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,27,bsa22,2,bsa18,0,Tài sản lưu động khác — chi tiết,Other current assets,VND,"dương (2 % ô âm, n=262)",bundle JS nguồn
+CT,BS,28,bsa23,1,,0,TÀI SẢN DÀI HẠN,LONG-TERM ASSETS,VND,"dương (0 % ô âm, n=14978)",bundle JS nguồn
+CT,BS,29,bsa24,1,,1,Phải thu dài hạn,Long-term trade receivables,VND,"dương (0 % ô âm, n=8929)",bundle JS nguồn
+CT,BS,30,bsa25,2,bsa24,0,Phải thu khách hàng dài hạn,Long-term trade receivables from customers,VND,"dương (0 % ô âm, n=1049)",bundle JS nguồn
+CT,BS,31,bsa161,2,bsa24,0,Trả trước người bán dài hạn,Long-term prepayments to suppliers,VND,"dương (0 % ô âm, n=680)",bundle JS nguồn
+CT,BS,32,bss134,2,bsa24,0,Vốn kinh doanh ở các đơn vị trực thuộc,Paid-in capital in wholly-owned subsidiaries,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,33,bsa26,2,bsa24,0,Phải thu nội bộ dài hạn,Long-term intercompany receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,34,bsa162,2,bsa24,0,Phải thu về cho vay dài hạn,Long-term loans receivables,VND,"dương (0 % ô âm, n=1057)",bundle JS nguồn
+CT,BS,35,bsa27,2,bsa24,0,Phải thu dài hạn khác,Other long-term receivables,VND,"dương (0 % ô âm, n=8544)",bundle JS nguồn
+CT,BS,36,bsa28,2,bsa24,0,Dự phòng phải thu dài hạn,Provision for doubtful LT receivable,VND,"âm theo quy ước nguồn (100 % ô âm, n=788)",bundle JS nguồn
+CT,BS,37,bsa29,1,,1,Tài sản cố định,Fixed assets,VND,"dương (0 % ô âm, n=14776)",bundle JS nguồn
+CT,BS,38,bsa30,2,bsa29,1,GTCL TSCĐ hữu hình,Tangible fixed assets,VND,"dương (0 % ô âm, n=14747)",bundle JS nguồn
+CT,BS,39,bsa31,3,bsa30,0,Nguyên giá TSCĐ hữu hình,Cost,VND,"dương (0 % ô âm, n=14898)",bundle JS nguồn
+CT,BS,40,bsa32,3,bsa30,0,Khấu hao lũy kế TSCĐ hữu hình,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=14893)",bundle JS nguồn
+CT,BS,41,bsa33,2,bsa29,1,GTCL Tài sản thuê tài chính,Finance lease assets,VND,"dương (0 % ô âm, n=1624)",bundle JS nguồn
+CT,BS,42,bsa34,3,bsa33,0,Nguyên giá tài sản thuê tài chính,Cost,VND,"dương (0 % ô âm, n=1648)",bundle JS nguồn
+CT,BS,43,bsa35,3,bsa33,0,Khấu hao lũy kế tài sản thuê tài chính,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=1618)",bundle JS nguồn
+CT,BS,44,bsa36,2,bsa29,1,GTCL tài sản cố định vô hình,Intangible fixed assets,VND,"dương (0 % ô âm, n=10298)",bundle JS nguồn
+CT,BS,45,bsa37,3,bsa36,0,Nguyên giá TSCĐ vô hình,Cost,VND,"dương (0 % ô âm, n=11966)",bundle JS nguồn
+CT,BS,46,bsa38,3,bsa36,0,Khấu khao lũy kế TSCĐ vô hình,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=11251)",bundle JS nguồn
+CT,BS,47,bsa40,1,,1,Giá trị ròng tài sản đầu tư,Investment properties,VND,"dương (0 % ô âm, n=3598)",bundle JS nguồn
+CT,BS,48,bsa41,2,bsa40,0,Nguyên giá tài sản đầu tư,Cost,VND,"dương (0 % ô âm, n=3718)",bundle JS nguồn
+CT,BS,49,bsa42,2,bsa40,0,Khấu hao lũy kế tài sản đầu tư,Accumulated depreciation,VND,"âm theo quy ước nguồn (100 % ô âm, n=3473)",bundle JS nguồn
+CT,BS,50,bsa163,1,,1,Tài sản dở dang dài hạn,Long-term incomplete assets,VND,"dương (0 % ô âm, n=10619)",bundle JS nguồn
+CT,BS,51,bsa164,2,bsa163,0,"Chi phí sản xuất, kinh doanh dở dang dài hạn",Long-term cost of work in progress,VND,"dương (0 % ô âm, n=1274)",bundle JS nguồn
+CT,BS,52,bsa39,2,bsa163,0,Xây dựng cơ bản dở dang,Construction in progress,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,53,bsa43,1,,1,Đầu tư dài hạn,Long-term investments,VND,"dương (0 % ô âm, n=8740)",bundle JS nguồn
+CT,BS,54,bsa44,2,bsa43,0,Đầu tư vào các công ty con,Investments in subsidiaries,VND,"dương (2 % ô âm, n=118)",bundle JS nguồn
+CT,BS,55,bsa45,2,bsa43,0,Đầu tư vào các công ty liên kết,Investments in associates,VND,"dương (0 % ô âm, n=5560)",bundle JS nguồn
+CT,BS,56,bsa46,2,bsa43,0,Đầu tư dài hạn khác,Other long-term investments,VND,"dương (0 % ô âm, n=6731)",bundle JS nguồn
+CT,BS,57,bsa47,2,bsa43,0,Dự phòng giảm giá đầu tư dài hạn,Provision for long-term investments,VND,"âm theo quy ước nguồn (100 % ô âm, n=3938)",bundle JS nguồn
+CT,BS,58,bsa165,2,bsa43,0,Đầu tư nắm giữ đến ngày đáo hạn — Đầu tư dài hạn,Held-to-maturity investment,VND,"dương (0 % ô âm, n=2046)",bundle JS nguồn
+CT,BS,59,bsa48,1,,0,Lợi thế thương mại (trước 2015),Good will (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,60,bsa49,1,,1,Tài sản dài hạn khác,Other long-term assets,VND,"dương (0 % ô âm, n=13951)",bundle JS nguồn
+CT,BS,61,bsa50,2,bsa49,0,Trả trước dài hạn,Long-term prepayments,VND,"dương (0 % ô âm, n=13785)",bundle JS nguồn
+CT,BS,62,bsa51,2,bsa49,0,Thuế thu nhập hoãn lại phải thu,Deferred income tax assets,VND,"dương (0 % ô âm, n=4294)",bundle JS nguồn
+CT,BS,63,bsa166,2,bsa49,0,"Thiết bị, vật tư, phụ tùng thay thế dài hạn","Long-term equipment, material and spare parts",VND,"dương (0 % ô âm, n=706)",bundle JS nguồn
+CT,BS,64,bsa52,2,bsa49,0,Các tài sản dài hạn khác,Other long-term assets,VND,"dương (0 % ô âm, n=289)",bundle JS nguồn
+CT,BS,65,bsa209,2,bsa49,0,Lợi thế thương mại,Good will,VND,"dương (0 % ô âm, n=1783)",bundle JS nguồn
+CT,BS,66,bsa54,1,,0,NỢ PHẢI TRẢ,LIABILITIES,VND,"dương (0 % ô âm, n=15015)",bundle JS nguồn
+CT,BS,67,bsa55,1,,1,Nợ ngắn hạn,Current liabilities,VND,"dương (0 % ô âm, n=15015)",bundle JS nguồn
+CT,BS,68,bsa57,2,bsa55,0,Phải trả người bán,Trade accounts payable,VND,"dương (0 % ô âm, n=14886)",bundle JS nguồn
+CT,BS,69,bsa58,2,bsa55,0,Người mua trả tiền trước,Advances from customers,VND,"dương (0 % ô âm, n=13331)",bundle JS nguồn
+CT,BS,70,bss136,2,bsa55,0,"Phải trả cổ tức, lợi nhuận",Dividends and profits payable,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,71,bsa59,2,bsa55,0,Thuế và các khoản phải trả Nhà nước,Taxes and other payable to State Budget,VND,"dương (0 % ô âm, n=14806)",bundle JS nguồn
+CT,BS,72,bsa60,2,bsa55,0,Phải trả người lao động,Payable to employees,VND,"dương (0 % ô âm, n=14069)",bundle JS nguồn
+CT,BS,73,bsa61,2,bsa55,0,Chi phí phải trả,Accrued expenses,VND,"dương (0 % ô âm, n=13122)",bundle JS nguồn
+CT,BS,74,bsa62,2,bsa55,0,Phải trả nội bộ,Intercompany payables,VND,"dương (0 % ô âm, n=128)",bundle JS nguồn
+CT,BS,75,bsa63,2,bsa55,0,Phải trả về xây dựng cơ bản,Construction contract in progress payables,VND,"dương (0 % ô âm, n=56)",bundle JS nguồn
+CT,BS,76,bsa167,2,bsa55,0,Doanh thu chưa thực hiện ngắn hạn,Short-term unrealized revenue,VND,"dương (0 % ô âm, n=4876)",bundle JS nguồn
+CT,BS,77,bsa64,2,bsa55,0,Phải trả khác,Other payables,VND,"dương (0 % ô âm, n=14779)",bundle JS nguồn
+CT,BS,78,bsa56,2,bsa55,0,Vay ngắn hạn,Short-term borrowings,VND,"dương (0 % ô âm, n=11718)",bundle JS nguồn
+CT,BS,79,bsa65,2,bsa55,0,Dự phòng các khoản phải trả ngắn hạn,Provision for ST liabilities,VND,"dương (0 % ô âm, n=2675)",bundle JS nguồn
+CT,BS,80,bsa66,2,bsa55,0,"Quỹ khen thưởng, phúc lợi",Bonus and welfare funds,VND,"dương (2 % ô âm, n=13021)",bundle JS nguồn
+CT,BS,81,bsa168,2,bsa55,0,Quỹ bình ổn giá,Price stabilization fund,VND,"hai dấu (16 % ô âm, n=50)",bundle JS nguồn
+CT,BS,82,bsa169,2,bsa55,0,Giao dịch mua bán lại trái phiếu chính phủ — Nợ ngắn hạn,Government bonds purchased for resale,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,83,bsa67,1,,1,Nợ dài hạn,Long-term liabilities,VND,"dương (0 % ô âm, n=11936)",bundle JS nguồn
+CT,BS,84,bsa68,2,bsa67,0,Phải trả nhà cung cấp dài hạn,Long-term trade payables,VND,"dương (0 % ô âm, n=950)",bundle JS nguồn
+CT,BS,85,bsa170,2,bsa67,0,Người mua trả tiền trước dài hạn,Long-term advances from customers,VND,"dương (0 % ô âm, n=644)",bundle JS nguồn
+CT,BS,86,bsa171,2,bsa67,0,Chi phí phải trả dài hạn,Long-term accrued expenses,VND,"dương (0 % ô âm, n=896)",bundle JS nguồn
+CT,BS,87,bsa172,2,bsa67,0,Phải trả nội bộ về vốn kinh doanh,Intra-company payables for operating capital received,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,88,bsa69,2,bsa67,0,Phải trả nội bộ dài hạn,Long-term intercompany payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,89,bsa76,2,bsa67,0,Doanh thu chưa thực hiên,Unrealized revenue,VND,"dương (0 % ô âm, n=2239)",bundle JS nguồn
+CT,BS,90,bsa70,2,bsa67,0,Phải trả dài hạn khác,Other long-term payables,VND,"dương (0 % ô âm, n=7041)",bundle JS nguồn
+CT,BS,91,bsa71,2,bsa67,0,Vay dài hạn,Long-term borrowings,VND,"dương (0 % ô âm, n=8345)",bundle JS nguồn
+CT,BS,92,bsa173,2,bsa67,0,Trái phiếu chuyển đổi,Convertible bonds,VND,"dương (0 % ô âm, n=128)",bundle JS nguồn
+CT,BS,93,bsa72,2,bsa67,0,Thuế thu nhập hoãn lại phải trả,Deferred income tax liabilities,VND,"dương (0 % ô âm, n=2485)",bundle JS nguồn
+CT,BS,94,bsa73,2,bsa67,0,Dự phòng trợ cấp thôi việc,Provision for severance allowances,VND,"dương (0 % ô âm, n=30)",bundle JS nguồn
+CT,BS,95,bsa74,2,bsa67,0,Dự phòng các khoản công nợ dài hạn,Provision for long-term liabilities,VND,"dương (0 % ô âm, n=2367)",bundle JS nguồn
+CT,BS,96,bsa77,2,bsa67,0,Quỹ phát triển khoa học công nghệ,Technology-science development fund,VND,"dương (0 % ô âm, n=880)",bundle JS nguồn
+CT,BS,97,bsa78,1,,0,VỐN CHỦ SỞ HỮU,OWNER'S EQUITY,VND,"hai dấu (3 % ô âm, n=15016)",bundle JS nguồn
+CT,BS,98,bsa79,1,,1,Vốn và các quỹ,Capital and reserves,VND,"hai dấu (3 % ô âm, n=15014)",bundle JS nguồn
+CT,BS,99,bsa80,2,bsa79,1,Vốn góp,Paid-in capital,VND,"dương (0 % ô âm, n=15015)",bundle JS nguồn
+CT,BS,100,bsa175,3,bsa80,0,Cổ phiếu phổ thông,Common shares,VND,"dương (0 % ô âm, n=15011)",bundle JS nguồn
+CT,BS,101,bsb120,3,bsa80,0,Cổ phiếu ưu đãi,Preferred shares,VND,"dương (0 % ô âm, n=85)",bundle JS nguồn
+CT,BS,102,bsa81,2,bsa79,0,Thặng dư vốn cổ phần,Share premium,VND,"hai dấu (11 % ô âm, n=8286)",bundle JS nguồn
+CT,BS,103,bsa176,2,bsa79,0,Quyền chọn chuyển đổi trái phiếu,Conversion options on convertible bonds,VND,"hai dấu (6 % ô âm, n=71)",bundle JS nguồn
+CT,BS,104,bsa82,2,bsa79,0,Vốn khác,Owner's other capital,VND,"hai dấu (4 % ô âm, n=2730)",bundle JS nguồn
+CT,BS,105,bsa83,2,bsa79,0,Cổ phiếu quỹ,Treasury shares,VND,"âm theo quy ước nguồn (100 % ô âm, n=3507)",bundle JS nguồn
+CT,BS,106,bsa84,2,bsa79,0,Chênh lệch đánh giá lại tài sản,Differences upon asset revaluation,VND,"hai dấu (80 % ô âm, n=533)",bundle JS nguồn
+CT,BS,107,bsa85,2,bsa79,0,Chênh lệch tỷ giá,Foreign exchange differences,VND,"hai dấu (38 % ô âm, n=866)",bundle JS nguồn
+CT,BS,108,bsa86,2,bsa79,0,Quỹ đầu tư và phát triển,Investment and development funds,VND,"dương (0 % ô âm, n=12494)",bundle JS nguồn
+CT,BS,109,bsa91,2,bsa79,0,Quỹ hỗ trợ sắp xếp doanh nghiệp,Enterprise arrangement fund,VND,"dương (0 % ô âm, n=75)",bundle JS nguồn
+CT,BS,110,bsa87,2,bsa79,0,Quỹ dự phòng tài chính,Financial researve funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,111,bsa89,2,bsa79,0,Quỹ khác,Other funds,VND,"dương (2 % ô âm, n=2720)",bundle JS nguồn
+CT,BS,112,bsa90,2,bsa79,1,Lãi chưa phân phối,Undistributed earnings,VND,"hai dấu (19 % ô âm, n=14870)",bundle JS nguồn
+CT,BS,113,bsa177,3,bsa90,0,LNST chưa phân phối lũy kế đến cuối kỳ trước,Beginning accumulated undistributed earnings,VND,"hai dấu (23 % ô âm, n=13041)",bundle JS nguồn
+CT,BS,114,bsa178,3,bsa90,0,LNST chưa phân phối kỳ này,Current period undistributed earnings,VND,"hai dấu (13 % ô âm, n=14787)",bundle JS nguồn
+CT,BS,115,bsa210,2,bsa79,0,Lợi ích cổ đông không kiểm soát,Minority interests,VND,"hai dấu (3 % ô âm, n=4895)",bundle JS nguồn
+CT,BS,116,bsa92,1,,0,Vốn Ngân sách nhà nước và quỹ khác,Budget sources and other funds,VND,"hai dấu (10 % ô âm, n=1322)",bundle JS nguồn
+CT,BS,117,bsa93,1,,1,"Quỹ khen thưởng, phúc lợi (trước 2010)",Bonus and welfare funds (Before 2010),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,118,bsa94,2,bsa93,0,Vốn ngân sách nhà nước,Budget sources and other funds,VND,"hai dấu (16 % ô âm, n=1014)",bundle JS nguồn
+CT,BS,119,bsa211,2,bsa93,0,Nguồn kinh phí đã hình thành TSCĐ,Funds used for fixed asset acquisitions,VND,"dương (2 % ô âm, n=562)",bundle JS nguồn
+CT,BS,120,bsa95,1,,0,LỢI ÍCH CỦA CỔ ĐÔNG THIỂU SỐ,MINORITY INTERESTS,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,BS,121,bsa96,1,,0,TỔNG CỘNG NGUỒN VỐN,TOTAL RESOURCES,VND,"dương (0 % ô âm, n=15015)",bundle JS nguồn
+NH,BS,1,bsa53,1,,0,TỔNG TÀI SẢN,TOTAL ASSETS,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,2,bsa2,1,,0,"Tiền mặt, vàng bạc, đá quý",Cash and precious metals,VND,"dương (0 % ô âm, n=322)",bundle JS nguồn
+NH,BS,3,bsb97,1,,0,Tiền gửi tại Ngân hàng nhà nước Việt Nam,Balances with the SBV,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,4,bsb98,1,,0,Tiền gửi tại các TCTD khác và cho vay các TCTD khác,Placements with and loans to other credit institutions,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,5,bsb99,1,,1,Chứng khoán kinh doanh — tổng,"Trading securities, net",VND,"dương (0 % ô âm, n=183)",bundle JS nguồn
+NH,BS,6,bsb100,2,bsb99,0,Chứng khoán kinh doanh — chi tiết,Trading securities,VND,"dương (0 % ô âm, n=183)",bundle JS nguồn
+NH,BS,7,bsb101,2,bsb99,0,Dự phòng giảm giá chứng khoán kinh doanh,Less: Provision for diminution in value of trading securities,VND,"âm theo quy ước nguồn (100 % ô âm, n=139)",bundle JS nguồn
+NH,BS,8,bsb102,1,,0,Các công cụ tài chính phái sinh và các tài sản tài chính khác,Derivatives and other financial assets,VND,"dương (0 % ô âm, n=184)",bundle JS nguồn
+NH,BS,9,bsb103,1,,1,Cho vay khách hàng — tổng,"Loans and advances to customers, net",VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,10,bsb104,2,bsb103,0,Cho vay khách hàng — chi tiết,Loans and advances to customers,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,11,bsb105,2,bsb103,0,Dự phòng rủi ro cho vay khách hàng,Less: Provision for losses on loans and advances to customers,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,BS,12,bsb106,1,,1,Chứng khoán đầu tư,Investment securities,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,13,bsb107,2,bsb106,0,Chứng khoán đầu tư sẵn sàng để bán,Available-for-sales securities,VND,"dương (0 % ô âm, n=315)",bundle JS nguồn
+NH,BS,14,bsb108,2,bsb106,0,Chứng khoán đầu tư giữ đến ngày đáo hạn,Held-to-maturity securities,VND,"dương (0 % ô âm, n=288)",bundle JS nguồn
+NH,BS,15,bsb109,2,bsb106,0,Dự phòng giảm giá chứng khoán đầu tư,Less: Provision for diminution in value of investment securities,VND,"âm theo quy ước nguồn (100 % ô âm, n=311)",bundle JS nguồn
+NH,BS,16,bsa43,1,,1,"Góp vốn, đầu tư dài hạn",Investment in other entities and long term investments,VND,"dương (0 % ô âm, n=284)",bundle JS nguồn
+NH,BS,17,bsa44,2,bsa43,0,Đầu tư vào công ty con,Investment in Joint Ventures,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,BS,18,bsa45,2,bsa43,0,Đầu tư vào công ty liên doanh,Investment in associate companies,VND,"dương (0 % ô âm, n=61)",bundle JS nguồn
+NH,BS,19,bsa46,2,bsa43,0,Đầu tư dài hạn khác,Other long-term investments,VND,"dương (0 % ô âm, n=290)",bundle JS nguồn
+NH,BS,20,bsa47,2,bsa43,0,Dự phòng giảm giá đầu tư dài hạn,Provision for long-term investments,VND,"âm theo quy ước nguồn (100 % ô âm, n=223)",bundle JS nguồn
+NH,BS,21,bsa29,1,,1,Tài sản cố định,Fixed assets,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,22,bsa30,2,bsa29,0,GTCL TSCĐ hữu hình,Tangible fixed assets,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,23,bsa33,2,bsa29,0,Tài sản cố định thuê tài chính,Finance leased assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,BS,24,bsa36,2,bsa29,0,GTCL tài sản cố định vô hình,Intangible fixed assets,VND,"dương (0 % ô âm, n=328)",bundle JS nguồn
+NH,BS,25,bsa40,1,,0,Giá trị ròng tài sản đầu tư,Investment properties,VND,"dương (0 % ô âm, n=111)",bundle JS nguồn
+NH,BS,26,bsb110,1,,0,Tài sản Có khác,Other assets,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,27,bsa96,1,,0,NỢ PHẢI TRẢ VÀ VỐN CHỦ SỞ HỮU,LIABILITIES AND SHAREHOLDER'S EQUITY,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,28,bsa54,1,,1,Tổng nợ phải trả,Total liabilities,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,29,bsb111,2,bsa54,0,Các khoản nợ chính phủ và NHNN Việt Nam,Due to Gov and borrowings from SBV,VND,"dương (0 % ô âm, n=240)",bundle JS nguồn
+NH,BS,30,bsb112,2,bsa54,0,Tiền gửi và vay các Tổ chức tín dụng khác,Deposits and borrowings from other credit institutions,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,31,bsb113,2,bsa54,0,Tiền gửi của khách hàng,Deposits from customers,VND,"dương (0 % ô âm, n=329)",bundle JS nguồn
+NH,BS,32,bsb114,2,bsa54,0,Các công cụ tài chính phái sinh và các khoản nợ tài chính khác,Derivatives and other financial liabilities,VND,"dương (0 % ô âm, n=124)",bundle JS nguồn
+NH,BS,33,bsb115,2,bsa54,0,"Vốn tài trợ, uỷ thác đầu tư của Chính phủ và các tổ chức tín dụng khác","Funds received from Gov, international and other institutions",VND,"dương (0 % ô âm, n=229)",bundle JS nguồn
+NH,BS,34,bsb116,2,bsa54,0,Phát hành giấy tờ có giá,Convertible bonds/CDs and other valuable papers issued,VND,"dương (0 % ô âm, n=289)",bundle JS nguồn
+NH,BS,35,bsb117,2,bsa54,0,Các khoản nợ khác,Other liabilities,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,36,bsa78,1,,1,Vốn chủ sở hữu,Shareholder's equity,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,37,bsb118,2,bsa78,1,Vốn của tổ chức tín dụng,Capital,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,38,bsa80,3,bsb118,0,Vốn điều lệ,Charter capital,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,39,bsb119,3,bsb118,0,Vốn đầu tư XDCB,Fund for basic construction,VND,"dương (0 % ô âm, n=88)",bundle JS nguồn
+NH,BS,40,bsa81,3,bsb118,0,Thặng dư vốn cổ phần,Share premium,VND,"hai dấu (5 % ô âm, n=249)",bundle JS nguồn
+NH,BS,41,bsa83,3,bsb118,0,Cổ phiếu quỹ,Treasury shares,VND,"âm theo quy ước nguồn (100 % ô âm, n=105)",bundle JS nguồn
+NH,BS,42,bsb120,3,bsb118,0,Cổ phiếu ưu đãi,Preferred shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,BS,43,bsa82,3,bsb118,0,Vốn khác,Other capitals,VND,"dương (0 % ô âm, n=79)",bundle JS nguồn
+NH,BS,44,bsb121,2,bsa78,0,Quỹ của tổ chức tín dụng,Reserves,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,BS,45,bsa84,2,bsa78,0,Chênh lệch đánh giá lại tài sản,Difference upon assets revaluation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,BS,46,bsa85,2,bsa78,0,Chênh lệch tỷ giá hối đoái,Foreign currency difference reserve,VND,"hai dấu (44 % ô âm, n=55)",bundle JS nguồn
+NH,BS,47,bsa90,2,bsa78,0,Lợi nhuận chưa phân phối,Retained Earnings,VND,"dương (3 % ô âm, n=330)",bundle JS nguồn
+NH,BS,48,bsa95,1,,0,LỢI ÍCH CỦA CỔ ĐÔNG THIỂU SỐ,MINORITY INTERESTS,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,1,cfa18,1,,1,Lưu chuyển tiền thuần từ hoạt động kinh doanh,Net cash inflows/(outflows) from operating activities,VND,"hai dấu (19 % ô âm, n=140)",bundle JS nguồn
+BH,CF,2,cfa9,2,cfa18,1,Lợi nhuận từ hoạt động kinh doanh trước thay đổi vốn lưu động,Operating profit/loss before changes in WC,VND,"hai dấu (9 % ô âm, n=54)",bundle JS nguồn
+BH,CF,3,cfa1,3,cfa9,0,Lợi nhuận trước thuế,Net profit/(loss) before tax,VND,"dương (2 % ô âm, n=54)",bundle JS nguồn
+BH,CF,4,cfa2,3,cfa9,0,Khấu hao TSCĐ,Depreciation and amortisation,VND,"dương (0 % ô âm, n=54)",bundle JS nguồn
+BH,CF,5,cfa103,3,cfa9,0,Phân bổ lợi thế thương mại,Amortisation of goodwill,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,6,cfa3,3,cfa9,0,Các khoản dự phòng,Provisions,VND,"hai dấu (9 % ô âm, n=54)",bundle JS nguồn
+BH,CF,7,cfa4,3,cfa9,0,Lãi/lỗ chêch lệch tỷ giá hối đoái,Unrealised foreign exchange,VND,"hai dấu (46 % ô âm, n=48)",bundle JS nguồn
+BH,CF,8,cfa6,3,cfa9,0,Lãi/lỗ từ hoạt động đầu tư,Profit/loss from investing,VND,"âm theo quy ước nguồn (100 % ô âm, n=54)",bundle JS nguồn
+BH,CF,9,cfa7,3,cfa9,0,Chi phí lãi vay,Interest expense,VND,"dương (0 % ô âm, n=45)",bundle JS nguồn
+BH,CF,10,cfa8,3,cfa9,0,Thu lãi và cổ tức,Interest income and dividend,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,11,cfa104,3,cfa9,0,Các khoản điều chỉnh khác,Other adjustments,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,12,cfa10,2,cfa18,1,Tăng/giảm các khoản phải thu,Increase/(decrease) in receivables,VND,"hai dấu (67 % ô âm, n=54)",bundle JS nguồn
+BH,CF,13,cfi89,3,cfa10,0,Phải thu hoạt động BH gốc,Gross written premium receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,14,cfi90,3,cfa10,0,Phải thu hoạt động nhận tái BH,Reinsurance assumed receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,15,cfi91,3,cfa10,0,Phải thu hoạt động nhượng tái BH,Reinsurance ceded receivables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,16,cfi92,3,cfa10,0,Phải thu hoạt động khác,Other receivables from insurance activities,VND,"hai dấu (68 % ô âm, n=53)",bundle JS nguồn
+BH,CF,17,cfi93,3,cfa10,0,Phải thu/trả đơn vị nội bộ,Inter-company receivables/payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,18,cfa11,2,cfa18,0,Tăng/giảm hàng tồn kho,Increase/(decrease) in inventories,VND,"hai dấu (39 % ô âm, n=54)",bundle JS nguồn
+BH,CF,19,cfa12,2,cfa18,1,"Tăng/giảm các khoản phải trả (không kể lãi vay phải trả, thuế thu nhập phải nộp)",Increase/(decrease) in payables (not including interest paid and tax expense paid),VND,"hai dấu (31 % ô âm, n=54)",bundle JS nguồn
+BH,CF,20,cfi94,3,cfa12,0,Phải trả hoạt động BH gốc,Gross written premium payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,21,cfi95,3,cfa12,0,Phải trả hoạt động nhận tái BH,Reinsurance assumed payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,22,cfi96,3,cfa12,0,Phải trả hoạt động nhượng tái BH,Reinsurance ceded payables,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,23,cfi97,3,cfa12,0,Phải trả hoạt động khác,Other payables from insurance activities,VND,"hai dấu (31 % ô âm, n=54)",bundle JS nguồn
+BH,CF,24,cfi98,3,cfa12,0,Phải trả CBCNV,Payables to employees,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,25,cfa13,2,cfa18,0,Tăng/giảm chi phí trả trước,Increase/(decrease) in prepaid expenese,VND,"hai dấu (80 % ô âm, n=54)",bundle JS nguồn
+BH,CF,26,cfa105,2,cfa18,0,Tăng/giảm chứng khoán kinh doanh,Increase/(decrease) in trading securities,VND,"hai dấu (70 % ô âm, n=50)",bundle JS nguồn
+BH,CF,27,cfa14,2,cfa18,0,Tiền lãi vay đã trả,Interest paid,VND,"âm theo quy ước nguồn (100 % ô âm, n=45)",bundle JS nguồn
+BH,CF,28,cfa15,2,cfa18,0,Thuế thu nhập doanh nghiệp đã nộp,Business income tax paid,VND,"âm theo quy ước nguồn (98 % ô âm, n=54)",bundle JS nguồn
+BH,CF,29,cfa16,2,cfa18,0,Tiền thu khác từ hoạt động kinh doanh,Other receipts from operating activities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,30,cfa17,2,cfa18,0,Tiền chi khác từ hoạt động kinh doanh,Other payments on operating activities,VND,"âm theo quy ước nguồn (100 % ô âm, n=41)",bundle JS nguồn
+BH,CF,31,cfa26,1,,1,Lưu chuyển tiền thuần từ hoạt động đầu tư,Net cash inflows/(outflows) from investing activities,VND,"hai dấu (68 % ô âm, n=140)",bundle JS nguồn
+BH,CF,32,cfa19,2,cfa26,0,"Tiền chi mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác",Purchases of fixed assets and other long-term assets,VND,"âm theo quy ước nguồn (100 % ô âm, n=140)",bundle JS nguồn
+BH,CF,33,cfa20,2,cfa26,0,"Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác",Proceeds from disposal of fixed assets,VND,"dương (1 % ô âm, n=96)",bundle JS nguồn
+BH,CF,34,cfa21,2,cfa26,0,"Tiền chi cho vay, mua các công cụ nợ của đơn vị khác","Loans granted, purchases of debt instrument",VND,"âm theo quy ước nguồn (100 % ô âm, n=128)",bundle JS nguồn
+BH,CF,35,cfa22,2,cfa26,0,"Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác","Collection of loans, proceeds from sales of debts instruments",VND,"dương (0 % ô âm, n=127)",bundle JS nguồn
+BH,CF,36,cfa23,2,cfa26,0,Tiền chi đầu tư góp vốn vào đơn vị khác,Investment in other entities,VND,"âm theo quy ước nguồn (100 % ô âm, n=55)",bundle JS nguồn
+BH,CF,37,cfa24,2,cfa26,0,Tiền thu hồi đầu tư góp vốn vào đơn vị khác,Proceeds from divestment in other entities,VND,"dương (0 % ô âm, n=67)",bundle JS nguồn
+BH,CF,38,cfa25,2,cfa26,0,"Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia",Dividends and intereste received,VND,"dương (0 % ô âm, n=131)",bundle JS nguồn
+BH,CF,39,cfa34,1,,1,Lưu chuyển tiền thuần từ hoạt động tài chính,Net cash inflows/(outflows) from financing activities,VND,"hai dấu (75 % ô âm, n=138)",bundle JS nguồn
+BH,CF,40,cfa27,2,cfa34,0,"Tiền thu phát hành cổ phiếu, nhận vốn góp của chủ sở hữu",Proceeds from issue of shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,41,cfa28,2,cfa34,0,"Tiền chi trả vốn góp cho các chủ sở hữu, mua lại cổ phiếu của doanh nghiệp đã phát hành",Payments For Returns And Repurchases,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,42,cfa29,2,cfa34,0,"Tiền vay ngắn, dài hạn được nhận",Proceeds from loans,VND,"hai dấu (4 % ô âm, n=57)",bundle JS nguồn
+BH,CF,43,cfa30,2,cfa34,0,Tiền chi trả nợ gốc vay,Repayment of loans,VND,"âm theo quy ước nguồn (100 % ô âm, n=58)",bundle JS nguồn
+BH,CF,44,cfa31,2,cfa34,0,Tiền chi trả nợ thuê tài chính,Finance lease principal payments,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,CF,45,cfa32,2,cfa34,0,"Cổ tức, lợi nhuận đã trả cho chủ sở hữu",Dividend paid,VND,"âm theo quy ước nguồn (100 % ô âm, n=135)",bundle JS nguồn
+BH,CF,46,cfa35,1,,0,Lưu chuyển tiền thuần trong kỳ,Net increase in cash and cash equivalents,VND,"hai dấu (48 % ô âm, n=140)",bundle JS nguồn
+BH,CF,47,cfa36,1,,0,Tiền và tương đương tiền đầu kỳ,Cash and cash equivalents at the beginning of the period,VND,"dương (0 % ô âm, n=140)",bundle JS nguồn
+BH,CF,48,cfa37,1,,0,Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,Effect of foreign exchange differences,VND,"hai dấu (41 % ô âm, n=112)",bundle JS nguồn
+BH,CF,49,cfa38,1,,0,Tiền và tương đương tiền cuối kỳ,Cash and cash equivalents at the end of the period,VND,"dương (0 % ô âm, n=140)",bundle JS nguồn
+CK,CF,1,cfa18,1,,1,Lưu chuyển thuần từ hoạt động kinh doanh chứng khoán,Net cash inflows/(outflows) from operating activies,VND,"hai dấu (67 % ô âm, n=472)",bundle JS nguồn
+CK,CF,2,cfa1,3,,0,Lợi nhuận trước thuế,Net profit/(loss) before tax,VND,"hai dấu (10 % ô âm, n=414)",bundle JS nguồn
+CK,CF,3,cfs165,3,,1,Điều chỉnh cho các khoản,Adjustment,VND,"hai dấu (32 % ô âm, n=414)",bundle JS nguồn
+CK,CF,4,cfa2,4,cfs165,0,Khấu hao tài sản cố định,Depreciation and amortisation,VND,"dương (0 % ô âm, n=414)",bundle JS nguồn
+CK,CF,5,cfa103,4,cfs165,0,Phân bổ lợi thế thương mại,Amortisation of goodwill,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,6,cfa3,4,cfs165,0,Các khoản dự phòng,Provisions,VND,"hai dấu (38 % ô âm, n=298)",bundle JS nguồn
+CK,CF,7,cfa4,4,cfs165,0,"Lãi, lỗ chêch lệch tỷ giá hối đoái chưa thực hiện",Unrealised foreign exchange gain/(loss),VND,"hai dấu (41 % ô âm, n=64)",bundle JS nguồn
+CK,CF,8,cfs166,4,cfs165,0,"Chi phí phải trả, chi phí trả trước",Accrued expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,9,cfa6,4,cfs165,0,"Lãi, lỗ hoạt động đầu tư",Profit/loss from investing activities,VND,"hai dấu (92 % ô âm, n=282)",bundle JS nguồn
+CK,CF,10,cfa7,4,cfs165,0,Chi phí lãi vay,Interest expense,VND,"hai dấu (4 % ô âm, n=311)",bundle JS nguồn
+CK,CF,11,cfa8,4,cfs165,0,Dự thu tiền lãi,Interest income and dividend,VND,"hai dấu (96 % ô âm, n=243)",bundle JS nguồn
+CK,CF,12,cfa104,4,cfs165,0,Các khoản điều chỉnh khác,Other adjustments,VND,"hai dấu (47 % ô âm, n=51)",bundle JS nguồn
+CK,CF,13,cfs167,3,,1,Tăng các chi phí tiền tệ,Increase in non-cash expense,VND,"hai dấu (15 % ô âm, n=297)",bundle JS nguồn
+CK,CF,14,cfs168,4,cfs167,0,Lỗ đánh giá giá trị các tài sản tài chính ghi nhận thông qua lãi/lỗ FVTPL,Loss on valuation of fair value through profit/loss financial assets,VND,"hai dấu (14 % ô âm, n=295)",bundle JS nguồn
+CK,CF,15,cfs169,4,cfs167,0,Lỗ đánh giá giá trị các công nợ tài chính ghi nhận thông qua KQKD,Loss from financial assets sales,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,16,cfs170,4,cfs167,0,Lỗ đánh giá giá trị các công cụ tài chính phái sinh,Loss from derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,17,cfs171,4,cfs167,0,Lỗ từ thanh lý các tài sản tài chính sẵn sàng để bán,Loss on valuation of available for sale financial assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,18,cfs172,4,cfs167,0,Suy giảm giá trị của các tài sản tài chính sẵn sàng để bán,Decrease in the value of available sales assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,19,cfs173,4,cfs167,0,Lỗ suy giảm giá trị các khoản đầu tư nắm giữ đến ngày đáo hạn,Loss on valuation of held to marturity investments,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,20,cfs174,4,cfs167,0,Lỗ suy giảm giá trị các khoản cho vay,Loss on the decrease in value of loans given,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,21,cfs175,4,cfs167,0,Lỗ về ghi nhận chêch lệch đánh giá theo giá trị hợp lý tài sản tài chính sẵn sàng để bán AFS khi phân loại lại,Loss regconized when reclassification of AFS is made and fair value is used for revaluation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,22,cfs176,4,cfs167,0,Lỗ đánh giá giá các công cụ tài chính phát sinh cho mục đích phòng ngừa rủi ro,Loss from derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,23,cfs177,4,cfs167,0,Lỗ từ thanh lý TSCĐ,Loss from sales of fixed assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,24,cfs178,4,cfs167,0,"Suy giảm giá trị của các tài sản cố định, BĐSĐT",Decrease in value of fixed assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,25,cfs179,4,cfs167,0,Chi phí dự phòng suy giảm giá trị các khoản đầu tư tài chính dài hạn,Provision for decrease in value of long-term financial investments,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,26,cfs180,4,cfs167,0,"Lỗ từ thanh lý các khoản đầu tư vào công ty con và công ty liên doanh, liên kết","Loss from disposals or sales of investment in subsidiaries, associates and joint ventures",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,27,cfs181,4,cfs167,0,Lỗ khác,Other loss,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,28,cfs182,3,,1,Giảm các doanh thu phi tiền tệ,Decrease in non-cash revenue,VND,"hai dấu (90 % ô âm, n=303)",bundle JS nguồn
+CK,CF,29,cfs183,4,cfs182,0,Lãi đánh giá giá trị tài sản tài chính ghi nhận thông qua lãi/lỗ FVTPL,Gain from revaluation of fair value through profit and loss financial assets,VND,"hai dấu (91 % ô âm, n=296)",bundle JS nguồn
+CK,CF,30,cfs184,4,cfs182,0,Lãi đánh giá giá trị các công nợ tài chính thông qua kết quả kinh doanh,Gain from revaluation of fair value through profit and loss financial debts,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,31,cfs185,4,cfs182,0,Lãi từ thanh lý các tài sản tài chính sẵn sàng để bán khi phân loại lại,Gain from sales of available for sale assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,32,cfs186,4,cfs182,0,Hoàn nhập suy giảm giá trị của các tài sản tài chính sẵn sàng để bán,Reversal of loss from available for sale assets,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,33,cfs187,4,cfs182,0,Lãi về ghi nhận chêch lệch đánh giá theo giá trị hợp lý tài sản tài chính sẵn sàng để bán AFS khi phân loại lại,Gain recognized when reclassification of AFS is made and fair value is used for revaluation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,34,cfs188,4,cfs182,0,Lãi đánh giá giá trị các công cụ tài chính phái sinh cho mục đích phòng ngừa,Gain from derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,35,cfs189,4,cfs182,0,Lãi từ thanh lý các khoản cho vay và phải thu,Gain from the decrease in value of loans given,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,36,cfs190,4,cfs182,0,Hoàn nhập chi phí dự phòng,Reversal of provision,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,37,cfs191,4,cfs182,0,"Lãi từ thanh lý tài sản cố định, BĐSĐT",Gain from sales of fixed assets and properties,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,38,cfs192,4,cfs182,0,"Lãi từ thanh lý các khoản đầu tư vào công ty con và công ty liên doanh, liên kết","Gain from disposals or sales of investments in subsidiaries, associates and joint ventures",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,39,cfs193,4,cfs182,0,Lãi khác,Other gain,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,40,cfs194,2,cfa18,1,Thay đổi tài sản và nợ phải trả hoạt động,Change in assets and operating liabilities,VND,"hai dấu (72 % ô âm, n=407)",bundle JS nguồn
+CK,CF,41,cfs195,3,cfs194,0,Tăng/giảm tài sản tài chính ghi nhận thông qua lãi lỗ,Increase (decrease) in fair value through profit and loss financial assets,VND,"hai dấu (64 % ô âm, n=362)",bundle JS nguồn
+CK,CF,42,cfs196,3,cfs194,0,Tăng/giảm các khoản đầu tư giữ đến ngày đáo hạn,Increase (decrease) in held to marturity investments,VND,"hai dấu (63 % ô âm, n=240)",bundle JS nguồn
+CK,CF,43,cfs197,3,cfs194,0,Tăng/giảm các khoản cho vay,Increase (decrease) in loans given,VND,"hai dấu (70 % ô âm, n=393)",bundle JS nguồn
+CK,CF,44,cfs198,3,cfs194,0,Tăng/giảm tài sản tài chính sẵn sàng để bán AFS,Increase (decrease) in available-for-sale financial assets,VND,"hai dấu (62 % ô âm, n=172)",bundle JS nguồn
+CK,CF,45,cfs199,3,cfs194,0,Tăng/giảm các tài sản khác,Increase (decrease) in other assets,VND,"hai dấu (64 % ô âm, n=390)",bundle JS nguồn
+CK,CF,46,cfs200,3,cfs194,0,Tăng/giảm các khoản phải thu bán các tài sản tài chính,Increase (decrease) in receivable from selling financial assets,VND,"hai dấu (52 % ô âm, n=162)",bundle JS nguồn
+CK,CF,47,cfs201,3,cfs194,0,Tăng/giảm vay và nợ thuê tài sản tài chính,Increase (decrease) in financial asset loans and financial lease,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,48,cfs202,3,cfs194,0,Tăng/giảm vay tài sản tài chính,Increase (decrease) in financial asset loans,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,49,cfs203,3,cfs194,0,Tăng/giảm Trái phiếu chuyển đổi - Cấu phần nợ,Increase (decrease) in covertible bond-equity portion,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,50,cfs204,3,cfs194,0,Tăng/giảm Trái phiếu phát hành,Increase (decrease) in issued bond,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,51,cfs205,3,cfs194,0,Tăng/giảm vay Quỹ hỗ trợ Thanh toán,Increase (decrease) in borrowing from Settlement Assistance Fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,52,cfs206,2,cfa18,0,"(-) Tăng, (+) giảm phải thu bán các tài sản tài chính ghi nhận thông qua lãi/lỗ FVTPL","(-) Increase, (+) decrease in receivable from selling FVTPL financial assets",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,53,cfs207,2,cfa18,0,"(-) Tăng, (+) giảm phải thu và dự thu cổ tức, tiền lãi các tài sản tài chính","(-) Increase, (+) decrease in receivable from interests of financial assets",VND,"hai dấu (38 % ô âm, n=337)",bundle JS nguồn
+CK,CF,54,cfs208,2,cfa18,0,"(-) Tăng, (+) giảm các khoản phải thu các dịch vụ CTCK cung cấp","(-) Increase, (+) decrease in receivable from services rendered",VND,"hai dấu (54 % ô âm, n=395)",bundle JS nguồn
+CK,CF,55,cfs209,2,cfa18,0,"(-) Tăng, (+) giảm các khoản phải thu về lỗi giao dịch các TSTC","(-) Increase, (+) decrease in receible from transaction errors",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,56,cfa10,2,cfa18,0,"(-) Tăng, (+) giảm các khoản phải thu khác","(-) Increase, (+) decrease in other receivables",VND,"hai dấu (48 % ô âm, n=389)",bundle JS nguồn
+CK,CF,57,cfs223,2,cfa18,0,"(-) Tăng, (+) giảm chi phí phải trả (không bao gồm chi phí lãi vay)","(-) Increase, (+) decrease in expense payable (not including interest expense)",VND,"hai dấu (43 % ô âm, n=304)",bundle JS nguồn
+CK,CF,58,cfs210,2,cfa18,0,"(+) Tăng, (-) giảm phải trả cho người bán","(+) Increase, (-) decrease in trade payables",VND,"hai dấu (48 % ô âm, n=385)",bundle JS nguồn
+CK,CF,59,cfs211,2,cfa18,0,"(+) Tăng, (-) giảm phải trả Tổ chức phát hành chứng khoán","(+) Increase, (-) decrease in payables to securities issuers",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,60,cfs212,2,cfa18,0,"(+) Tăng, (-) giảm các khoản trích nộp phúc lợi nhân viên","(+) Increase, (-) decrease in contribution to employees' welfare",VND,"hai dấu (39 % ô âm, n=319)",bundle JS nguồn
+CK,CF,61,cfs213,2,cfa18,0,"(+) Tăng, (-) giảm thuế và các khoản phải nộp Nhà nước","(+) Increase, (-) decrease in tax and payables to authority",VND,"hai dấu (43 % ô âm, n=408)",bundle JS nguồn
+CK,CF,62,cfs214,2,cfa18,0,"(+) Tăng, (-) giảm phải trả người lao động","(+) Increase, (-) decrease in payables to employees",VND,"hai dấu (41 % ô âm, n=363)",bundle JS nguồn
+CK,CF,63,cfs215,2,cfa18,0,"(+) Tăng, (-) giảm phải trả về lỗi giao dịch các tài sản tài chính","(+) Increase, (-) decrease in payable arise from financial asset transaction errors",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,64,cfa12,2,cfa18,0,"(+) Tăng, (-) giảm phải trả khác","(+) Increase, (-) decrease in other payable",VND,"hai dấu (48 % ô âm, n=400)",bundle JS nguồn
+CK,CF,65,cfa15,2,cfa18,0,"(+) Tăng, (-) giảm thuế TNDN CTCK đã nộp","(+) Increase, (-) decrease in business income tax paid",VND,"âm theo quy ước nguồn (100 % ô âm, n=303)",bundle JS nguồn
+CK,CF,66,cfa11,2,cfa18,0,Tăng/giảm hàng tồn kho,Increase (decrease) in inventories,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,67,cfa13,2,cfa18,0,Tăng/giảm chi phí trả trước,Increase (decrease) in prepaid expenses,VND,"hai dấu (50 % ô âm, n=404)",bundle JS nguồn
+CK,CF,68,cfa105,2,cfa18,0,Tăng/giảm chứng khoán kinh doanh,Increase (decrease) in trading securities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,69,cfa14,2,cfa18,0,Tiền lãi vay đã trả,Interest paid,VND,"âm theo quy ước nguồn (99 % ô âm, n=289)",bundle JS nguồn
+CK,CF,70,cfa16,2,cfa18,0,Tiền thu khác từ hoạt động kinh doanh,Other receipts from operating activities,VND,"hai dấu (7 % ô âm, n=136)",bundle JS nguồn
+CK,CF,71,cfa17,2,cfa18,0,Tiền chi khác cho hoạt động kinh doanh,Other payments on operating activities,VND,"hai dấu (90 % ô âm, n=280)",bundle JS nguồn
+CK,CF,72,cfa26,1,,1,Lưu chuyển từ hoạt động đầu tư,Net cash inflows/(outflows) from investing activies,VND,"hai dấu (67 % ô âm, n=454)",bundle JS nguồn
+CK,CF,73,cfa19,2,cfa26,0,"Tiền chi để mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác",Purchases of fixed assets and other long-term assets,VND,"âm theo quy ước nguồn (100 % ô âm, n=411)",bundle JS nguồn
+CK,CF,74,cfa20,2,cfa26,0,"Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác",Proceeds from disposal of fixed assets,VND,"dương (1 % ô âm, n=165)",bundle JS nguồn
+CK,CF,75,cfa21,2,cfa26,0,"Tiền chi cho vay, mua các công cụ nợ của đơn vị khác","Loans granted, purchases of debt instruments",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,76,cfa22,2,cfa26,0,"Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác","Collection of loans, proceeds from sales of debts instrument",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,77,cfa23,2,cfa26,0,Tiền chi đầu tư góp vốn vào đơn vị khác,Investments in other entities,VND,"âm theo quy ước nguồn (100 % ô âm, n=53)",bundle JS nguồn
+CK,CF,78,cfa24,2,cfa26,0,Tiền thu hồi đầu tư vào đơn vị khác,Proceeds from investment in other entities,VND,"hai dấu (7 % ô âm, n=54)",bundle JS nguồn
+CK,CF,79,cfa25,2,cfa26,0,"Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia",Dividends and interest received,VND,"dương (1 % ô âm, n=235)",bundle JS nguồn
+CK,CF,80,cfa34,1,,1,Lưu chuyển thuần từ hoạt động tài chính,Net cash inflows/(outflows) from financing activities,VND,"hai dấu (23 % ô âm, n=350)",bundle JS nguồn
+CK,CF,81,cfa27,2,cfa34,0,"Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu",Proceeds from issue of shares,VND,"dương (0 % ô âm, n=153)",bundle JS nguồn
+CK,CF,82,cfa28,2,cfa34,0,"Tiền chi trả vốn góp cho các chủ sở hữu, mua lại cổ phiếu của doanh nghiệp đã phát hành",Payments for share returns and repurchase,VND,"hai dấu (93 % ô âm, n=57)",bundle JS nguồn
+CK,CF,83,cfa29,2,cfa34,1,"Tiền vay ngắn hạn, dài hạn nhận được",Proceeds from loans,VND,"dương (0 % ô âm, n=345)",bundle JS nguồn
+CK,CF,84,cfs113,3,cfa29,0,Tiền vay Quỹ Hỗ trợ thanh toán,Loans from Settlement Assistance Fund received,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,85,cfs114,3,cfa29,0,Tiền vay khác,Other loans received,VND,"dương (0 % ô âm, n=345)",bundle JS nguồn
+CK,CF,86,cfa30,2,cfa34,1,Tiền chi trả nợ gốc vay,Repayment of loans,VND,"âm theo quy ước nguồn (100 % ô âm, n=349)",bundle JS nguồn
+CK,CF,87,cfs115,3,cfa30,0,Tiền chi trả gốc vay Quỹ Hỗ Trợ thanh toán,Loans Principal repaid to Settlement Assistance Fund,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,88,cfs116,3,cfa30,0,Tiền chi trả nợ gốc vay tài sản tài chính,Financial assets loans principal repaid,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,89,cfs117,3,cfa30,0,Tiền chi trả gốc nợ vay khác,Other loans principal repaid,VND,"âm theo quy ước nguồn (100 % ô âm, n=347)",bundle JS nguồn
+CK,CF,90,cfa31,2,cfa34,0,Tiền chi trả nợ thuê tài chính,Financial lease pricipal payments,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,CF,91,cfa32,2,cfa34,0,"Cổ tức, lợi nhuận đã trả cho chủ sở hữ",Dividends Paid,VND,"âm theo quy ước nguồn (100 % ô âm, n=159)",bundle JS nguồn
+CK,CF,92,cfa35,1,,0,Lưu chuyển tiền thuần trong kỳ,Net increase in cash and cash equivalents,VND,"hai dấu (46 % ô âm, n=472)",bundle JS nguồn
+CK,CF,93,cfa36,1,,1,Tiền và các khoản tương đương tiền đầu kỳ,Cash and cash equivalents at the beginning of period,VND,"dương (0 % ô âm, n=471)",bundle JS nguồn
+CK,CF,94,cfs118,2,cfa36,0,"Tiền mặt, tiền gửi ngân hàng đầu kỳ",Cash and bank deposit at the beginning of the period,VND,"dương (0 % ô âm, n=469)",bundle JS nguồn
+CK,CF,95,cfs120,2,cfa36,0,Các khoản tương đương tiền,Cash Equivalents,VND,"dương (0 % ô âm, n=241)",bundle JS nguồn
+CK,CF,96,cfa37,2,cfa36,0,Ảnh hưởng của thay đổi tỷ giá hối đoán quy đổi ngoại tệ,Effect of foreign exchange differences,VND,"hai dấu (57 % ô âm, n=35)",bundle JS nguồn
+CK,CF,97,cfa38,1,,0,Tiền và các khoảng tương đương tiền cuối kỳ,Cash and cash equivalents at the end of period,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CT,CF,1,cfa18,1,,1,Lưu chuyển tiền tệ ròng từ các hoạt động sản xuất kinh doanh,Net cash inflows/(outflows) from operating activities,VND,"hai dấu (31 % ô âm, n=14975)",bundle JS nguồn
+CT,CF,2,cfa9,2,cfa18,1,Lãi/(lỗ) trước những thay đổi vốn lưu động,Operating profit/(loss) before changes in Working Capital,VND,"hai dấu (10 % ô âm, n=12429)",bundle JS nguồn
+CT,CF,3,cfa1,3,cfa9,0,Lãi trước thuế,Net profit/(loss) before tax,VND,"hai dấu (12 % ô âm, n=12430)",bundle JS nguồn
+CT,CF,4,cfa2,3,cfa9,0,Khấu hao TSCĐ,Depreciation and amortisation,VND,"dương (0 % ô âm, n=13005)",bundle JS nguồn
+CT,CF,5,cfa103,3,cfa9,0,Phân bổ lợi thế thương mại,Amortisation of goodwill,VND,"hai dấu (23 % ô âm, n=39)",bundle JS nguồn
+CT,CF,6,cfa3,3,cfa9,0,Chi phí dự phòng,Provisions,VND,"hai dấu (36 % ô âm, n=9683)",bundle JS nguồn
+CT,CF,7,cfa4,3,cfa9,0,Lãi/(lỗ) chênh lệch tỷ giá chưa thực hiện,Unrealised foreign exchange gain/loss,VND,"hai dấu (46 % ô âm, n=7146)",bundle JS nguồn
+CT,CF,8,cfa5,3,cfa9,0,Lãi/(lỗ) từ thanh lý tài sản cố định,Profit/loss from liquidating fixed assets,VND,"hai dấu (70 % ô âm, n=77)",bundle JS nguồn
+CT,CF,9,cfa6,3,cfa9,0,Lãi/(lỗ) từ hoạt động đầu tư,Profit/loss from investing activities,VND,"hai dấu (94 % ô âm, n=12206)",bundle JS nguồn
+CT,CF,10,cfa7,3,cfa9,0,Chi phí lãi vay,Interest expense,VND,"dương (1 % ô âm, n=10603)",bundle JS nguồn
+CT,CF,11,cfa8,3,cfa9,0,Thu lãi và cổ tức,Interest income and dividend,VND,"hai dấu (70 % ô âm, n=86)",bundle JS nguồn
+CT,CF,12,cfa104,3,cfa9,0,Các khoản điều chỉnh khác,Other adjustments,VND,"hai dấu (41 % ô âm, n=811)",bundle JS nguồn
+CT,CF,13,cfa10,2,cfa18,0,(Tăng)/giảm các khoản phải thu,(Increase)/decrease in receivables,VND,"hai dấu (55 % ô âm, n=12420)",bundle JS nguồn
+CT,CF,14,cfa11,2,cfa18,0,(Tăng)/giảm hàng tồn kho,(Increase)/decrease in inventories,VND,"hai dấu (54 % ô âm, n=11960)",bundle JS nguồn
+CT,CF,15,cfa12,2,cfa18,0,Tăng/(giảm) các khoản phải trả,(Increase/(decrease) in payables,VND,"hai dấu (48 % ô âm, n=12414)",bundle JS nguồn
+CT,CF,16,cfa13,2,cfa18,0,( Tăng)/giảm chi phí trả trước,(Increase)/decrease in prepaid expenses,VND,"hai dấu (47 % ô âm, n=12047)",bundle JS nguồn
+CT,CF,17,cfa105,2,cfa18,0,(Tăng)/giảm chứng khoán kinh doanh,(Increase)/decrease in trading securities,VND,"hai dấu (48 % ô âm, n=1153)",bundle JS nguồn
+CT,CF,18,cfa14,2,cfa18,0,Chi phí lãi vay đã trả,Interest paid,VND,"âm theo quy ước nguồn (100 % ô âm, n=10382)",bundle JS nguồn
+CT,CF,19,cfa15,2,cfa18,0,Thuế thu nhập doanh nghiệp đã trả,Corporate Income Tax paid,VND,"âm theo quy ước nguồn (100 % ô âm, n=10802)",bundle JS nguồn
+CT,CF,20,cfa16,2,cfa18,0,Tiền thu khác từ các hoạt động kinh doanh,Other receipts from operating activities,VND,"hai dấu (3 % ô âm, n=2813)",bundle JS nguồn
+CT,CF,21,cfa17,2,cfa18,0,Tiền chi khác từ các hoạt động kinh doanh,Other payments on operating activities,VND,"âm theo quy ước nguồn (100 % ô âm, n=9391)",bundle JS nguồn
+CT,CF,22,cfa43,2,cfa18,0,Tiền chi nộp thuế thu nhập doanh nghiệp (TT),Payments for corporate income tax (Direct),VND,"âm theo quy ước nguồn (100 % ô âm, n=2026)",bundle JS nguồn
+CT,CF,23,cfa26,1,,1,Lưu chuyển tiền tệ ròng từ hoạt động đầu tư,Net cash inflows/(outflows) from investing activities,VND,"hai dấu (68 % ô âm, n=14925)",bundle JS nguồn
+CT,CF,24,cfa19,2,cfa26,0,Tiền mua tài sản cố định và các tài sản dài hạn khác,Purchases of fixed assets and other long term assets,VND,"âm theo quy ước nguồn (100 % ô âm, n=13087)",bundle JS nguồn
+CT,CF,25,cfa20,2,cfa26,0,Tiền thu được từ thanh lý tài sản cố định,Proceeds from disposal of fixed assets,VND,"dương (1 % ô âm, n=8432)",bundle JS nguồn
+CT,CF,26,cfa21,2,cfa26,0,Tiền cho vay hoặc mua công cụ nợ,"Loans granted, purchases of debt instruments",VND,"âm theo quy ước nguồn (99 % ô âm, n=8540)",bundle JS nguồn
+CT,CF,27,cfa22,2,cfa26,0,Tiền thu từ cho vay hoặc thu từ phát hành công cụ nợ,"Collection of loans, proceeds from sales of debts instruments",VND,"dương (1 % ô âm, n=8007)",bundle JS nguồn
+CT,CF,28,cfa23,2,cfa26,0,Đầu tư vào các doanh nghiệp khác,Investments in other entities,VND,"hai dấu (97 % ô âm, n=2937)",bundle JS nguồn
+CT,CF,29,cfa24,2,cfa26,0,Tiền thu từ việc bán các khoản đầu tư vào các doanh nghiệp khác,Proceeds from divestment in other entities,VND,"dương (2 % ô âm, n=2954)",bundle JS nguồn
+CT,CF,30,cfa25,2,cfa26,0,Cổ tức và tiền lãi nhận được,Dividends and interest received,VND,"dương (0 % ô âm, n=14633)",bundle JS nguồn
+CT,CF,31,cfa34,1,,1,Lưu chuyển tiền tệ từ hoạt động tài chính,Net cash inflows/(outflows) from financing activities,VND,"hai dấu (65 % ô âm, n=14225)",bundle JS nguồn
+CT,CF,32,cfa27,2,cfa34,0,Tiền thu từ phát hành cổ phiếu và vốn góp,Proceeds from issue of shares,VND,"dương (2 % ô âm, n=2292)",bundle JS nguồn
+CT,CF,33,cfa28,2,cfa34,0,"Chi trả cho việc mua lại, trả lại cổ phiếu",Payments for share returns and repurchases,VND,"hai dấu (95 % ô âm, n=610)",bundle JS nguồn
+CT,CF,34,cfa29,2,cfa34,0,Tiền thu được các khoản đi vay,Proceeds from borrowings,VND,"dương (0 % ô âm, n=11393)",bundle JS nguồn
+CT,CF,35,cfa30,2,cfa34,0,Tiển trả các khoản đi vay,Repayment of borrowings,VND,"âm theo quy ước nguồn (100 % ô âm, n=12376)",bundle JS nguồn
+CT,CF,36,cfa31,2,cfa34,0,Tiền thanh toán vốn gốc đi thuê tài chính,Finance lease principal payments,VND,"âm theo quy ước nguồn (100 % ô âm, n=1613)",bundle JS nguồn
+CT,CF,37,cfa32,2,cfa34,0,Cổ tức đã trả,Dividends paid,VND,"âm theo quy ước nguồn (100 % ô âm, n=9922)",bundle JS nguồn
+CT,CF,38,cfa33,2,cfa34,0,Tiền lãi đã nhận,"Interests, dividends, profits received",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,CF,39,cfa35,1,,0,Lưu chuyển tiền thuần trong kỳ,Net increase in cash and cash equivalents,VND,"hai dấu (48 % ô âm, n=14978)",bundle JS nguồn
+CT,CF,40,cfa36,1,,0,Tiền và tương đương tiền đầu kỳ,Cash and cash equivalents at the beginning o period,VND,"dương (0 % ô âm, n=14963)",bundle JS nguồn
+CT,CF,41,cfa37,1,,0,Ảnh hưởng của chênh lệch tỷ giá,Effect of foreign exchange differences,VND,"hai dấu (44 % ô âm, n=7294)",bundle JS nguồn
+CT,CF,42,cfa38,1,,0,Tiền và tương đương tiền cuối kỳ,Cash and cash equivalents at the end of period,VND,"dương (0 % ô âm, n=14981)",bundle JS nguồn
+NH,CF,1,cfa18,1,,1,Lưu chuyển tiền thuần từ các hoạt động sản xuất kinh doanh,Net cash from operating activities,VND,"hai dấu (28 % ô âm, n=330)",bundle JS nguồn
+NH,CF,2,cfb64,2,cfa18,1,Lưu chuyển tiền thuần từ hoạt động kinh doanh trước thuế thu nhập DN,Net cash flows from operating activities before BIT,VND,"hai dấu (28 % ô âm, n=328)",bundle JS nguồn
+NH,CF,3,cfa9,3,cfb64,1,Lãi/(lỗ) trước những thay đổi vốn lưu động,Operating profit/(loss) before changes in Working Capital,VND,"hai dấu (6 % ô âm, n=328)",bundle JS nguồn
+NH,CF,4,cfb75,4,cfa9,0,Thu nhập lãi và các khoản tương đương,Interest and similar receipts,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,CF,5,cfb76,4,cfa9,0,Chi phí lãi và các khoản tương đương,Interest and similar payments,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,CF,6,cfb77,4,cfa9,0,Thu nhập từ hoạt động dịch vụ nhận được,Fees and commission income received,VND,"hai dấu (5 % ô âm, n=330)",bundle JS nguồn
+NH,CF,7,cfb78,4,cfa9,0,Thu nhập thuần từ hoạt động kinh doanh ngoại hối và vàng,"Net receipts from dealing of foreign currencies, gold",VND,"hai dấu (16 % ô âm, n=70)",bundle JS nguồn
+NH,CF,8,cfb79,4,cfa9,0,Thu nhập từ hoạt động kinh doanh chứng khoán,Net receipts from dealing of securities,VND,"hai dấu (8 % ô âm, n=259)",bundle JS nguồn
+NH,CF,9,cfb80,4,cfa9,0,Thu nhập khác,Other operating income,VND,"hai dấu (40 % ô âm, n=330)",bundle JS nguồn
+NH,CF,10,cfb106,4,cfa9,0,"Tiền thu các khoản nợ đã được xử lý, xóa, bù đắp bằng nguồn rủi ro",Receipts from debts written off or paid off by risk fund,VND,"dương (0 % ô âm, n=319)",bundle JS nguồn
+NH,CF,11,cfb81,4,cfa9,0,Thanh toán cho nhân viên và nhà cung cấp,Payments to employees and other operating expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,CF,12,cfa43,4,cfa9,0,Tiền chi nộp thuế thu nhập doanh nghiệp,Payments for corporate income tax,VND,"âm theo quy ước nguồn (100 % ô âm, n=326)",bundle JS nguồn
+NH,CF,13,cfb48,3,cfb64,0,Tiền gửi tại NHNN,(Increase)/decrease in compulsory reserves with the SBV,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,14,cfb49,3,cfb64,0,(Tăng)/Giảm các khoản tiền gửi và cho vay các tổ chức tín dụng khác,(Increase)/decrease in placements with and loans to other credit institutions,VND,"hai dấu (50 % ô âm, n=282)",bundle JS nguồn
+NH,CF,15,cfb50,3,cfb64,0,(Tăng)/giảm các khoản về kinh doanh chứng khoán,(Increase)/decrease in trading securities,VND,"hai dấu (66 % ô âm, n=330)",bundle JS nguồn
+NH,CF,16,cfb51,3,cfb64,0,(Tăng)/Giảm các công cụ tài chính phái sinh và các tài sản tài chính khác,(Increase)/decrease in derivatives and other financial assets,VND,"hai dấu (56 % ô âm, n=243)",bundle JS nguồn
+NH,CF,17,cfb52,3,cfb64,0,(Tăng)/Giảm các khoản cho vay khách hàng,(Increase)/decrease in loans and advances to customers,VND,"hai dấu (96 % ô âm, n=330)",bundle JS nguồn
+NH,CF,18,cfb53,3,cfb64,0,"(Tăng)/Giảm lãi, phí phải thu",(Increase)/decrease in interest receivable,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,19,cfb54,3,cfb64,0,Tăng/(Giảm) nguồn dự phòng để bù đắp tổn thất các khoản,(Increase/(decrease) in provision for loan losses,VND,"âm theo quy ước nguồn (98 % ô âm, n=312)",bundle JS nguồn
+NH,CF,20,cfb55,3,cfb64,0,(Tăng)/Giảm khác về tài sản hoạt động,(Increase)/decrease in other operating assets,VND,"hai dấu (57 % ô âm, n=330)",bundle JS nguồn
+NH,CF,21,cfb56,3,cfb64,0,Tăng/(Giảm) các khoản nợ chính phủ và NHNN,Increase/(decrease) in borrowings from the State and SBV,VND,"hai dấu (51 % ô âm, n=254)",bundle JS nguồn
+NH,CF,22,cfb57,3,cfb64,0,Tăng/(Giảm) các khoản tiền gửi và vay các TCTD khác,Increase/(decrease) in placments and borrowings from other credit institutions,VND,"hai dấu (32 % ô âm, n=330)",bundle JS nguồn
+NH,CF,23,cfb58,3,cfb64,0,Tăng/(Giảm) tiền gửi của khách hàng,Increase/(decrease) in deposits from customers,VND,"hai dấu (8 % ô âm, n=329)",bundle JS nguồn
+NH,CF,24,cfb59,3,cfb64,0,Tăng/(Giảm) các công cụ tài chính phái sinh và các khoản nợ tài chính khác,Increase/(decrease) in derivatives and other financial liabilities,VND,"hai dấu (46 % ô âm, n=168)",bundle JS nguồn
+NH,CF,25,cfb60,3,cfb64,0,"Tăng/(Giảm) vốn tài trợ, uỷ thác đầu tư của chính phủ và các TCTD khác","Increase/(decrease) in funds received from Gov, international and other institutions",VND,"hai dấu (56 % ô âm, n=232)",bundle JS nguồn
+NH,CF,26,cfb61,3,cfb64,0,Tăng/(Giảm) phát hành giấy tờ có giá,Increase/(decrease) in valuable papers issued,VND,"hai dấu (22 % ô âm, n=276)",bundle JS nguồn
+NH,CF,27,cfb62,3,cfb64,0,"Tăng/(Giảm) lãi, phí phải trả",Increase/(decrease) in accrued interest expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,28,cfb63,3,cfb64,0,Tăng/(Giảm) khác về công nợ hoạt động,Increase/(decrease) in other operating liabilities,VND,"hai dấu (42 % ô âm, n=329)",bundle JS nguồn
+NH,CF,29,cfa15,2,cfa18,0,Thuế thu nhập doanh nghiệp đã trả,Corporate Income Tax paid,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,30,cfb65,2,cfa18,0,Chi từ các quỹ của TCTD,Payment from reserves,VND,"âm theo quy ước nguồn (98 % ô âm, n=193)",bundle JS nguồn
+NH,CF,31,cfb66,2,cfa18,0,Thu được từ nợ khó đòi,Bad debt recoveries,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,32,cfa26,1,,1,Lưu chuyển tiền thuần từ hoạt động đầu tư,Net cash from investing activities,VND,"hai dấu (76 % ô âm, n=330)",bundle JS nguồn
+NH,CF,33,cfa19,2,cfa26,0,Tiền mua tài sản cố định và các tài sản dài hạn khác,Purchases of fixed assets and other long term assets,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,CF,34,cfa20,2,cfa26,0,Tiền thu được từ thanh lý tài sản cố định,Proceeds from disposal of fixed assets,VND,"dương (0 % ô âm, n=297)",bundle JS nguồn
+NH,CF,35,cfb67,2,cfa26,0,"Tiền chi từ thanh lý, nhượng bán TSCĐ",Payments on disposal of fixed assets,VND,"âm theo quy ước nguồn (100 % ô âm, n=90)",bundle JS nguồn
+NH,CF,36,cfb68,2,cfa26,0,Mua sắm Bất động sản đầu tư,Purchases of investment properties,VND,"hai dấu (91 % ô âm, n=34)",bundle JS nguồn
+NH,CF,37,cfb69,2,cfa26,0,"Tiền thu từ bán, thanh lý bất động sản đầu tư",Proceeds from disposal of investment properties,VND,"dương (0 % ô âm, n=50)",bundle JS nguồn
+NH,CF,38,cfb70,2,cfa26,0,"Tiền chi ra do bán, thanh lý bất động sản đầu tư",Payments on disposal of investment properties,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,39,cfa23,2,cfa26,0,Đầu tư vào các doanh nghiệp khác,Investments in other entities,VND,"hai dấu (94 % ô âm, n=62)",bundle JS nguồn
+NH,CF,40,cfa24,2,cfa26,0,Tiền thu từ việc bán các khoản đầu tư vào các doanh nghiệp khác,Proceeds from divestment in other entities,VND,"dương (3 % ô âm, n=139)",bundle JS nguồn
+NH,CF,41,cfa25,2,cfa26,0,Cổ tức và tiền lãi nhận được,Dividends and interest received,VND,"dương (1 % ô âm, n=260)",bundle JS nguồn
+NH,CF,42,cfa34,1,,1,Lưu chuyển tiền từ hoạt động tài chính,Net cash from financing activities,VND,"hai dấu (55 % ô âm, n=228)",bundle JS nguồn
+NH,CF,43,cfa27,2,cfa34,0,Tiền thu từ phát hành cổ phiếu và vốn góp,Proceeds from issue of shares,VND,"dương (1 % ô âm, n=86)",bundle JS nguồn
+NH,CF,44,cfb71,2,cfa34,0,Tiền thu từ phát hành giấy tờ có giá dài hạn đủ điều kiện tính vào vốn tự có và các khoản vốn vay dài hạn khác,Proceeds from issuance of convertible bonds,VND,,"bundle JS nguồn (bundle gọi cfa71/cfa72 — 0 ô toàn kho; kho có cfb71/cfb72, đo 2026-09-20)"
+NH,CF,45,cfb72,2,cfa34,0,Tiền chi thanh toán giấy tờ có giá dài hạn đủ điều kiện tính vào vốn tự có và các khoản vốn vay dài hạn khác,Payments for redemption of convertible bonds,VND,,"bundle JS nguồn (bundle gọi cfa71/cfa72 — 0 ô toàn kho; kho có cfb71/cfb72, đo 2026-09-20)"
+NH,CF,46,cfa32,2,cfa34,0,Cổ tức đã trả,Dividends paid,VND,"âm theo quy ước nguồn (99 % ô âm, n=156)",bundle JS nguồn
+NH,CF,47,cfb73,2,cfa34,0,Tiền chi ra mua cổ phiếu quỹ,Purchase of treasury shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,48,cfb74,2,cfa34,0,Tiền thu được do bán cổ phiếu quỹ,Proceeds from selling of treasury shares,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,49,cfa35,1,,0,Lưu chuyển tiền thuần trong kỳ,Net Increase/(Decrease) in cash and cash equivalents,VND,"hai dấu (26 % ô âm, n=330)",bundle JS nguồn
+NH,CF,50,cfa36,1,,0,Tiền và tương đương tiền đầu kỳ,Cash and cash equivalents at the beginning of period,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,CF,51,cfa37,1,,0,Ảnh hưởng của chênh lệch tỷ giá,Effect of foreign exchange differences,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+NH,CF,52,cfa38,1,,0,Tiền và tương đương tiền cuối kỳ,Cash and cash equivalents at the end of period,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+BH,IS,1,isi103,1,,1,Doanh thu phí bảo hiểm,Revenue from insurance premium,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,IS,2,isi51,2,isi103,0,Thu phí bảo hiểm,Gross written premium,VND,"dương (0 % ô âm, n=120)",bundle JS nguồn
+BH,IS,3,isi52,2,isi103,0,Thu phí nhận tái bảo hiểm,Reinsurance premium assumned,VND,"dương (1 % ô âm, n=142)",bundle JS nguồn
+BH,IS,4,isi104,2,isi103,0,Tăng/giảm dự phòng phí bảo hiểm,Increase/(Decrease) in unearned premium reserve for direct insurance and outward reinsurance,VND,"hai dấu (86 % ô âm, n=131)",bundle JS nguồn
+BH,IS,5,isi53,1,,1,Phí nhượng tại bảo hiểm,Deductions,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,6,isi54,2,isi53,0,Tổng phí nhượng tái bảo hiểm,Reinsurance premium ceded,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,7,isi175,2,isi53,1,Tăng/giảm dự phòng phí nhượng bảo hiểm,Increase/decrease in reinsurance premium ceded reserve,VND,"hai dấu (32 % ô âm, n=142)",bundle JS nguồn
+BH,IS,8,isi55,3,isi175,0,Giảm phí,Premium deductions,VND,"hai dấu (26 % ô âm, n=126)",bundle JS nguồn
+BH,IS,9,isi56,3,isi175,0,Hoàn phí,Premium returns,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,10,isi57,2,isi53,0,Các khoản giảm từ khác,Other deductions,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,11,isi105,1,,0,Doanh thu phí bảo hiểm thuần,Net revenue of insurance premium,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,IS,12,isi58,1,,0,Tăng do dự phòng phí chưa được hưởng và dự phòng toán học (trước 2014),Increase in unearned premium reserve and techinical reserve,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,13,isi59,1,,1,Hoa hồng nhượng tái bảo hiểm và doanh thu HĐKD bảo hiểm,Commission income from outward reinsurance and other income from insurance activities,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,IS,14,isi106,2,isi59,0,Thu hoa hồng nhượng tái bảo hiểm,Commission on reinsurance ceded,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,IS,15,isi60,2,isi59,1,Thu nhập khác hoạt động kinh doanh bảo hiểm,Other income,VND,"dương (1 % ô âm, n=134)",bundle JS nguồn
+BH,IS,16,isi61,3,isi60,0,Thu khác nhận tái bảo hiểm,Income on reinsurance assumed,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,17,isi62,3,isi60,0,Thu khác nhượng tái bảo hiểm,Income on reinsurance ceded,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,18,isi63,3,isi60,0,Thu họat động khác,Income from other acitvites,VND,"dương (0 % ô âm, n=134)",bundle JS nguồn
+BH,IS,19,isi64,1,,0,Doanh thu thuần từ hoạt động kinh doanh bảo hiểm,Net sales from insurance business,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,IS,20,isi176,1,,1,Chi bồi thường,Claim expense,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,21,isi177,2,isi176,1,Tổng chi bồi thường,Total claim expense,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,22,isi65,3,isi177,0,Chi bồi thường bảo hiểm gốc và chi trả đáo hạn,Claim and maturity payment expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,23,isi66,3,isi177,0,Chi bồi thường nhận tái bảo hiểm,Claim expenses for reinsurance assumed,VND,"âm theo quy ước nguồn (100 % ô âm, n=34)",bundle JS nguồn
+BH,IS,24,isi67,2,isi176,1,Các khoản giảm từ chi phí,Deductions,VND,"dương (0 % ô âm, n=106)",bundle JS nguồn
+BH,IS,25,isi68,3,isi67,0,Thu bồi thường nhượng tái bảo hiểm (Trước 2014) — Các khoản giảm từ chi phí,Recoveries form reinsurance ceded,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,26,isi69,3,isi67,0,Thu đòi người thứ ba,Subrogation recoveries,VND,"dương (0 % ô âm, n=106)",bundle JS nguồn
+BH,IS,27,isi70,3,isi67,0,Thu xử lý hàng bồi thường 100%,Salvages,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,28,isi107,1,,0,Thu bồi thường nhượng tái bảo hiểm (Trước 2014) — chi tiết,Claim recoveries from outward reinsurance,VND,"dương (0 % ô âm, n=142)",bundle JS nguồn
+BH,IS,29,isi71,1,,0,Bồi thường thuộc trách nhiệm giữ lại,Claim expenses on retained risks,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,30,isi108,1,,0,Tăng/giảm dự phòng toán học,Increase/(decrease) in mathematic reserves,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,31,isi73,1,,1,Tăng/giảm dự phòng bồi thường,Increase/(decrease) in claim reserve,VND,"hai dấu (82 % ô âm, n=142)",bundle JS nguồn
+BH,IS,32,isi109,2,isi73,0,Tăng/giảm dự phòng bồi thường bảo hiểm gốc và nhận tái bảo hiểm,Increase/(decrease) in claim reserve for direct insurance and inward insurance,VND,"hai dấu (70 % ô âm, n=142)",bundle JS nguồn
+BH,IS,33,isi110,2,isi73,0,Tăng/giảm dự phòng bồi thường nhượng tái bảo hiểm,Increase/(decrease) in claim reserve for outward insurance,VND,"hai dấu (40 % ô âm, n=131)",bundle JS nguồn
+BH,IS,34,isi111,1,,0,Tổng chi bồi thường bảo hiểm,Total insurance claim settlement expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,35,isi72,1,,0,Chi bồi thường tư quỹ dao động lớn,Claim expenses using catastrophe reserve,VND,"hai dấu (47 % ô âm, n=30)",bundle JS nguồn
+BH,IS,36,isi74,1,,0,Trích dự phòng dao động lớn,Provision for catastrophe reserve,VND,"hai dấu (88 % ô âm, n=128)",bundle JS nguồn
+BH,IS,37,isi75,1,,1,Chi khác hoạt động kinh doanh bảo hiểm,Other insurance operating expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,38,isi76,2,isi75,1,Chi khác hoạt động bảo hiểm gốc,Other underwriting expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,39,isi77,3,isi76,0,Chi hoa hồng bảo hiểm gốc,Commissions,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,40,isi78,3,isi76,0,Chi đòi người thứ ba,Expense of recourse against the third party,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,41,isi79,3,isi76,0,Chi xử lý hàng bồi thường 100%,Expense of handling fully-indemnified goods,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,42,isi80,3,isi76,0,Chi đề phòng hạn chế tổn thất,Risk minimization expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,43,isi81,3,isi76,0,"Chi giám định, đánh giá rủi ro đối đượng được bảo hiểm, chi khác","Loss adjusting fee, risk assessment",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,44,isi112,1,,0,Chi bán hàng,Selling expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,45,isi82,3,isi76,0,Chi khác,Others,VND,"âm theo quy ước nguồn (100 % ô âm, n=139)",bundle JS nguồn
+BH,IS,46,isi83,2,isi75,0,Chi khác nhận tái bảo hiểm khác,Other reinsurance assumed expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,47,isi84,2,isi75,0,Chi nhượng tái bảo hiểm,Other reinsurance ceded expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,48,isi85,2,isi75,0,Chi phí trực tiếp kinh doanh hoạt động khác,Other direct insurance operating expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,49,isi86,1,,0,Tổng chi trực tiếp hoạt động kinh doanh bảo hiểm,Total direct insurance operating expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=143)",bundle JS nguồn
+BH,IS,50,isi87,1,,0,Lợi nhuận gộp hoạt động kinh doanh bảo hiểm,Gross insurance operating profit,VND,"hai dấu (9 % ô âm, n=143)",bundle JS nguồn
+BH,IS,51,isi90,1,,1,Thu nhập thuần từ hoạt động ngân hàng,Net operating income from banking activities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,52,isi88,2,isi90,0,Thu nhập từ hoạt động ngân hàng,Income from banking activities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,53,isi89,2,isi90,0,Chi phí của hoạt động ngân hàng,Expenses from banking activities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,54,isi178,1,,1,Lợi nhuận từ hoạt động đầu tư bất động sản,Profit from real estate investment activities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,55,isi179,2,isi178,0,Doanh thu kinh doanh bất động sản đầu tư,Revenue from real estate,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,56,isi100,1,,1,Lợi nhuận hoạt động tài chính,Profit from financial activities,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,IS,57,isa6,2,isi100,0,Thu nhập tài chính,Financial income,VND,"dương (0 % ô âm, n=143)",bundle JS nguồn
+BH,IS,58,isa7,2,isi100,0,Chi phí tài chính,Financial expenses,VND,"hai dấu (95 % ô âm, n=143)",bundle JS nguồn
+BH,IS,59,isa102,2,isi100,0,"Lãi/lỗ từ công ty liên doanh, liên kết (từ 2015)",Gain/(loss) from joint ventures,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,60,isi93,1,,1,Thu nhập thuần từ hoạt động khác,Net operating income from other activities,VND,"hai dấu (11 % ô âm, n=35)",bundle JS nguồn
+BH,IS,61,isi91,2,isi93,0,Thu nhập từ hoạt động khác,Revenue from other activities,VND,"dương (0 % ô âm, n=35)",bundle JS nguồn
+BH,IS,62,isi92,2,isi93,0,Chi phí hoạt động khác,Expenses from other activities,VND,"âm theo quy ước nguồn (100 % ô âm, n=35)",bundle JS nguồn
+BH,IS,63,isa9,3,isi76,0,Chi phí bán hàng,Selling expenses,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,64,isa10,1,,1,Chi phí quản lý doanh nghiệp,General and admin expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=143)",bundle JS nguồn
+BH,IS,65,isi94,2,isa10,0,Chi phí quản lý doanh nghiệp liên quan trực tiếp đến hoạt động bảo hiểm,General and administrative expenses of insurance operation,VND,"âm theo quy ước nguồn (100 % ô âm, n=142)",bundle JS nguồn
+BH,IS,66,isi95,2,isa10,0,Chi phí quản lý liên quan trực tiếp tới hoạt động ngân hàng,General and administrative expenses of banking operation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,67,isi96,2,isa10,0,Chi phí quản lý doanh nghiệp liên quan đến các lĩnh vực khác,General and administrative expenses of others operation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,68,isi97,1,,1,Lợi nhuận thuần hoạt động kinh doanh bảo hiểm,Net operating profit from insurance operation,VND,"hai dấu (35 % ô âm, n=143)",bundle JS nguồn
+BH,IS,69,isi113,2,isi97,0,Lỗ thuần từ hoạt động bảo hiểm nhân thọ,Loss from life insurance,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,70,isi114,2,isi97,0,Lãi thuần từ hoạt động bảo hiểm phi nhân thọ,Net profit from non - life insurance,VND,"hai dấu (34 % ô âm, n=143)",bundle JS nguồn
+BH,IS,71,isi98,1,,0,Lợi nhuận thuần hoạt động ngân hàng,Net profit from bank operation,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,72,isi99,1,,0,Lợi nhuận thuần từ các hoạt động khác,Net profit from others operation,VND,"hai dấu (13 % ô âm, n=62)",bundle JS nguồn
+BH,IS,73,isa12,1,,1,"Thu nhập khác, ròng",Net other income/(expenses),VND,"dương (0 % ô âm, n=137)",bundle JS nguồn
+BH,IS,74,isa13,2,isa12,0,Thu nhập hoạt động khác,Other income,VND,"âm theo quy ước nguồn (99 % ô âm, n=138)",bundle JS nguồn
+BH,IS,75,isa14,2,isa12,0,Chi phí hoạt động,Other expenses,VND,"hai dấu (20 % ô âm, n=141)",bundle JS nguồn
+BH,IS,76,isa15,1,,0,Lãi/(lỗ) từ công ty liên doanh (trước năm 2015),Income from investments in other entities,VND,"hai dấu (8 % ô âm, n=37)",bundle JS nguồn
+BH,IS,77,isa16,1,,0,Lãi/(lỗ) ròng trước thuế,Net accounting profit/(loss) before tax,VND,"dương (1 % ô âm, n=143)",bundle JS nguồn
+BH,IS,78,isi101,1,,0,Dự phòng đảm bảo cân đối,Equalisation reserve,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+BH,IS,79,isa19,1,,1,Chi phí thuế thu nhập doanh nghiệp,Business income tax expenses,VND,"hai dấu (97 % ô âm, n=143)",bundle JS nguồn
+BH,IS,80,isa17,2,isa19,0,Thuế thu nhập doanh nghiệp - hiện thời,Business income tax - current,VND,"âm theo quy ước nguồn (99 % ô âm, n=139)",bundle JS nguồn
+BH,IS,81,isa18,2,isa19,0,Thuế thu nhập doanh nghiệp - hoãn lại,Business income tax - deferred,VND,"hai dấu (44 % ô âm, n=86)",bundle JS nguồn
+BH,IS,82,isa20,1,,0,Lãi/(lỗ) thuần sau thuế,Net profit/(loss) after tax,VND,"dương (1 % ô âm, n=143)",bundle JS nguồn
+BH,IS,83,isa21,1,,0,Lợi ích của cổ đông thiểu số,Minority interests,VND,"hai dấu (18 % ô âm, n=67)",bundle JS nguồn
+BH,IS,84,isa22,1,,0,Lợi nhuận của Cổ đông của Công ty mẹ,Attributable to parent company,VND,"dương (1 % ô âm, n=143)",bundle JS nguồn
+BH,IS,85,isa23,1,,0,Lãi cơ bản trên cổ phiếu (VND),EPS (VND),VND/CP,"dương (1 % ô âm, n=134)",bundle JS nguồn
+CK,IS,1,isa1,1,,1,Doanh thu hoạt động,Sales,VND,"dương (0 % ô âm, n=470)",bundle JS nguồn
+CK,IS,2,iss115,2,isa1,1,Lãi từ các tài sản tài chính ghi nhận thông qua lãi/lỗ ( FVTPL),Income from financial assets regconized through profit/loss (FVTPL),VND,"dương (1 % ô âm, n=442)",bundle JS nguồn
+CK,IS,3,iss116,3,iss115,0,Lãi bán các tài sản tài chính,Income from selling financial assets,VND,"dương (0 % ô âm, n=411)",bundle JS nguồn
+CK,IS,4,iss117,3,iss115,0,Chêch lệch tăng đánh giá lại các tài sản tài chính thông qua lãi/lỗ,FVTPL revaluation gain,VND,"hai dấu (9 % ô âm, n=345)",bundle JS nguồn
+CK,IS,5,iss118,3,iss115,0,"Cổ tức, tiền lãi phát sinh từ tài sản tài chính FVTPL","Dividend, interest from FVTPL financial assets",VND,"dương (1 % ô âm, n=407)",bundle JS nguồn
+CK,IS,6,iss119,2,isa1,0,Lãi từ các khoản đầu tư nắm giữ đến ngày đáo hạn (HTM),Income from held to maturity investment (HTM),VND,"dương (0 % ô âm, n=302)",bundle JS nguồn
+CK,IS,7,iss120,2,isa1,0,Lãi từ các khoản cho vay và phải thu,Income from loans and receivables,VND,"dương (0 % ô âm, n=438)",bundle JS nguồn
+CK,IS,8,iss121,2,isa1,0,Lãi từ các tài sản tài chính sẵn sàng để bán (AFS),Income from available for sales assets (AFS),VND,"dương (0 % ô âm, n=149)",bundle JS nguồn
+CK,IS,9,iss122,2,isa1,0,Lãi từ các công cụ phát sinh phòng ngừa rủi ro,Income from derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,10,iss42,2,isa1,0,Doanh thu hoạt động môi giới chứng khoán,Revenue in brokerage services,VND,"dương (0 % ô âm, n=458)",bundle JS nguồn
+CK,IS,11,iss44,2,isa1,0,Doanh thu bảo lãnh phát hành chứng khoán,Revenue in underwriting services,VND,"dương (0 % ô âm, n=191)",bundle JS nguồn
+CK,IS,12,iss45,2,isa1,0,Doanh thu đại lý phát hành chứng khoán,Revenue in issuance agency services,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,13,iss46,2,isa1,0,Doanh thu hoạt động tư vấn đầu tư chứng khoán,Revenue in advisory services,VND,"dương (1 % ô âm, n=187)",bundle JS nguồn
+CK,IS,14,iss48,2,isa1,0,"Doanh thu hoạt động ủy thác, đấu giá",Revenue in auction trust services,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,15,iss47,2,isa1,0,Doanh thu lưu ký chứng khoán,Revenue in securities custody service,VND,"dương (0 % ô âm, n=447)",bundle JS nguồn
+CK,IS,16,iss43,2,isa1,0,"Doanh thu hoạt động đầu tư chứng khoán, góp vốn",Revenue in securities investment and other investment activitives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,17,iss49,2,isa1,0,Thu cho thuê sử dụng tài sản,Retal income from investment property,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,18,iss123,2,isa1,0,Doanh thu hoạt động tư vấn tài chính,Revenue income from advisory services,VND,"dương (0 % ô âm, n=394)",bundle JS nguồn
+CK,IS,19,iss50,2,isa1,0,Doanh thu khác,Other revenues,VND,"dương (0 % ô âm, n=386)",bundle JS nguồn
+CK,IS,20,isa2,1,,0,Các khoản giảm trừ doanh thu,Sales deductions,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,21,isa3,1,,0,Doanh thu thuần về hoạt động kinh doanh,Net sales,VND,"dương (0 % ô âm, n=472)",bundle JS nguồn
+CK,IS,22,isa4,1,,1,Chi phí hoạt động kinh doanh,Cost of sales,VND,"âm theo quy ước nguồn (100 % ô âm, n=472)",bundle JS nguồn
+CK,IS,23,iss124,2,isa4,1,Lỗ các tài sản tài chính ghi nhận thông qua lãi lỗ (FVTPL),Loss from financial assets recognized through profit/loss (FVTPL),VND,"âm theo quy ước nguồn (99 % ô âm, n=430)",bundle JS nguồn
+CK,IS,24,iss125,3,iss124,0,Lỗ bán các tài sản tài chính,Loss from selling financial assets FVTPL,VND,"âm theo quy ước nguồn (100 % ô âm, n=407)",bundle JS nguồn
+CK,IS,25,iss126,3,iss124,0,Chêch lệch giảm đánh giá lại các tài sản tài chính FVTPL,FVTPL financial assets revaluation loss,VND,"hai dấu (86 % ô âm, n=366)",bundle JS nguồn
+CK,IS,26,iss127,3,iss124,0,Chi phí giao dịch mua các tài sản tài chính FVTPL,FVTPL financial assets purchase transaction costs,VND,"âm theo quy ước nguồn (99 % ô âm, n=168)",bundle JS nguồn
+CK,IS,27,iss128,2,isa4,0,Lỗ các khoản đầu tư nắm giữ đến ngày đáo hạn (HTM),Loss from held to maturity investment,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,28,iss129,2,isa4,0,"Chi phí lãi vay, lỗ từ các khoản cho vay và phải thu","Interest cost, loss from loans and receivables",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,29,iss130,2,isa4,0,Lỗ và ghi nhận chêch lệch đánh giá theo giá trị hợp lý tài sản tài chính sẵn sàng để bán (AFS),Loss from available for sales assets (AFS),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,30,iss168,2,isa4,0,"CP dự phòng TSTC, xử lý tổn thất các khoản phải thu khó đòi và lỗ suy giảm TSTC và CP đi vay","Provision for losses from mortgage assets, uncollectible receivables, and borrowing expenses",VND,"hai dấu (70 % ô âm, n=294)",bundle JS nguồn
+CK,IS,31,iss131,2,isa4,0,Lỗ từ các tài sản tài chính phái sinh phòng ngừa rủi ro,Loss from derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,32,iss132,2,isa4,0,Chi phí hoạt động tự doanh,Proprietary trading services expenses,VND,"âm theo quy ước nguồn (99 % ô âm, n=328)",bundle JS nguồn
+CK,IS,33,iss133,2,isa4,0,Chi phí môi giới chứng khoán,Brokerage expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=465)",bundle JS nguồn
+CK,IS,34,iss134,2,isa4,0,"Chi phí hoạt động bảo lãnh, đại lý phát hành chứng khoán","Underwriting, securities issuance expenses",VND,"âm theo quy ước nguồn (100 % ô âm, n=105)",bundle JS nguồn
+CK,IS,35,iss135,2,isa4,0,Chi phí tư vấn đầu tư chứng khoán,Expenses for securities advisory,VND,"âm theo quy ước nguồn (100 % ô âm, n=135)",bundle JS nguồn
+CK,IS,36,iss136,2,isa4,0,"Chi phí hoạt động đấu giá, ủy thác",Bidding agent service expensee,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,37,iss137,2,isa4,0,Chi phí lưu ký chứng khoán,Investors' securities depository expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=452)",bundle JS nguồn
+CK,IS,38,iss138,2,isa4,0,Chi phí hoạt đông tư vấn tài chính,Expenses for financial advisory activities,VND,"âm theo quy ước nguồn (100 % ô âm, n=329)",bundle JS nguồn
+CK,IS,39,iss139,2,isa4,0,Chi phí các dịch vụ khác,Other expenses,VND,"hai dấu (92 % ô âm, n=316)",bundle JS nguồn
+CK,IS,40,isa5,1,,0,Lợi nhuận gộp,Gross Profit,VND,"hai dấu (7 % ô âm, n=472)",bundle JS nguồn
+CK,IS,41,iss141,1,,1,Doanh thu hoạt động tài chính,Revenue from financial activities,VND,"dương (0 % ô âm, n=459)",bundle JS nguồn
+CK,IS,42,iss142,2,iss141,0,Chêch lệch lãi tỷ giá hối đoái đã và chưa thực hiện,Realized and unrealized foreign exchange gain,VND,"dương (0 % ô âm, n=128)",bundle JS nguồn
+CK,IS,43,iss143,2,iss141,0,"Doanh thu, dự thu cổ tức, lãi tiền gửi không cố định phát sinh trong kỳ",Income from non fixed accrued dividend and interest,VND,"dương (0 % ô âm, n=455)",bundle JS nguồn
+CK,IS,44,iss144,2,iss141,0,"Lãi bán, thanh lý các khoản đầu tư vào công ty con, liên kết, liên doanh","Gain from disposals or sales of investment in subsidiaries, associates and joint ventures",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,45,iss145,2,iss141,0,Doanh thu khác về đầu tư,Other revenue from investments,VND,"dương (0 % ô âm, n=82)",bundle JS nguồn
+CK,IS,46,iss146,1,,1,Chi phí tài chính,Financial expenses,VND,"âm theo quy ước nguồn (97 % ô âm, n=354)",bundle JS nguồn
+CK,IS,47,iss147,2,iss146,0,Chêch lệch lỗ tỷ giá hối đoái đã và chưa thực hiện,Realized and unrealized foreign exchange loss,VND,"âm theo quy ước nguồn (100 % ô âm, n=117)",bundle JS nguồn
+CK,IS,48,iss148,2,iss146,0,Chi phí lãi vay,Interest expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=322)",bundle JS nguồn
+CK,IS,49,iss149,2,iss146,0,"Lỗ bán, thanh lý các khoản đầu tư vào công ty con, liên kết, liên doanh","Loss from disposals or sales of investments in subsidiaries, associates and joint ventures",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,50,iss150,2,iss146,0,Chi phí dự phòng suy giảm giá trị các khoản đầu tư tài chính dài hạn,Provision for losses on long-term financial investement,VND,"hai dấu (50 % ô âm, n=30)",bundle JS nguồn
+CK,IS,51,iss151,2,iss146,0,Chi phí tài chính khác,Other investment expenses,VND,"âm theo quy ước nguồn (98 % ô âm, n=92)",bundle JS nguồn
+CK,IS,52,isa102,1,,0,"Lãi/lỗ từ công ty liên doanh, liên kết",Gain/loss from join ventures,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,53,iss152,1,,0,Chi phí bán hàng,Selling costs,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,54,isa10,1,,0,Chi phí quản lý công ty chứng khoán,General and admin expenses,VND,"âm theo quy ước nguồn (99 % ô âm, n=472)",bundle JS nguồn
+CK,IS,55,isa11,1,,0,Kết quả hoạt động,Operating profit/loss,VND,"hai dấu (13 % ô âm, n=472)",bundle JS nguồn
+CK,IS,56,isa14,1,,1,Thu nhập khác ròng,Net other income/expenses,VND,"hai dấu (40 % ô âm, n=447)",bundle JS nguồn
+CK,IS,57,isa12,2,isa14,0,Thu nhập khác,Other income,VND,"dương (0 % ô âm, n=426)",bundle JS nguồn
+CK,IS,58,isa13,2,isa14,0,Chi phí khác,Other expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=389)",bundle JS nguồn
+CK,IS,59,isa15,1,,0,Lãi/lỗ từ công ty liên doanh (trước 2015),Income from investment in other entities (before 2015),VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,60,isa16,1,,1,Tổng lợi nhuận kế toán trước thuế,Net accounting profit/loss before tax,VND,"hai dấu (11 % ô âm, n=472)",bundle JS nguồn
+CK,IS,61,iss153,2,isa16,0,Lợi nhuận đã thực hiện,Realized gain,VND,"hai dấu (13 % ô âm, n=456)",bundle JS nguồn
+CK,IS,62,iss154,2,isa16,0,Lợi nhuận chưa thực hiện,Unrealized gain,VND,"hai dấu (39 % ô âm, n=371)",bundle JS nguồn
+CK,IS,63,isa19,1,,1,Chi phí thuế thu nhập doanh nghiệp,Business income tax expenses,VND,"hai dấu (95 % ô âm, n=377)",bundle JS nguồn
+CK,IS,64,isa17,2,isa19,0,Chi phí thuế thu nhập hiện hành,Business income tax - current,VND,"âm theo quy ước nguồn (99 % ô âm, n=358)",bundle JS nguồn
+CK,IS,65,isa18,2,isa19,0,Chi phí thuế thu nhập hoãn lại,Business income tax-deferred,VND,"hai dấu (56 % ô âm, n=220)",bundle JS nguồn
+CK,IS,66,isa20,1,,1,Lợi nhuận kế toán sau thuế,Net profit/loss after tax,VND,"hai dấu (11 % ô âm, n=472)",bundle JS nguồn
+CK,IS,67,isa22,2,isa20,0,Lợi nhuận sau thuế phân bổ cho chủ sở hữu,Attributable to parent company,VND,"hai dấu (11 % ô âm, n=472)",bundle JS nguồn
+CK,IS,68,iss155,2,isa20,0,"LNST trích các Quỹ dự trữ điều lệ, Quỹ dự phòng tài chính và RR nghề nghiệp theo quy định điều lệ Công ty",Profit after tax deducted of Funds,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,69,isa21,2,isa20,0,Lợi ích cổ đông thiểu số,Minority interests,VND,"hai dấu (29 % ô âm, n=34)",bundle JS nguồn
+CK,IS,70,iss164,1,,1,Thu nhập (lỗ) toàn diện khác sau thuế TNDN,Other comprehensive gain (loss) after tax,VND,"hai dấu (12 % ô âm, n=472)",bundle JS nguồn
+CK,IS,71,iss156,2,iss164,0,Lãi/lỗ từ đánh giá lại các khoản đầu tư giữ đến ngày đáo hạn,Gain/loss from revaluation of held maturity investments,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,72,iss157,2,iss164,0,Lãi/lỗ từ đánh giá lại các tài sản tài chính sẵn sàng để bán,Gain/loss from revaluation of available for sales financial assets,VND,"hai dấu (50 % ô âm, n=109)",bundle JS nguồn
+CK,IS,73,iss158,2,iss164,0,"Lãi/lỗ toàn diện khác được chia từ hoạt động đầu tư vào công ty con, đầu tư liên kết, liên doanh","Gain/loss distributed from investments in subsidiaries, associates and joint ventures",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,74,iss159,2,iss164,0,Lãi/lỗ từ đánh giá lại các công cụ tài chính phái sinh,Gain/loss from revaluation of derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,75,iss160,2,iss164,0,Lãi/lỗ chêch lệch tỷ giá của hoạt động tại nước ngoài,Gain/loss from foreign exchange difference of oversea operations,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,76,iss161,2,iss164,0,"Lãi/lỗ từ các khoản đầu tư vào công ty con, công ty liên kết, liên doanh chưa chia","Pre-distributed gain/loss from investments in subsidiaries, associates and joint ventures",VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,77,iss162,2,iss164,0,Lãi/lỗ đánh giá công cụ phái sinh,Gain/loss from revaluation of derivatives,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,78,iss163,2,iss164,0,Lãi/lỗ đánh giá lại tài sản cố định theo mô hình giá trị hợp lý,Gain/loss from revaluation of fixed assets using fair value model,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,79,iss165,1,,0,Thu nhập toàn diện phân bổ cho chủ sở hữu,Comprehensive income distributed to shareholders,VND,"hai dấu (12 % ô âm, n=468)",bundle JS nguồn
+CK,IS,80,iss166,1,,0,Thu nhập toàn diện phân bổ cho cổ đông không kiểm soát,Comprehensive income distributed to uncontrolled shareholders,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CK,IS,81,iss167,1,,1,Thu nhập thuần trên cổ phiếu phổ thông,Net income to common share,VND/CP,"hai dấu (12 % ô âm, n=33)",bundle JS nguồn
+CK,IS,82,isa23,2,iss167,0,Lãi cơ bản trên cổ phiếu (VND),EPS basic (VND),VND/CP,"hai dấu (12 % ô âm, n=460)",bundle JS nguồn
+CK,IS,83,isa24,2,iss167,0,Thu nhập pha loãng trên cổ phiếu (VND),EPS diluted (VND),VND/CP,"hai dấu (8 % ô âm, n=126)",bundle JS nguồn
+CT,IS,1,isa1,1,,0,Doanh số,Sales,VND,"dương (0 % ô âm, n=14903)",bundle JS nguồn
+CT,IS,2,isa2,1,,0,Các khoản giảm trừ,Sales deductions,VND,"âm theo quy ước nguồn (100 % ô âm, n=6223)",bundle JS nguồn
+CT,IS,3,isa3,1,,0,Doanh số thuần,Net sales,VND,"dương (0 % ô âm, n=14906)",bundle JS nguồn
+CT,IS,4,isa4,1,,0,Giá vốn hàng bán,Cost of sales,VND,"âm theo quy ước nguồn (100 % ô âm, n=14872)",bundle JS nguồn
+CT,IS,5,isa5,1,,0,Lãi gộp,Gross Profit,VND,"hai dấu (4 % ô âm, n=14906)",bundle JS nguồn
+CT,IS,6,isa6,1,,0,Thu nhập tài chính,Financial income,VND,"dương (0 % ô âm, n=14994)",bundle JS nguồn
+CT,IS,7,isa7,1,,1,Chi phí tài chính,Financial expenses,VND,"âm theo quy ước nguồn (98 % ô âm, n=13897)",bundle JS nguồn
+CT,IS,8,isa8,2,isa7,0,Trong đó: Chi phí lãi vay,of which: interest expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=12522)",bundle JS nguồn
+CT,IS,9,isa102,1,,0,Lãi/(lỗ) từ công ty liên doanh,Gain/(loss) from joint ventures,VND,"hai dấu (32 % ô âm, n=3284)",bundle JS nguồn
+CT,IS,10,isa9,1,,0,Chi phí bán hàng,Selling expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=11469)",bundle JS nguồn
+CT,IS,11,isa10,1,,0,Chi phí quản lý doanh nghiệp,General and admin expenses,VND,"âm theo quy ước nguồn (99 % ô âm, n=14978)",bundle JS nguồn
+CT,IS,12,isa11,1,,0,Lãi/(lỗ) từ hoạt động kinh doanh,Operating profit/(loss),VND,"hai dấu (16 % ô âm, n=15003)",bundle JS nguồn
+CT,IS,13,isa14,1,,1,"Thu nhập khác, ròng",Net other income/(expenses),VND,"hai dấu (38 % ô âm, n=14817)",bundle JS nguồn
+CT,IS,14,isa12,2,isa14,0,Thu nhập khác,Other incomes,VND,"dương (0 % ô âm, n=14247)",bundle JS nguồn
+CT,IS,15,isa13,2,isa14,0,Chi phí khác,Other expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=14332)",bundle JS nguồn
+CT,IS,16,isa15,1,,0,Lãi/(lỗ) từ công ty liên doanh (trước năm 2015),Income from investments in other entities,VND,chưa đủ mẫu (dưới 30 kỳ năm từ 2015),bundle JS nguồn
+CT,IS,17,isa16,1,,0,Lãi/(lỗ) ròng trước thuế,Net accounting profit/(loss) before tax,VND,"hai dấu (12 % ô âm, n=15001)",bundle JS nguồn
+CT,IS,18,isa19,1,,1,Chi phí thuế thu nhập doanh nghiệp,Corporate income tax expenses,VND,"âm theo quy ước nguồn (99 % ô âm, n=13207)",bundle JS nguồn
+CT,IS,19,isa17,2,isa19,0,Thuế thu nhập doanh nghiệp – hiện thời,Corporate income tax - current,VND,"âm theo quy ước nguồn (100 % ô âm, n=13005)",bundle JS nguồn
+CT,IS,20,isa18,2,isa19,0,Thuế thu nhập doanh nghiệp – hoãn lại,Corporate income tax - deferred,VND,"hai dấu (50 % ô âm, n=5256)",bundle JS nguồn
+CT,IS,21,isa20,1,,0,Lãi/(lỗ) thuần sau thuế,Net profit/(loss) after tax,VND,"hai dấu (13 % ô âm, n=15003)",bundle JS nguồn
+CT,IS,22,isa21,1,,0,Lợi ích của cổ đông thiểu số,Minority interests,VND,"hai dấu (25 % ô âm, n=4853)",bundle JS nguồn
+CT,IS,23,isa22,1,,0,Lợi nhuận của Cổ đông của Công ty mẹ,Attributable to parent company,VND,"hai dấu (13 % ô âm, n=15001)",bundle JS nguồn
+CT,IS,24,isa23,1,,0,Lãi cơ bản trên cổ phiếu (VND),EPS (VND),VND/CP,"hai dấu (12 % ô âm, n=14486)",bundle JS nguồn
+CT,IS,25,isa24,1,,0,Lãi trên cổ phiếu pha loãng (VND),EPS Diluted (VND),VND/CP,"hai dấu (13 % ô âm, n=5634)",bundle JS nguồn
+NH,IS,1,isb25,1,,0,Thu nhập lãi và các khoản thu nhập tương tự,Interest and Similar Income,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,IS,2,isb26,1,,0,Chi phí lãi và các chi phí tương tự,Interest and Similar Expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,IS,3,isb27,1,,0,Thu nhập lãi thuần,Net Interest Income,VND,"dương (1 % ô âm, n=330)",bundle JS nguồn
+NH,IS,4,isb30,1,,1,Lãi thuần từ hoạt động dịch vụ,Net Fee and Commission Income,VND,"hai dấu (4 % ô âm, n=330)",bundle JS nguồn
+NH,IS,5,isb28,2,isb30,0,Thu nhập từ hoạt động dịch vụ,Fees and Commission income,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,IS,6,isb29,2,isb30,0,chi phí hoạt động dịch vụ,Fees and Commission expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,IS,7,isb31,1,,0,Lãi/(lỗ) thuần từ hoạy động kinh doanh ngoại hối và vàng,Net gain/(loss) from foreign currency and gold dealings,VND,"hai dấu (18 % ô âm, n=330)",bundle JS nguồn
+NH,IS,8,isb32,1,,0,Lãi/(lỗ) thuần từ mua bán chứng khoán kinh doanh,Net gain/(loss) from trading of trading securities,VND,"hai dấu (23 % ô âm, n=198)",bundle JS nguồn
+NH,IS,9,isb33,1,,0,Lãi/(lỗ) thuần từ mua bán chứng khoán đầu tư,Net gain/(loss) from disposal of investment securities,VND,"hai dấu (17 % ô âm, n=311)",bundle JS nguồn
+NH,IS,10,isb36,1,,1,"Thu nhập khác, ròng",Net other income/(expenses),VND,"hai dấu (8 % ô âm, n=330)",bundle JS nguồn
+NH,IS,11,isb34,2,isb36,0,Thu nhập khác,Other incomes,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,IS,12,isb35,2,isb36,0,Chi phí khác,Other expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,IS,13,isb37,1,,0,"Thu nhập từ góp vốn, mua cổ phần",Dividends income,VND,"dương (3 % ô âm, n=269)",bundle JS nguồn
+NH,IS,14,isb38,1,,0,Tổng thu nhập hoạt động,Total operating income,VND,"dương (0 % ô âm, n=330)",bundle JS nguồn
+NH,IS,15,isb39,1,,0,Chi phí quản lý doanh nghiệp,General and admin expenses,VND,"âm theo quy ước nguồn (100 % ô âm, n=330)",bundle JS nguồn
+NH,IS,16,isb40,1,,0,LN thuần từ hoạt động kinh doanh trước CF dự phòng rủi ro tín dụng,Operating Profit Before Provision for Credit Losses,VND,"dương (1 % ô âm, n=330)",bundle JS nguồn
+NH,IS,17,isb41,1,,0,Chi phí dự phòng rủi ro tín dụng,Provision for credit losses,VND,"âm theo quy ước nguồn (98 % ô âm, n=329)",bundle JS nguồn
+NH,IS,18,isa16,1,,0,Tổng lợi nhuận trước thuế,Profit before tax,VND,"dương (2 % ô âm, n=330)",bundle JS nguồn
+NH,IS,19,isa19,1,,1,Chi phí thuế thu nhập doanh nghiệp,Corporate income tax,VND,"âm theo quy ước nguồn (100 % ô âm, n=327)",bundle JS nguồn
+NH,IS,20,isa17,2,isa19,0,Thuế thu nhập doanh nghiệp – hiện thời,Corporate income tax - current,VND,"âm theo quy ước nguồn (100 % ô âm, n=327)",bundle JS nguồn
+NH,IS,21,isa18,2,isa19,0,Thuế thu nhập doanh nghiệp – hoãn lại,Corporate income tax - deferred,VND,"hai dấu (46 % ô âm, n=134)",bundle JS nguồn
+NH,IS,22,isa20,1,,0,Lợi nhuận sau thuế,Net profit for the year,VND,"dương (2 % ô âm, n=330)",bundle JS nguồn
+NH,IS,23,isa21,1,,0,LỢI ÍCH CỦA CỔ ĐÔNG THIỂU SỐ,MINORITY INTERESTS,VND,"hai dấu (93 % ô âm, n=82)",bundle JS nguồn
+NH,IS,24,isa22,1,,0,Lợi nhuận của Cổ đông của Công ty mẹ,Attributable to parent company,VND,"dương (2 % ô âm, n=330)",bundle JS nguồn
+NH,IS,25,isa23,1,,0,Lãi cơ bản trên cổ phiếu (VND),EPS (VND),VND/CP,"dương (2 % ô âm, n=327)",bundle JS nguồn
