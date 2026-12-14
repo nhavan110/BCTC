@@ -28,8 +28,9 @@ Chạy:
     python gdrive_download.py HPG,TCB,FPT          # chỉ tải các mã chỉ định (nếu có trên Drive)
 """
 
-import sys
 import os
+import shutil
+import sys
 
 from gdrive_utils import (
     get_drive_service,
@@ -58,6 +59,18 @@ def main():
         print("Không tìm thấy thư mục con nào (theo mã) trong thư mục Drive gốc. Bỏ qua bước tải xuống.")
         return
 
+    drive_symbols = {s.upper() for s in symbol_folders}
+
+    # Khi chạy chế độ quét toàn bộ (không chỉ định mã riêng): đồng bộ xoá các
+    # thư mục mã ở cục bộ nếu trên Google Drive đã bỏ bớt, để không cập nhật
+    # nhầm mã đã xoá.
+    if not wanted_symbols and os.path.isdir(FINANCIALS_DIR):
+        for local_sym in sorted(os.listdir(FINANCIALS_DIR)):
+            local_path = os.path.join(FINANCIALS_DIR, local_sym)
+            if os.path.isdir(local_path) and local_sym.upper() not in drive_symbols:
+                print(f"  Xoá thư mục '{local_sym}' ở cục bộ (không còn trên Google Drive).")
+                shutil.rmtree(local_path)
+
     downloaded = 0
     for symbol, sub_folder_id in sorted(symbol_folders.items()):
         symbol_upper = symbol.upper()
@@ -70,16 +83,23 @@ def main():
         for suffix in FILE_SUFFIXES:
             name = f"{symbol_upper}{suffix}.xlsx"
             file_id = files_in_subfolder.get(name)
+            dest_path = os.path.join(FINANCIALS_DIR, symbol_upper, name)
             if file_id is None:
+                # Nếu trên Drive không còn file này (vd đã bỏ <MÃ>_Q.xlsx) -> xoá bản cũ ở cục bộ
+                if not wanted_symbols and os.path.exists(dest_path):
+                    print(f"  Xoá {dest_path} (không còn trên Google Drive).")
+                    os.remove(dest_path)
                 continue
             found_any = True
-            dest_path = os.path.join(FINANCIALS_DIR, symbol_upper, name)
             print(f"  Tải {symbol}/{name} (Drive id={file_id}) -> {dest_path}")
             download_file(service, file_id, dest_path)
             downloaded += 1
 
         if not found_any:
             print(f"  Bỏ qua '{symbol}': không tìm thấy file .xlsx nào trong thư mục con.")
+            local_sym_dir = os.path.join(FINANCIALS_DIR, symbol_upper)
+            if not wanted_symbols and os.path.isdir(local_sym_dir):
+                shutil.rmtree(local_sym_dir)
 
     print(f"Hoàn tất: đã tải {downloaded} file từ Google Drive.")
 
