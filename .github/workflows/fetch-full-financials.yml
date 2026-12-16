@@ -53,19 +53,27 @@ jobs:
           PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'auto' || 'year' }}"
           python merge_financials.py "${{ github.event.inputs.symbols }}" "$PERIOD"
 
+      - name: Bảng so khớp mã thuyết minh với số nhập tay (xem log + tab Summary)
+        continue-on-error: true
+        run: python link_bank_notes.py "${{ github.event.inputs.symbols }}" --learn --detail
+
+      - name: Điền nhóm nợ / tiền gửi vào balance_sheet của ngân hàng (từ số nhập tay cũ + sheet note) và nối chi_so_tai_chinh
+        id: link
+        run: python link_bank_notes.py "${{ github.event.inputs.symbols }}"
+
       - name: Xoá CSV tạm (chỉ giữ lại file Excel)
         run: find financials -name "*.csv" -delete
 
       - name: Đẩy các file Excel có thay đổi lên lại Google Drive
-        if: steps.merge.outputs.changed != ''
-        run: python gdrive_upload.py "${{ steps.merge.outputs.changed }}"
+        if: steps.merge.outputs.changed != '' || steps.link.outputs.changed != ''
+        run: python gdrive_upload.py "${{ steps.merge.outputs.changed }},${{ steps.link.outputs.changed }}"
 
       - name: Thông báo - không có nội dung cập nhật
-        if: steps.merge.outputs.changed == ''
+        if: steps.merge.outputs.changed == '' && steps.link.outputs.changed == ''
         run: echo "::notice::Không có nội dung cập nhật ở mã nào -> bỏ qua upload Google Drive."
 
       - name: Upload Excel as artifact
-        if: steps.merge.outputs.changed != ''
+        if: steps.merge.outputs.changed != '' || steps.link.outputs.changed != ''
         uses: actions/upload-artifact@v4
         with:
           name: full-financial-statements

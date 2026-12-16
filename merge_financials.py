@@ -1,5 +1,5 @@
 """
-Gộp 3 file CSV (balance_sheet, income_statement, cash_flow) của mỗi mã trong
+Gộp 3 file CSV (balance_sheet, income_statement, cash_flow) + (ngân hàng) note của mỗi mã trong
 thư mục financials/<MÃ>/ thành 1 file Excel financials/<MÃ>/<MÃ>.xlsx
 với 3 sheet cùng tên.
 
@@ -20,6 +20,11 @@ về vài năm gần nhất mỗi lần fetch):
       xuất hiện (dòng trùng thứ n bên mới ghép với dòng trùng thứ n bên cũ).
     - Nếu file Excel chưa tồn tại (lần chạy đầu tiên) -> dùng toàn bộ CSV
       hiện tại làm dữ liệu nền ban đầu.
+
+Ngân hàng: các dòng nhóm nợ / KDBĐS / tiền gửi theo kỳ hạn (khai báo ở bank_note_map.json, khoá
+"balance_sheet_layout") nằm ngay trong balance_sheet, dưới "Cho vay khách hàng" và "Tiền gửi của khách
+hàng". Chúng không có trong dữ liệu API nên khi gộp được GỠ RA trước rồi CHÈN LẠI đúng chỗ (xem
+bank_rows.py); số liệu của chúng do link_bank_notes.py điền.
 
 Chỉ ghi lại file Excel của 1 mã khi dữ liệu thực sự thay đổi. Mã không có gì
 mới thì file giữ nguyên và không cần upload lên Google Drive. Danh sách file
@@ -60,6 +65,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 import openpyxl
+import bank_rows
 from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter
 
@@ -69,13 +75,18 @@ FONT_NAME = "Tahoma"
 HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
 THIN = Side(style="thin", color="BFBFBF")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
+EXTRA_FILL = PatternFill("solid", fgColor="EAF1FB")   # dòng chi tiết ngân hàng thêm vào balance_sheet
 
 # Tên sheet <-> hậu tố tên file CSV, theo đúng thứ tự hiển thị trong Excel.
 STATEMENT_SHEETS = {
     "balance_sheet": "balance_sheet",
     "income_statement": "income_statement",
     "cash_flow": "cash_flow",
+    # Thuyết minh (chỉ ngân hàng có): nhóm nợ, tiền gửi không kỳ hạn, CAR... Mỗi dòng "<tên> [mã]".
+    "note": "note",
 }
+# Sheet không bắt buộc: thiếu CSV (mã phi ngân hàng) thì lặng lẽ bỏ qua, không in cảnh báo.
+OPTIONAL_SHEETS = {"note"}
 
 DROP_COLUMNS = ["item_en", "item_id"]
 
@@ -330,7 +341,7 @@ def _format_statement_sheet(ws) -> None:
         return
 
     ws.sheet_view.showGridLines = False
-    ws.column_dimensions["A"].width = 42
+    ws.column_dimensions["A"].width = 80 if ws.title == "note" else 42
     for col_idx in range(2, ws.max_column + 1):
         width = _autofit_number_column_width(ws, col_idx)
         ws.column_dimensions[get_column_letter(col_idx)].width = width
@@ -345,7 +356,20 @@ def _format_statement_sheet(ws) -> None:
             else:
                 cell.font = Font(name=FONT_NAME, size=10)
                 if cell.column > 1:
-                    cell.number_format = "#,##0;(#,##0);\"-\""
+                    if (ws.title == "note" and isinstance(cell.value, (int, float))
+                            and abs(cell.value) < 1000 and cell.value != int(cell.value)):
+                        # Thuyết minh lẫn số tiền và tỷ lệ (vd CAR = 0,1234): giữ số lẻ cho tỷ lệ.
+                        cell.number_format = "0.0000"
+                    else:
+                        cell.number_format = "#,##0;(#,##0);\"-\""
+
+    if ws.title == "balance_sheet":
+        extra = {bank_rows.norm(n) for n in bank_rows.extra_names(bank_rows.load_layout())}
+        if extra:
+            for r in range(2, ws.max_row + 1):
+                if bank_rows.norm(ws.cell(r, 1).value) in extra:
+                    for c in range(1, ws.max_column + 1):
+                        ws.cell(r, c).fill = EXTRA_FILL
 
     ws.freeze_panes = "B2"
 
@@ -420,23 +444,52 @@ def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
     sheet_info = {}
     changed = not os.path.exists(out_path)  # chưa có file -> coi là có thay đổi
 
+    # Ngân hàng = có sheet thuyết minh `note` (mới lấy về hoặc đã có trong file Excel cũ).
+    bank_layout = bank_rows.load_layout()
+    is_bank = (os.path.exists(os.path.join(sym_dir, f"{symbol}{file_suffix}_note.csv"))
+               or "note" in existing_sheets)
+    if not is_bank:
+        bank_layout = []
+    old_full_bs, old_bank_extras, bank_exclude = None, None, set()
+
     for sheet_name, suffix in STATEMENT_SHEETS.items():
         csv_path = os.path.join(sym_dir, f"{symbol}{file_suffix}_{suffix}.csv")
         if not os.path.exists(csv_path):
-            print(f"  Bỏ qua sheet '{sheet_name}': không tìm thấy {csv_path}")
+            if sheet_name not in OPTIONAL_SHEETS:
+                print(f"  Bỏ qua sheet '{sheet_name}': không tìm thấy {csv_path}")
             continue
 
         new_df = _load_csv(csv_path)
         old_df = existing_sheets.get(sheet_name)
+        if sheet_name == "balance_sheet" and bank_layout:
+            # Gỡ các dòng chi tiết ngân hàng ra khỏi dữ liệu cũ để merge không coi chúng là "khoản mục cũ
+            # không khớp"; sau vòng lặp sẽ chèn lại (xem bank_rows.py). Dòng nào API tự có thì để nguyên.
+            api_names = {bank_rows.norm(v) for v in new_df["item"]}
+            old_full_bs = old_df
+            old_df, old_bank_extras = bank_rows.strip_extras(old_df, bank_layout, exclude=api_names)
+            bank_exclude = api_names
         merged, info = merge_sheet(old_df, new_df)
         output_sheets[sheet_name] = merged
         sheet_info[sheet_name] = info
+        if sheet_name == "balance_sheet" and bank_layout:
+            continue  # so sánh thay đổi để sau khi đã chèn lại dòng chi tiết
         if not _frames_same(old_df, merged):
             changed = True
 
     if not sheet_info:
         print(f"  Không có CSV nào cho {symbol}, bỏ qua.")
         return "skipped"
+
+    if bank_layout and "balance_sheet" in output_sheets:
+        main = output_sheets["balance_sheet"]
+        extras = bank_rows.align_extras(old_bank_extras, list(main.columns), bank_layout, bank_exclude)
+        final_bs, missing = bank_rows.inject_extras(main, extras, bank_layout)
+        for anchor in missing:
+            print(f"  CẢNH BÁO: không thấy dòng '{anchor}' trong balance_sheet -> các dòng chi tiết "
+                  f"ngân hàng đi kèm được nối xuống cuối sheet.")
+        output_sheets["balance_sheet"] = final_bs
+        if not _frames_same(old_full_bs, final_bs):
+            changed = True
 
     report[label] = sheet_info
     _report_mismatch(label, sheet_info)
@@ -486,7 +539,8 @@ def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
         # Đảm bảo 3 sheet báo cáo luôn đứng đầu, đúng thứ tự cố định; các
         # sheet khác (tự tạo, vd "chi_so_tai_chinh") theo sau, giữ nguyên
         # thứ tự tương đối cũ của chúng.
-        desired_order = list(ordered_names) + [n for n in wb.sheetnames if n not in ordered_names]
+        canonical = [n for n in STATEMENT_SHEETS if n in wb.sheetnames]
+        desired_order = canonical + [n for n in wb.sheetnames if n not in canonical]
         wb._sheets = [wb[n] for n in desired_order]
 
         # Ghi an toàn (atomic write): lưu ra file tạm CÙNG THƯ MỤC với

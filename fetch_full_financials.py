@@ -5,6 +5,12 @@ tiếp từ Vietcap IQ API (không cần vnstock hay API key), sắp xếp thứ
 mục theo chuẩn VAS/TT200 trong statement_forms.csv nhưng giữ nguyên tên khoản
 mục tiếng Việt (titleVi) để không làm hỏng công thức Excel đang dò theo tên.
 
+Với NGÂN HÀNG (nhận diện tự động = NH) script lấy thêm phần THUYẾT MINH
+(section=NOTE, mã nob*: nhóm nợ, tiền gửi không kỳ hạn, CAR...) ghi ra
+<MÃ>[_Q]_note.csv -> merge_financials.py đưa vào sheet `note`. Mỗi dòng của
+sheet `note` có dạng "<tên tiếng Việt> [mã]", vd "... [nob66]" để công thức dò
+theo MÃ (ổn định) thay vì theo tên.
+
 Chạy:
     python fetch_full_financials.py                         # tất cả mã trong financials/, period=year
     python fetch_full_financials.py HPG                      # 1 mã, period=year
@@ -17,6 +23,7 @@ Chạy:
 import csv
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -47,6 +54,25 @@ STATEMENTS = {
     "balance_sheet": ("BALANCE_SHEET", "BS"),
     "income_statement": ("INCOME_STATEMENT", "IS"),
     "cash_flow": ("CASH_FLOW", "CF"),
+}
+
+# Thuyết minh (chỉ lấy cho ngân hàng). Nhãn file/sheet = "note".
+NOTE_SECTION = "NOTE"
+NOTE_LABEL = "note"
+NOTE_COM_TYPES = {"NH"}
+_NOTE_FIELD_RE = re.compile(r"no[a-z]\d+", re.IGNORECASE)
+
+# Nhãn dự phòng khi endpoint /metrics không trả titleVi cho mã thuyết minh.
+# Nguồn: repo dlck-vn (etl/ratios_normalize.py): NPL = (nob42+nob43+nob44)/dư nợ cho vay,
+# CASA = nob66/nob65, CAR = nob151. Việc nob42/43/44 lần lượt là nhóm 3/4/5 là SUY RA
+# từ thứ tự -- chỉ có TỔNG của ba mã được dlck-vn đối chiếu (khớp 0,0000 %).
+KNOWN_NOTE_LABELS = {
+    "nob42": "Nợ xấu - thành phần 1 (nhóm 3, suy ra từ dlck-vn)",
+    "nob43": "Nợ xấu - thành phần 2 (nhóm 4, suy ra từ dlck-vn)",
+    "nob44": "Nợ xấu - thành phần 3 (nhóm 5, suy ra từ dlck-vn)",
+    "nob65": "Tiền gửi của khách hàng",
+    "nob66": "Tiền gửi không kỳ hạn",
+    "nob151": "Hệ số an toàn vốn (CAR)",
 }
 
 
@@ -178,6 +204,64 @@ def _build_dataframe(sorted_metrics: list, records: list, is_quarter: bool) -> p
     return pd.DataFrame(rows, columns=["item"] + sorted_periods)
 
 
+def _note_code_key(code: str):
+    m = re.fullmatch(r"([a-z]+)(\d+)", code.lower())
+    return (m.group(1), int(m.group(2))) if m else (code.lower(), 0)
+
+
+def _note_label(field: str, title: str) -> str:
+    """Nhãn dòng của sheet note: '<tên tiếng Việt> [mã]' (hoặc '[mã]' nếu không có tên)."""
+    code = field.strip().lower()
+    title = (title or "").strip() or KNOWN_NOTE_LABELS.get(code, "")
+    return f"{title} [{code}]" if title else f"[{code}]"
+
+
+def _note_metrics(metrics_data: dict, records: list) -> list:
+    """Danh sách mã thuyết minh: ưu tiên endpoint /metrics (có tên tiếng Việt), rồi bổ sung
+    mọi mã nob*/no* có trong dữ liệu mà /metrics không liệt kê (để không sót)."""
+    out, seen = [], set()
+    for item in metrics_data.get(NOTE_SECTION) or []:
+        field = (item.get("field") or "").strip()
+        if not field or field.lower() in seen:
+            continue
+        seen.add(field.lower())
+        out.append({"field": field, "titleVi": _note_label(field, item.get("titleVi"))})
+    extra = set()
+    for rec in records or []:
+        if not isinstance(rec, dict):
+            continue
+        for key in rec:
+            if _NOTE_FIELD_RE.fullmatch(str(key)) and str(key).lower() not in seen:
+                extra.add(str(key))
+    for field in sorted(extra, key=_note_code_key):
+        seen.add(field.lower())
+        out.append({"field": field, "titleVi": _note_label(field, "")})
+    return out
+
+
+def _drop_empty_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Bỏ các dòng không có số ở kỳ nào (thuyết minh có hàng trăm mã, mỗi ngân hàng chỉ dùng một phần)."""
+    if df.empty or len(df.columns) <= 1:
+        return df
+    return df[df.drop(columns=["item"]).notna().any(axis=1)].reset_index(drop=True)
+
+
+def _fetch_note(symbol: str, periods: list, metrics_data: dict) -> dict:
+    """Lấy thuyết minh (NOTE) của 1 ngân hàng. Trả về {period: DataFrame}."""
+    print(f"  -> Đang lấy thuyết minh ({NOTE_LABEL}) cho {symbol}...")
+    note_data = _http_get_json(f"{VCI_IQ_BASE}/{symbol}/financial-statement?section={NOTE_SECTION}")
+    out = {}
+    for p in periods:
+        is_q = (p == "quarter")
+        recs = note_data.get("quarters" if is_q else "years") or []
+        df = _drop_empty_rows(_build_dataframe(_note_metrics(metrics_data, recs), recs, is_quarter=is_q))
+        if not df.empty and len(df.columns) > 1:
+            out[p] = df
+        else:
+            print(f"  CẢNH BÁO: {symbol}/{NOTE_LABEL} ({p}) không có dữ liệu kỳ.")
+    return out
+
+
 def fetch_symbol(symbol: str, periods: list, statement_forms: dict) -> dict:
     """Lấy metrics + dữ liệu 3 báo cáo cho 1 mã. Trả về {period: {label: DataFrame}}."""
     metrics_url = f"{VCI_IQ_BASE}/{symbol}/financial-statement/metrics"
@@ -208,6 +292,15 @@ def fetch_symbol(symbol: str, periods: list, statement_forms: dict) -> dict:
                     print(f"  CẢNH BÁO: {symbol}/{label} ({p}) không có dữ liệu kỳ.")
         except Exception as e:
             print(f"  LỖI khi lấy {label} cho {symbol}: {e}")
+        finally:
+            time.sleep(REQUEST_DELAY_SECONDS)
+
+    if com_type in NOTE_COM_TYPES:
+        try:
+            for p, df in _fetch_note(symbol, periods, metrics_data).items():
+                results[p][NOTE_LABEL] = df
+        except Exception as e:
+            print(f"  LỖI khi lấy {NOTE_LABEL} cho {symbol}: {e}")
         finally:
             time.sleep(REQUEST_DELAY_SECONDS)
 
