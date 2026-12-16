@@ -1,5 +1,5 @@
 """
-Gộp 3 file CSV (balance_sheet, income_statement, cash_flow) + (ngân hàng) note của mỗi mã trong
+Gộp 3 file CSV (balance_sheet, income_statement, cash_flow) + note (thuyết minh) của mỗi mã trong
 thư mục financials/<MÃ>/ thành 1 file Excel financials/<MÃ>/<MÃ>.xlsx
 với 3 sheet cùng tên.
 
@@ -59,6 +59,7 @@ Chạy:
 
 import difflib
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -82,10 +83,10 @@ STATEMENT_SHEETS = {
     "balance_sheet": "balance_sheet",
     "income_statement": "income_statement",
     "cash_flow": "cash_flow",
-    # Thuyết minh (chỉ ngân hàng có): nhóm nợ, tiền gửi không kỳ hạn, CAR... Mỗi dòng "<tên> [mã]".
+    # Thuyết minh BCTC (mọi công ty), luôn đứng thứ 4. Mỗi dòng "<tên> [mã]", vd "Chứng khoán kinh doanh [nob152]".
     "note": "note",
 }
-# Sheet không bắt buộc: thiếu CSV (mã phi ngân hàng) thì lặng lẽ bỏ qua, không in cảnh báo.
+# Sheet không bắt buộc: công ty nào API không trả thuyết minh thì lặng lẽ bỏ qua, không in cảnh báo.
 OPTIONAL_SHEETS = {"note"}
 
 DROP_COLUMNS = ["item_en", "item_id"]
@@ -414,6 +415,23 @@ def _read_existing_sheets(out_path: str, sheet_names: list) -> dict:
     return result
 
 
+_BANK_CODE_RE = re.compile(r"\[nob\d+\]\s*$", re.IGNORECASE)
+
+
+def _has_bank_notes(csv_path: str, old_note_df) -> bool:
+    """True nếu thuyết minh (CSV mới hoặc sheet note cũ) có mã nob* = thuyết minh của ngân hàng."""
+    frames = [old_note_df]
+    if os.path.exists(csv_path):
+        try:
+            frames.append(_load_csv(csv_path))
+        except Exception:
+            pass
+    for df in frames:
+        if df is not None and not df.empty and df["item"].astype(str).str.contains(_BANK_CODE_RE).any():
+            return True
+    return False
+
+
 def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
     """Xử lý 1 mã. Trả về 'changed' (đã ghi file mới), 'unchanged' (không có
     dữ liệu mới, không ghi file) hoặc 'skipped' (không xử lý được)."""
@@ -446,8 +464,9 @@ def process_symbol(symbol: str, report: dict, file_suffix: str = "") -> str:
 
     # Ngân hàng = có sheet thuyết minh `note` (mới lấy về hoặc đã có trong file Excel cũ).
     bank_layout = bank_rows.load_layout()
-    is_bank = (os.path.exists(os.path.join(sym_dir, f"{symbol}{file_suffix}_note.csv"))
-               or "note" in existing_sheets)
+    # Mọi công ty đều có sheet note; chỉ NGÂN HÀNG (note có mã nob*) mới có các dòng chi tiết trong balance_sheet.
+    is_bank = _has_bank_notes(os.path.join(sym_dir, f"{symbol}{file_suffix}_note.csv"),
+                              existing_sheets.get("note"))
     if not is_bank:
         bank_layout = []
     old_full_bs, old_bank_extras, bank_exclude = None, None, set()

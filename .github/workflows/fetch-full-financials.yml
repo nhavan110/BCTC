@@ -53,11 +53,7 @@ jobs:
           PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'auto' || 'year' }}"
           python merge_financials.py "${{ github.event.inputs.symbols }}" "$PERIOD"
 
-      - name: Bảng so khớp mã thuyết minh với số nhập tay (xem log + tab Summary)
-        continue-on-error: true
-        run: python link_bank_notes.py "${{ github.event.inputs.symbols }}" --learn --detail
-
-      - name: Điền nhóm nợ / tiền gửi vào balance_sheet của ngân hàng (từ số nhập tay cũ + sheet note) và nối chi_so_tai_chinh
+      - name: Điền nhóm nợ / tiền gửi vào balance_sheet của ngân hàng (từ sheet note) và nối chi_so_tai_chinh
         id: link
         run: python link_bank_notes.py "${{ github.event.inputs.symbols }}"
 

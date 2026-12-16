@@ -58,43 +58,30 @@ trong file Excel (nếu đã có) theo cột `item`:
 - Nếu file Excel chưa tồn tại (lần chạy đầu tiên), toàn bộ dữ liệu CSV hiện
   tại được dùng làm nền ban đầu.
 
-### 2b. Thuyết minh BCTC ngân hàng (`note`) — nhóm nợ, tiền gửi, CAR…
+### 2b. Thuyết minh BCTC (`note`) — sheet thứ 4 của mọi file
 
-Với **ngân hàng** (loại hình NH, tự nhận diện), `fetch_full_financials.py` lấy thêm phần
-**thuyết minh** (`section=NOTE`, các mã `nob*`) từ Vietcap IQ, `merge_financials.py` đưa vào
-sheet **`note`**. Mỗi dòng có dạng `<tên tiếng Việt> [mã]`, ví dụ `... [nob66]`; công thức nên dò
-theo **mã** trong ngoặc vuông (ổn định hơn tên).
+Với **mọi công ty**, `fetch_full_financials.py` lấy phần **thuyết minh** (`section=NOTE`) từ Vietcap IQ và
+`merge_financials.py` đưa vào sheet **`note`**, luôn đứng **thứ 4** (sau `balance_sheet`, `income_statement`,
+`cash_flow`). Mỗi dòng có dạng `<tên tiếng Việt> [mã]`, ví dụ `Chứng khoán kinh doanh [nob152]`; công thức nên
+dò theo **mã** trong ngoặc vuông (ổn định hơn tên). Ngân hàng có mã `nob*`.
 
-Các dòng chi tiết của ngân hàng nằm **ngay trong `balance_sheet`** (nền xanh nhạt):
+Với **ngân hàng**, các dòng chi tiết nằm ngay trong `balance_sheet` (nền xanh nhạt), lấy **nguyên số** từ `note`
+theo mã (không làm tròn, không chỉnh), mã khai báo ở `bank_note_map.json`:
 
-| Dưới dòng | Các dòng thêm |
-|---|---|
-| `Cho vay khách hàng` (dòng gộp, thứ 2) | `+ Nợ đủ tiêu chuẩn`, `+ Nợ cần chú ý`, `+ Nợ dưới tiêu chuẩn`, `+ Nợ nghi ngờ`, `+ Nợ có khả năng mất vốn`, `Cho vay KDBĐS` |
-| `Tiền gửi của khách hàng` | `+ Tiền gửi không kỳ hạn`, `+ Tiền gửi có kỳ hạn`, `+ Tiền gửi vốn chuyên dùng`, `+ Tiền ký quỹ` |
+| Dòng | Mã | Dòng | Mã |
+|---|---|---|---|
+| `+ Nợ đủ tiêu chuẩn` | nob40 | `+ Tiền gửi không kỳ hạn` | nob66 |
+| `+ Nợ cần chú ý` | nob41 | `+ Tiền gửi có kỳ hạn` | nob67 |
+| `+ Nợ dưới tiêu chuẩn` | nob42 | `+ Tiền gửi vốn chuyên dùng` | nob70 |
+| `+ Nợ nghi ngờ` | nob43 | `+ Tiền ký quỹ` | nob69 |
+| `+ Nợ có khả năng mất vốn` | nob44 | `Cho vay KDBĐS` | nob35 |
 
-Tên dòng, vị trí chèn và mã thuyết minh tương ứng khai báo ở `bank_note_map.json`
-(`balance_sheet_layout` và `rows`; mã `null` = chưa biết mã). `merge_financials.py` giữ các dòng này
-đúng chỗ khi gộp dữ liệu mới. `link_bank_notes.py` điền số cho chúng và để `chi_so_tai_chinh` tra
-theo tên như mọi khoản mục khác:
-
-1. Số bạn từng **nhập tay** ở `chi_so_tai_chinh` được **chuyển sang** `balance_sheet` (không mất).
-2. Ô còn trống được điền từ sheet `note` theo mã. Thứ tự ưu tiên: số đã có > số nhập tay cũ > thuyết minh.
-3. Các ô ở `chi_so_tai_chinh` thành công thức tra `balance_sheet`; công thức riêng của bạn không bị đè.
-   CAR vẫn tra thẳng sheet `note`.
+`link_bank_notes.py` điền số vào `balance_sheet` hoàn toàn từ thuyết minh (không dùng số nhập tay) và nối `chi_so_tai_chinh` bằng công thức tra `balance_sheet`. CAR tra thẳng `note`.
 
 ```bash
-python link_bank_notes.py TCB --check          # KHÔNG ghi: so số trong balance_sheet với thuyết minh
-python link_bank_notes.py TCB                   # chuyển số nhập tay + điền ô TRỐNG + nối công thức
-python link_bank_notes.py TCB --overwrite       # dòng đã có mã: ghi đè bằng số thuyết minh (sau khi sửa mã sai)
-python link_bank_notes.py TCB --find "kỳ hạn"   # tìm mã thuyết minh theo từ khoá để điền bank_note_map.json
-python link_bank_notes.py TCB,MBB --learn       # dò mã bằng cách so với số nhập tay
+python link_bank_notes.py TCB                   # điền + nối công thức (chạy lại nhiều lần an toàn)
+python link_bank_notes.py TCB --find "kỳ hạn"   # tìm mã thuyết minh theo từ khoá
 ```
-
-Quy trình lần đầu: chạy workflow/`fetch` + `merge` → xem bảng `--learn` (hoặc `--check`) → điền mã còn
-`null` vào `bank_note_map.json` → chạy `link_bank_notes.py`. Nên dò mã (`--learn`) **trước** lần điền
-đầu tiên: sau đó số thuyết minh đã nằm trong `balance_sheet` và được coi là số nhập tay.
-Lưu ý: ô trống của các dòng này hiện thành `0` ở `chi_so_tai_chinh` (giống các khoản mục khác), nên
-chỉ số của kỳ chưa có số chỉ tính trên phần có dữ liệu.
 
 ### 3. `gdrive_download.py` / `gdrive_upload.py` — đồng bộ với Google Drive
 

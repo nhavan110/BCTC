@@ -1,6 +1,6 @@
 {
-  "_doc": "Ánh xạ tên dòng -> mã thuyết minh (nob*) trong sheet `note`. null = chưa biết mã: mở sheet `note` hoặc chạy `python link_bank_notes.py TCB --find \"từ khoá\"` để tìm rồi điền vào. Các dòng trong `rows` nằm TRONG sheet balance_sheet (vị trí chèn khai báo ở `balance_sheet_layout`); `ratio_rows` là tỷ lệ nằm ở chi_so_tai_chinh.",
-  "_nguon": "nob66 (tiền gửi không kỳ hạn) và nob151 (CAR): lấy từ repo dlck-vn, đã đối chiếu CASA/CAR với nguồn cũ lệch 0,0000 %. nob42+nob43+nob44 = nợ xấu (nhóm 3+4+5), chỉ TỔNG được đối chiếu; việc từng mã ứng với nhóm nào là suy ra từ thứ tự -> chạy `--check` để kiểm với số bạn đã nhập tay trước khi tin.",
+  "_doc": "Ánh xạ tên dòng -> mã thuyết minh (nob*) trong sheet `note`. Các dòng trong `rows` nằm TRONG sheet balance_sheet (vị trí chèn khai báo ở `balance_sheet_layout`) và LUÔN lấy nguyên số từ thuyết minh theo mã; `ratio_rows` là tỷ lệ nằm ở chi_so_tai_chinh.",
+  "_nguon": "Mã đã chốt sau khi dò so khớp với số nhập tay. nob42+nob43+nob44 = nợ xấu (nhóm 3+4+5). nob66 / nob151: đã đối chiếu với dlck-vn.",
   "balance_sheet_layout": [
     {
       "after": "Cho vay khách hàng",
@@ -26,16 +26,16 @@
     }
   ],
   "rows": {
-    "+ Nợ đủ tiêu chuẩn": null,
-    "+ Nợ cần chú ý": null,
+    "+ Nợ đủ tiêu chuẩn": "nob40",
+    "+ Nợ cần chú ý": "nob41",
     "+ Nợ dưới tiêu chuẩn": "nob42",
     "+ Nợ nghi ngờ": "nob43",
     "+ Nợ có khả năng mất vốn": "nob44",
-    "Cho vay KDBĐS": null,
+    "Cho vay KDBĐS": "nob35",
     "+ Tiền gửi không kỳ hạn": "nob66",
-    "+ Tiền gửi có kỳ hạn": null,
-    "+ Tiền gửi vốn chuyên dùng": null,
-    "+ Tiền ký quỹ": null
+    "+ Tiền gửi có kỳ hạn": "nob67",
+    "+ Tiền gửi vốn chuyên dùng": "nob70",
+    "+ Tiền ký quỹ": "nob69"
   },
   "ratio_rows": {
     "CAR": "nob151"

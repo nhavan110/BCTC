@@ -4,28 +4,22 @@ tiền gửi không kỳ hạn / có kỳ hạn / vốn chuyên dùng / ký qu�
 "Tiền gửi của khách hàng" - xem bank_rows.py), rồi cho `chi_so_tai_chinh` tra các dòng đó theo tên như
 mọi khoản mục khác.
 
-Mỗi lần chạy, với từng file <MÃ>.xlsx / <MÃ>_Q.xlsx có sheet balance_sheet và chi_so_tai_chinh:
+Mỗi lần chạy, với từng file <MÃ>.xlsx / <MÃ>_Q.xlsx của NGÂN HÀNG (sheet note có mã nob*):
   1. Chèn (nếu chưa có) các dòng chi tiết vào balance_sheet đúng vị trí khai báo ở bank_note_map.json.
-  2. Điền các ô còn TRỐNG của những dòng đó. Thứ tự ưu tiên mỗi ô: số đã có > số bạn từng nhập tay ở
-     chi_so_tai_chinh (được CHUYỂN sang balance_sheet, không mất) > số thuyết minh (sheet `note`, theo mã).
+  2. Điền các dòng đó bằng NGUYÊN số trong sheet `note` theo mã (không làm tròn, không chỉnh). Số nhập tay
+     không còn được dùng: nếu thuyết minh có số ở kỳ nào thì ghi đè lên ô đó.
   3. Thay các ô số nhập tay / ô trống tương ứng ở chi_so_tai_chinh bằng công thức tra balance_sheet.
      Công thức riêng của bạn không bao giờ bị đè.
   4. Dòng tỷ lệ (CAR) vẫn tra thẳng sheet `note` theo mã.
-Ánh xạ "tên dòng -> mã thuyết minh" nằm ở bank_note_map.json; mã = null thì dòng đó chỉ có số nhập tay cũ.
+Ánh xạ "tên dòng -> mã thuyết minh" nằm ở bank_note_map.json.
 
 Chạy:
-    python link_bank_notes.py                    # mọi mã có file Excel; CHỈ điền ô đang TRỐNG
+    python link_bank_notes.py                    # mọi mã có file Excel
     python link_bank_notes.py TCB,MBB            # chọn mã
-    python link_bank_notes.py TCB --check        # KHÔNG ghi; so số trong balance_sheet với thuyết minh
-    python link_bank_notes.py TCB --overwrite    # ô của dòng đã có mã: ghi đè bằng số thuyết minh (khi sửa mã sai)
-    python link_bank_notes.py TCB --find \"kỳ hạn\" # liệt kê dòng thuyết minh có tên chứa từ khoá
-    python link_bank_notes.py TCB,MBB --learn    # DÒ MÃ: so số đã nhập tay với mọi mã trong sheet note
-    python link_bank_notes.py TCB,MBB --learn --detail  # thêm bảng từng kỳ; trên GitHub Actions bảng ghi vào tab Summary
-    python link_bank_notes.py TCB,MBB --learn --write   # ghi mã dò được (chắc chắn, không trùng) vào bank_note_map.json
+    python link_bank_notes.py TCB --overwrite    # CAR: thay luôn số nhập tay bằng công thức tra note
+    python link_bank_notes.py TCB --find "kỳ hạn" # liệt kê dòng thuyết minh có tên chứa từ khoá
 
-Chạy lại nhiều lần là an toàn. Lưu ý: sau khi số thuyết minh đã được điền vào balance_sheet, các ô đó
-trở thành "số đã có"; --learn coi mọi số trong các dòng này là số nhập tay nên chỉ nên tin kết quả
-dò mã khi chạy TRƯỚC lần điền đầu tiên (hoặc đối chiếu ở kỳ bạn thật sự nhập tay).
+Chạy lại nhiều lần là an toàn.
 """
 
 import argparse
@@ -55,7 +49,6 @@ PERIOD_SUFFIXES = ("", "_Q")        # <MÃ>.xlsx (năm) và <MÃ>_Q.xlsx (quý)
 ZERO_IS_MISSING = {"nob151"}        # nguồn ghi 0 cho CAR khi không có số (giống dlck-vn)
 CODE_RE = re.compile(r"\[([a-z]+\d+)\]\s*$", re.IGNORECASE)
 HEADER_REF_RE = re.compile(r"^=\s*balance_sheet!\$?([A-Z]+)\$?1\s*$")
-CHECK_TOLERANCE = 0.005             # lệch > 0,5 % mới báo
 
 
 def _norm(value) -> str:
@@ -165,37 +158,6 @@ def _bs_headers(ws) -> dict:
             if ws.cell(1, c).value not in (None, "")}
 
 
-def read_hand_values(wb, labels) -> dict:
-    """{tên dòng: {nhãn kỳ: số}}: số đang có ở các dòng chi tiết của balance_sheet, cộng số nhập tay
-    CÒN nằm ở chi_so_tai_chinh (chưa chuyển sang balance_sheet). balance_sheet được ưu tiên."""
-    out = {lb: {} for lb in labels}
-    if BS_SHEET in wb.sheetnames:
-        ws = wb[BS_SHEET]
-        headers = _bs_headers(ws)
-        want = {_norm(lb): lb for lb in labels}
-        for r in range(2, ws.max_row + 1):
-            lb = want.get(_norm(ws.cell(r, 1).value))
-            if lb is None:
-                continue
-            for c, p in headers.items():
-                v = ws.cell(r, c).value
-                if _is_num(v):
-                    out[lb].setdefault(p, v)
-    if RATIO_SHEET in wb.sheetnames:
-        ws = wb[RATIO_SHEET]
-        hr = _find_header_row(ws)
-        if hr is not None:
-            cols = _period_columns(ws, hr)
-            for row, label, _ in _targets(ws, hr, {"rows": {lb: "?" for lb in labels}, "ratio_rows": {}}):
-                for c in cols:
-                    v = ws.cell(row, c).value
-                    if _is_num(v):
-                        p = _period_label(wb, ws, hr, c)
-                        if p is not None:
-                            out[label].setdefault(p, v)
-    return out
-
-
 def _read_bs_df(ws) -> pd.DataFrame:
     """Sheet balance_sheet -> DataFrame ('item' + các cột kỳ dạng chuỗi, số hoặc NaN)."""
     last = max((c for c in range(1, ws.max_column + 1) if ws.cell(1, c).value not in (None, "")), default=1)
@@ -225,7 +187,7 @@ def _same_frames(a: pd.DataFrame, b: pd.DataFrame) -> bool:
     return True
 
 
-def sync_balance_sheet(wb, mapping: dict, overwrite: bool):
+def sync_balance_sheet(wb, mapping: dict):
     """Chèn + điền các dòng chi tiết ngân hàng trong balance_sheet. Trả về (trạng thái, thống kê, {tên dòng: {kỳ: số}})."""
     layout = mapping["layout"]
     if not layout or BS_SHEET not in wb.sheetnames:
@@ -237,10 +199,9 @@ def sync_balance_sheet(wb, mapping: dict, overwrite: bool):
     names = bank_rows.extra_names(layout)
     main, old_extras = bank_rows.strip_extras(df, layout)
     extras = bank_rows.align_extras(old_extras, list(main.columns), layout)
-    hand = read_hand_values(wb, names)
     note_values = read_note_values(wb)[0] if NOTE_SHEET in wb.sheetnames else {}
-    extras, stat = bank_rows.fill_extras(extras, hand, note_values, mapping["rows"],
-                                         overwrite=overwrite, skip_zero_codes=ZERO_IS_MISSING)
+    extras, stat = bank_rows.fill_extras(extras, note_values, mapping["rows"],
+                                         skip_zero_codes=ZERO_IS_MISSING)
     final, missing = bank_rows.inject_extras(main, extras, layout)
     for anchor in missing:
         print(f"    CẢNH BÁO: không thấy dòng '{anchor}' trong balance_sheet -> nhóm dòng đi kèm được nối xuống cuối sheet.")
@@ -325,7 +286,20 @@ def link_ratio_sheet(wb, ws, header_row: int, cols: list, mapping: dict, bs_valu
     return st
 
 
-def process_file(path: str, mapping: dict, overwrite: bool, check: bool) -> str:
+def is_bank_workbook(wb) -> bool:
+    """Ngân hàng = sheet note có mã thuyết minh nob* (các công ty khác có note nhưng mã khác)."""
+    if NOTE_SHEET not in wb.sheetnames:
+        return False
+    ws = wb[NOTE_SHEET]
+    for r in range(2, ws.max_row + 1):
+        label = ws.cell(r, 1).value
+        m = CODE_RE.search(str(label)) if label else None
+        if m and m.group(1).lower().startswith("nob"):
+            return True
+    return False
+
+
+def process_file(path: str, mapping: dict, overwrite: bool) -> str:
     """Trả về 'changed' | 'unchanged' | 'skipped'."""
     wb = openpyxl.load_workbook(path)
     name = os.path.basename(path)
@@ -340,45 +314,17 @@ def process_file(path: str, mapping: dict, overwrite: bool, check: bool) -> str:
             return "skipped"
         cols = _period_columns(ws, header_row)
 
-        # Chỉ áp dụng cho ngân hàng: có sheet note, hoặc chi_so_tai_chinh có các dòng nhóm nợ/tiền gửi.
-        if NOTE_SHEET not in wb.sheetnames and not _targets(
-                ws, header_row, {"rows": {lb: "?" for lb in mapping["all_rows"]}, "ratio_rows": {}}):
-            print(f"  Bỏ qua {name}: không phải file ngân hàng (không có sheet '{NOTE_SHEET}' và không có dòng nhóm nợ/tiền gửi).")
+        if not is_bank_workbook(wb):
+            print(f"  Bỏ qua {name}: không phải file ngân hàng (sheet '{NOTE_SHEET}' không có mã nob*).")
             return "skipped"
 
-        if check:
-            if NOTE_SHEET not in wb.sheetnames:
-                print(f"  Bỏ qua {name}: chưa có sheet '{NOTE_SHEET}'.")
-                return "skipped"
-            note_values, _ = read_note_values(wb)
-            hand = read_hand_values(wb, mapping["all_rows"])
-            compared = matched = 0
-            mismatches = []
-            for label, code in mapping["rows"].items():
-                for period, v in hand.get(label, {}).items():
-                    nv = note_values.get(code, {}).get(period)
-                    if nv is None or (code in ZERO_IS_MISSING and nv == 0):
-                        continue
-                    compared += 1
-                    if abs(nv - v) / max(abs(nv), abs(v), 1e-12) <= CHECK_TOLERANCE:
-                        matched += 1
-                    else:
-                        mismatches.append((label, period, v, nv))
-            print(f"  [{name}] so với thuyết minh: khớp {matched}/{compared} ô"
-                  f" (dung sai {CHECK_TOLERANCE:.1%}).")
-            for label, period, hand_v, nv in mismatches[:40]:
-                print(f"    LỆCH  {label} | {period}: trong balance_sheet {hand_v:,.0f}  vs  thuyết minh {nv:,.0f}")
-            if len(mismatches) > 40:
-                print(f"    ... và {len(mismatches) - 40} ô lệch khác")
-            return "unchanged"
-
-        bs_status, stat, bs_values = sync_balance_sheet(wb, mapping, overwrite)
+        bs_status, stat, bs_values = sync_balance_sheet(wb, mapping)
         ws = wb[RATIO_SHEET]           # sheet balance_sheet vừa ghi lại; chi_so_tai_chinh giữ nguyên
         st = link_ratio_sheet(wb, ws, header_row, cols, mapping, bs_values, overwrite)
 
         if bs_status != "skipped":
-            print(f"  [{name}] balance_sheet: lấy {stat['hand']} ô từ số nhập tay cũ, {stat['note']} ô từ thuyết minh"
-                  + (f", ghi đè {stat['overwritten']} ô" if stat["overwritten"] else "") + ".")
+            print(f"  [{name}] balance_sheet: {stat['note']} ô điền mới từ thuyết minh, {stat['overwritten']} ô số cũ được thay"
+                  f" bằng số thuyết minh.")
         print(f"  [{name}] chi_so_tai_chinh: nối {st['bs_linked']} ô vào balance_sheet, {st['car_filled']} ô CAR vào note;"
               f" giữ {st['manual_kept']} ô số, {st['formula_kept']} ô công thức riêng; {st['already']} ô đã nối từ trước.")
         if bs_status != "changed" and st["filled"] == 0:
@@ -395,156 +341,6 @@ def process_file(path: str, mapping: dict, overwrite: bool, check: bool) -> str:
         return "changed"
     finally:
         wb.close()
-
-
-def _ty(x) -> str:
-    """Số tiền (VND) -> tỷ đồng, có dấu phân cách nghìn."""
-    return f"{x / 1e9:,.0f}"
-
-
-def _report_tables(labels, verdicts, details, code_names, current_map, detail: bool) -> None:
-    """In (console) và ghi (GITHUB_STEP_SUMMARY) bảng so khớp: tổng hợp từng dòng + chi tiết từng kỳ."""
-    md = ["## Dò mã thuyết minh: so khớp số nhập tay với sheet `note`", "",
-          "| Dòng nhập tay | Mã đang trong map | Mã khớp nhất | Khớp | Kết luận |", "|---|---|---|---|---|"]
-    print("\n=== BẢNG TỔNG HỢP ===")
-    print(f"{'Dòng nhập tay':<34}{'Map hiện tại':<14}{'Khớp nhất':<12}{'Khớp':<10}Kết luận")
-    for lb in labels:
-        code, ok_n, cmp_n, verdict = verdicts.get(lb, (None, 0, 0, "không có dữ liệu"))
-        cur = current_map.get(lb) or "-"
-        print(f"{lb:<34}{cur:<14}{(code or '-'):<12}{f'{ok_n}/{cmp_n}':<10}{verdict}")
-        md.append(f"| {lb} | {cur} | {code or '-'} | {ok_n}/{cmp_n} | {verdict} |")
-
-    for lb in labels:
-        code = verdicts.get(lb, (None,))[0]
-        rows = details.get(lb, {}).get(code) if code else None
-        if not rows:
-            continue
-        md += ["", f"### {lb} ↔ `{code}` {code_names.get(code, '')}".rstrip(), "",
-               "| File | Kỳ | Nhập tay (tỷ) | Thuyết minh (tỷ) | Chênh | |", "|---|---|---:|---:|---:|---|"]
-        if detail:
-            print(f"\n--- {lb} <-> {code} ---")
-            print(f"{'File':<12}{'Kỳ':<10}{'Nhập tay (tỷ)':>18}{'Thuyết minh (tỷ)':>20}{'Chênh':>9}")
-        for fname, period, hand, nv in sorted(rows):
-            diff = (nv - hand) / max(abs(hand), 1e-12)
-            ok = abs(diff) <= LEARN_TOLERANCE
-            md.append(f"| {fname} | {period} | {_ty(hand)} | {_ty(nv)} | {diff:+.2%} | {'✅' if ok else '❌'} |")
-            if detail:
-                print(f"{fname:<12}{period:<10}{_ty(hand):>18}{_ty(nv):>20}{diff:>+9.2%}{'' if ok else '  <-- LỆCH'}")
-
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8") as f:
-            f.write("\n".join(md) + "\n")
-
-
-LEARN_TOLERANCE = 0.005     # số nhập tay thường làm tròn đến tỷ đồng -> cho lệch 0,5 %
-LEARN_MIN_MATCHED = 3       # ít nhất 3 ô (kỳ) khớp mới tin
-LEARN_MIN_RATIO = 0.8       # và khớp >= 80 % số ô so sánh được
-
-
-def learn(symbols: list, write: bool, detail: bool = False) -> None:
-    """Dò mã thuyết minh cho từng dòng nhập tay: với mỗi dòng, so số bạn đã nhập (khác 0) ở mọi kỳ,
-    mọi mã trong `symbols`, với MỌI mã trong sheet note cùng kỳ; mã khớp nhiều nhất là ứng viên."""
-    with open(MAP_PATH, encoding="utf-8") as f:
-        raw = json.load(f)
-    labels = [k for k in (raw.get("rows") or {}) if not k.startswith("_")]
-    stats = {lb: {} for lb in labels}       # nhãn -> {mã: [so sánh được, khớp]}
-    details = {lb: {} for lb in labels}     # nhãn -> {mã: [(file, kỳ, nhập tay, thuyết minh)]}
-    code_names = {}
-    files = 0
-    for symbol in symbols:
-        for suffix in PERIOD_SUFFIXES:
-            path = os.path.join(FINANCIALS_DIR, symbol, f"{symbol}{suffix}.xlsx")
-            if not os.path.exists(path):
-                continue
-            wb = openpyxl.load_workbook(path)
-            try:
-                if NOTE_SHEET not in wb.sheetnames:
-                    print(f"  Bỏ qua {symbol}{suffix}.xlsx: chưa có sheet '{NOTE_SHEET}' (chạy fetch + merge trước).")
-                    continue
-                files += 1
-                note_values, names = read_note_values(wb)
-                code_names.update(names)
-                hand = read_hand_values(wb, labels)     # balance_sheet (dòng chi tiết) + số nhập tay còn ở chi_so_tai_chinh
-                for label in labels:
-                    for period, v in hand[label].items():
-                        if v == 0:
-                            continue
-                        for code, by_period in note_values.items():
-                            nv = by_period.get(period)
-                            if nv is None or nv == 0:
-                                continue
-                            st = stats[label].setdefault(code, [0, 0])
-                            details[label].setdefault(code, []).append((f"{symbol}{suffix}", period, v, nv))
-                            st[0] += 1
-                            if abs(nv - v) / max(abs(nv), abs(v)) <= LEARN_TOLERANCE:
-                                st[1] += 1
-            finally:
-                wb.close()
-    if not files:
-        print("Không có file nào có sheet note để dò.")
-        return
-
-    chosen = {}
-    verdicts = {}                            # nhãn -> (mã hiển thị, khớp, so sánh, kết luận)
-    for label in labels:
-        ranked = sorted(((c, st) for c, st in stats[label].items() if st[1] > 0),
-                        key=lambda kv: (kv[1][1] / kv[1][0], kv[1][1]), reverse=True)
-        hand_cells = max((st[0] for st in stats[label].values()), default=0)
-        print(f"\n{label}   (số nhập tay đối chiếu được: {hand_cells} ô)")
-        if not ranked:
-            print("   -> KHÔNG có mã nào khớp (thiếu số nhập tay, hoặc thuyết minh không có mục này).")
-            verdicts[label] = (None, 0, hand_cells, "không có mã nào khớp")
-            continue
-        for code, (cmp_n, ok_n) in ranked[:3]:
-            print(f"   {code}: khớp {ok_n}/{cmp_n}   {code_names.get(code, '')}")
-        best_code, (b_cmp, b_ok) = ranked[0]
-        ratio = b_ok / b_cmp
-        ambiguous = False
-        if len(ranked) > 1:
-            r_cmp, r_ok = ranked[1][1]
-            ambiguous = r_ok / r_cmp >= ratio - 0.1 and r_ok >= 0.8 * b_ok
-        if b_ok < LEARN_MIN_MATCHED or ratio < LEARN_MIN_RATIO:
-            print("   -> chưa đủ chắc chắn (ít ô khớp) — KHÔNG chọn.")
-            verdicts[label] = (best_code, b_ok, b_cmp, "chưa đủ chắc chắn")
-        elif ambiguous:
-            print("   -> NHIỀU mã cùng khớp (chuỗi số trùng nhau) — KHÔNG chọn, cần xem tay.")
-            verdicts[label] = (best_code, b_ok, b_cmp, "nhiều mã cùng khớp")
-        else:
-            chosen[label] = best_code
-            print(f"   -> chọn {best_code}")
-            verdicts[label] = (best_code, b_ok, b_cmp, "chọn")
-
-    # một mã không được gán cho hai dòng
-    by_code = {}
-    for label, code in chosen.items():
-        by_code.setdefault(code, []).append(label)
-    for code, lbs in by_code.items():
-        if len(lbs) > 1:
-            print(f"\nMã {code} khớp cùng lúc {len(lbs)} dòng ({'; '.join(lbs)}) — bỏ cả hai, cần xem tay.")
-            for lb in lbs:
-                chosen.pop(lb, None)
-                code_v = verdicts[lb]
-                verdicts[lb] = (code_v[0], code_v[1], code_v[2], f"trùng với dòng khác ({code})")
-
-    _report_tables(labels, verdicts, details, code_names, raw["rows"], detail)
-
-    changes = {lb: c for lb, c in chosen.items() if (raw["rows"].get(lb) or "").lower() != c}
-    print("\n=== KẾT LUẬN ===")
-    if not changes:
-        print("Không có thay đổi so với bank_note_map.json.")
-    for lb, c in changes.items():
-        old = raw["rows"].get(lb)
-        print(f"  {lb}: {old or 'null'} -> {c}")
-    if write and changes:
-        raw["rows"].update(changes)
-        raw["_da_do_tu_du_lieu_nhap_tay"] = ",".join(symbols)
-        with open(MAP_PATH, "w", encoding="utf-8") as f:
-            json.dump(raw, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        print("Đã ghi bank_note_map.json. Chạy lại link_bank_notes.py (không kèm --learn) để điền công thức.")
-    elif changes:
-        print("(Chưa ghi gì. Thêm --write để ghi vào bank_note_map.json.)")
 
 
 def find_codes(path: str, keyword: str) -> None:
@@ -581,17 +377,9 @@ def _resolve_symbols(arg: str) -> list:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("symbols", nargs="?", default="", help="Mã cách nhau dấu phẩy; bỏ trống = tất cả")
-    ap.add_argument("--overwrite", action="store_true", help="Dòng đã có mã: ghi đè ô trong balance_sheet bằng số thuyết minh (khi đã sửa mã); CAR: thay luôn số nhập tay")
-    ap.add_argument("--check", action="store_true", help="Chỉ so sánh số trong balance_sheet (và số nhập tay còn lại) với thuyết minh, không ghi")
+    ap.add_argument("--overwrite", action="store_true", help="CAR: thay luôn số nhập tay bằng công thức tra note")
     ap.add_argument("--find", metavar="TỪ_KHOÁ", help="Liệt kê dòng thuyết minh có tên chứa từ khoá")
-    ap.add_argument("--learn", action="store_true", help="Dò mã thuyết minh bằng cách đối chiếu với số nhập tay")
-    ap.add_argument("--write", action="store_true", help="Dùng với --learn: ghi kết quả vào bank_note_map.json")
-    ap.add_argument("--detail", action="store_true", help="Dùng với --learn: in thêm bảng từng kỳ (nhập tay vs thuyết minh)")
     args = ap.parse_args()
-
-    if args.learn:
-        learn(_resolve_symbols(args.symbols), args.write, args.detail)
-        return
 
     mapping = load_map()
     changed = []
@@ -605,18 +393,18 @@ def main() -> None:
                 if args.find:
                     find_codes(path, args.find)
                     continue
-                if process_file(path, mapping, args.overwrite, args.check) == "changed":
+                if process_file(path, mapping, args.overwrite) == "changed":
                     changed.append(f"{symbol}{suffix}.xlsx")
             except Exception as e:  # một mã lỗi không làm hỏng các mã còn lại
                 print(f"  LỖI khi xử lý {path}: {e}")
 
     if mapping["unmapped"] and not args.find:
-        print("\nChưa có mã thuyết minh cho các dòng (điền vào bank_note_map.json sau khi xem sheet `note`):")
+        print("\nChưa có mã thuyết minh cho các dòng (điền vào bank_note_map.json):")
         for k in mapping["unmapped"]:
             print(f"  - {k}")
 
     out_path = os.environ.get("GITHUB_OUTPUT")
-    if out_path and not (args.check or args.find):
+    if out_path and not args.find:
         with open(out_path, "a", encoding="utf-8") as f:
             f.write(f"changed={','.join(changed)}\n")
 

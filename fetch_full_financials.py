@@ -5,10 +5,10 @@ tiếp từ Vietcap IQ API (không cần vnstock hay API key), sắp xếp thứ
 mục theo chuẩn VAS/TT200 trong statement_forms.csv nhưng giữ nguyên tên khoản
 mục tiếng Việt (titleVi) để không làm hỏng công thức Excel đang dò theo tên.
 
-Với NGÂN HÀNG (nhận diện tự động = NH) script lấy thêm phần THUYẾT MINH
-(section=NOTE, mã nob*: nhóm nợ, tiền gửi không kỳ hạn, CAR...) ghi ra
+Với MỌI công ty script lấy thêm phần THUYẾT MINH (section=NOTE; ngân hàng có
+mã nob*: nhóm nợ, tiền gửi không kỳ hạn, CAR...; loại hình khác có mã riêng) ghi ra
 <MÃ>[_Q]_note.csv -> merge_financials.py đưa vào sheet `note`. Mỗi dòng của
-sheet `note` có dạng "<tên tiếng Việt> [mã]", vd "... [nob66]" để công thức dò
+sheet `note` có dạng "<tên tiếng Việt> [mã]", vd "Chứng khoán kinh doanh [nob152]" để công thức dò
 theo MÃ (ổn định) thay vì theo tên.
 
 Chạy:
@@ -56,10 +56,9 @@ STATEMENTS = {
     "cash_flow": ("CASH_FLOW", "CF"),
 }
 
-# Thuyết minh (chỉ lấy cho ngân hàng). Nhãn file/sheet = "note".
+# Thuyết minh (lấy cho mọi loại hình doanh nghiệp). Nhãn file/sheet = "note".
 NOTE_SECTION = "NOTE"
 NOTE_LABEL = "note"
-NOTE_COM_TYPES = {"NH"}
 _NOTE_FIELD_RE = re.compile(r"no[a-z]\d+", re.IGNORECASE)
 
 # Nhãn dự phòng khi endpoint /metrics không trả titleVi cho mã thuyết minh.
@@ -295,14 +294,14 @@ def fetch_symbol(symbol: str, periods: list, statement_forms: dict) -> dict:
         finally:
             time.sleep(REQUEST_DELAY_SECONDS)
 
-    if com_type in NOTE_COM_TYPES:
-        try:
-            for p, df in _fetch_note(symbol, periods, metrics_data).items():
-                results[p][NOTE_LABEL] = df
-        except Exception as e:
-            print(f"  LỖI khi lấy {NOTE_LABEL} cho {symbol}: {e}")
-        finally:
-            time.sleep(REQUEST_DELAY_SECONDS)
+    # Thuyết minh BCTC: lấy cho MỌI loại hình (CT/NH/CK/BH) -> sheet `note` (vị trí thứ 4 trong Excel).
+    try:
+        for p, df in _fetch_note(symbol, periods, metrics_data).items():
+            results[p][NOTE_LABEL] = df
+    except Exception as e:
+        print(f"  LỖI khi lấy {NOTE_LABEL} cho {symbol}: {e}")
+    finally:
+        time.sleep(REQUEST_DELAY_SECONDS)
 
     return results
 

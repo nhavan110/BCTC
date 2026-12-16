@@ -138,41 +138,28 @@ def inject_extras(main: pd.DataFrame, extras: pd.DataFrame, layout: list):
     return out.reset_index(drop=True), missing
 
 
-def fill_extras(extras: pd.DataFrame, hand: dict, note_values: dict, codes: dict,
-                overwrite: bool = False, skip_zero_codes=()):
-    """Điền ô còn trống của các dòng thêm.
+def fill_extras(extras: pd.DataFrame, note_values: dict, codes: dict, skip_zero_codes=()):
+    """Điền các dòng thêm bằng NGUYÊN số thuyết minh theo mã (không làm tròn, không chỉnh).
 
-    Thứ tự ưu tiên cho MỖI ô:  số đã có trong ô  >  số bạn nhập tay trước đây (`hand`)  >  thuyết minh (`note_values`).
-      hand        : {tên dòng: {nhãn kỳ: số}}
+    Với mỗi ô: nếu thuyết minh có số ở kỳ đó thì ghi số đó (đè số cũ trong ô); nếu không thì để nguyên ô.
       note_values : {mã nob: {nhãn kỳ: số}}
-      codes       : {tên dòng: mã nob}  (dòng chưa có mã thì không điền từ thuyết minh)
-    overwrite=True: với dòng ĐÃ có mã, ô nào thuyết minh có số thì ghi đè (dùng khi sửa lại mã sai).
-    Trả về (extras mới, {"hand": số ô lấy từ nhập tay, "note": số ô lấy từ thuyết minh, "overwritten": số ô bị ghi đè}).
+      codes       : {tên dòng: mã nob}
+    Trả về (extras mới, {"note": ô điền mới, "overwritten": ô số cũ bị thay}).
     """
     out = extras.copy()
-    stat = {"hand": 0, "note": 0, "overwritten": 0}
+    stat = {"note": 0, "overwritten": 0}
     periods = [c for c in out.columns if c != "item"]
     for i, name in out["item"].items():
-        hv = hand.get(name) or {}
         code = codes.get(name)
         nv = (note_values.get(code) or {}) if code else {}
         for p in periods:
-            cur = out.at[i, p]
             note_v = nv.get(p)
-            if note_v is not None and code in skip_zero_codes and note_v == 0:
-                note_v = None
-            if overwrite and note_v is not None:
-                if not pd.isna(cur) and abs(float(cur) - float(note_v)) > 0.5:
-                    stat["overwritten"] += 1
-                if pd.isna(cur) or abs(float(cur) - float(note_v)) > 0.5:
-                    out.at[i, p] = note_v
+            if note_v is None or (code in skip_zero_codes and note_v == 0):
                 continue
-            if not pd.isna(cur):
-                continue
-            if p in hv and hv[p] is not None:
-                out.at[i, p] = hv[p]
-                stat["hand"] += 1
-            elif note_v is not None:
-                out.at[i, p] = note_v
+            cur = out.at[i, p]
+            if pd.isna(cur):
                 stat["note"] += 1
+            elif float(cur) != float(note_v):
+                stat["overwritten"] += 1
+            out.at[i, p] = note_v
     return out, stat
