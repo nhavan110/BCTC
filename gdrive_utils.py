@@ -86,6 +86,8 @@ def list_xlsx_files(service, folder_id):
             pageToken=page_token,
         ).execute()
         for f in resp.get("files", []):
+            if f["name"] in files:
+                print(f"  CẢNH BÁO: trùng tên file '{f['name']}' trên Drive.")
             files[f["name"]] = f["id"]
         page_token = resp.get("nextPageToken")
         if not page_token:
@@ -112,6 +114,8 @@ def list_subfolders(service, parent_folder_id):
             pageToken=page_token,
         ).execute()
         for f in resp.get("files", []):
+            if f["name"] in folders:
+                print(f"  CẢNH BÁO: trùng tên thư mục '{f['name']}' trên Drive.")
             folders[f["name"]] = f["id"]
         page_token = resp.get("nextPageToken")
         if not page_token:
@@ -127,9 +131,10 @@ def get_or_create_subfolder(service, parent_folder_id, name, existing_subfolders
     if existing_subfolders is not None and name in existing_subfolders:
         return existing_subfolders[name]
 
+    escaped_name = name.replace("\\", "\\\\").replace("'", "\\'")
     query = (
         f"'{parent_folder_id}' in parents and trashed = false and "
-        f"mimeType = '{MIME_FOLDER}' and name = '{name}'"
+        f"mimeType = '{MIME_FOLDER}' and name = '{escaped_name}'"
     )
     resp = service.files().list(
         q=query, spaces="drive", fields="files(id, name)"
@@ -159,8 +164,10 @@ def download_file(service, file_id, dest_path):
     done = False
     while not done:
         _, done = downloader.next_chunk()
-    with open(dest_path, "wb") as f:
+    tmp_path = f"{dest_path}.tmp"
+    with open(tmp_path, "wb") as f:
         f.write(buf.getvalue())
+    os.replace(tmp_path, dest_path)
 
 
 def upload_or_replace_file(service, folder_id, existing_files, local_path, drive_name):

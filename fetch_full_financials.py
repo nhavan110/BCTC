@@ -180,6 +180,8 @@ def _build_dataframe(sorted_metrics: list, records: list, is_quarter: bool) -> p
                 continue
             label = str(yr)
             sort_k = (yr, 0)
+        if label in period_map:
+            print(f"  CẢNH BÁO: trùng bản ghi kỳ {label} — giữ bản ghi mới hơn.")
         period_map[label] = (sort_k, rec)
 
     if not period_map:
@@ -261,7 +263,7 @@ def _fetch_note(symbol: str, periods: list, metrics_data: dict) -> dict:
     return out
 
 
-def fetch_symbol(symbol: str, periods: list, statement_forms: dict) -> dict:
+def fetch_symbol(symbol: str, periods: list, statement_forms: dict, is_last_symbol: bool = False) -> dict:
     """Lấy metrics + dữ liệu 3 báo cáo cho 1 mã. Trả về {period: {label: DataFrame}}."""
     metrics_url = f"{VCI_IQ_BASE}/{symbol}/financial-statement/metrics"
     print(f"  -> Đang lấy danh mục chỉ tiêu (metrics) cho {symbol}...")
@@ -301,7 +303,8 @@ def fetch_symbol(symbol: str, periods: list, statement_forms: dict) -> dict:
     except Exception as e:
         print(f"  LỖI khi lấy {NOTE_LABEL} cho {symbol}: {e}")
     finally:
-        time.sleep(REQUEST_DELAY_SECONDS)
+        if not is_last_symbol:
+            time.sleep(REQUEST_DELAY_SECONDS)
 
     return results
 
@@ -344,14 +347,16 @@ def main():
     statement_forms = _load_statement_forms(STATEMENT_FORMS_PATH)
     any_success = False
 
-    for symbol in symbols:
+    for idx, symbol in enumerate(symbols):
         periods = _periods_for_symbol(symbol, period_arg)
         print(f"\n=== Mã {symbol} ({', '.join(periods)}) ===")
         out_dir = os.path.join(OUTPUT_DIR, symbol)
         os.makedirs(out_dir, exist_ok=True)
 
         try:
-            by_period = fetch_symbol(symbol, periods, statement_forms)
+            by_period = fetch_symbol(
+                symbol, periods, statement_forms, is_last_symbol=(idx == len(symbols) - 1)
+            )
         except Exception as e:
             import traceback
             print(f"Lỗi khi gọi API Vietcap IQ cho {symbol}: {e}")

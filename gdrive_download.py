@@ -47,9 +47,11 @@ FILE_SUFFIXES = ["", "_Q"]
 
 
 def main():
+    prune = "--prune" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--prune"]
     wanted_symbols = None
-    if len(sys.argv) > 1:
-        wanted_symbols = {s.strip().upper() for s in sys.argv[1].split(",") if s.strip()}
+    if args:
+        wanted_symbols = {s.strip().upper() for s in args[0].split(",") if s.strip()}
 
     service = get_drive_service()
     folder_id = get_folder_id()
@@ -61,10 +63,8 @@ def main():
 
     drive_symbols = {s.upper() for s in symbol_folders}
 
-    # Khi chạy chế độ quét toàn bộ (không chỉ định mã riêng): đồng bộ xoá các
-    # thư mục mã ở cục bộ nếu trên Google Drive đã bỏ bớt, để không cập nhật
-    # nhầm mã đã xoá.
-    if not wanted_symbols and os.path.isdir(FINANCIALS_DIR):
+    # Chỉ xoá thư mục mã ở cục bộ khi chạy với --prune để tránh xoá nhầm mã mới thêm trên Git.
+    if prune and not wanted_symbols and os.path.isdir(FINANCIALS_DIR):
         for local_sym in sorted(os.listdir(FINANCIALS_DIR)):
             local_path = os.path.join(FINANCIALS_DIR, local_sym)
             if os.path.isdir(local_path) and local_sym.upper() not in drive_symbols:
@@ -85,8 +85,8 @@ def main():
             file_id = files_in_subfolder.get(name)
             dest_path = os.path.join(FINANCIALS_DIR, symbol_upper, name)
             if file_id is None:
-                # Nếu trên Drive không còn file này (vd đã bỏ <MÃ>_Q.xlsx) -> xoá bản cũ ở cục bộ
-                if not wanted_symbols and os.path.exists(dest_path):
+                # Nếu trên Drive không còn file này (vd đã bỏ <MÃ>_Q.xlsx) -> chỉ xoá khi --prune
+                if prune and not wanted_symbols and os.path.exists(dest_path):
                     print(f"  Xoá {dest_path} (không còn trên Google Drive).")
                     os.remove(dest_path)
                 continue
@@ -98,7 +98,7 @@ def main():
         if not found_any:
             print(f"  Bỏ qua '{symbol}': không tìm thấy file .xlsx nào trong thư mục con.")
             local_sym_dir = os.path.join(FINANCIALS_DIR, symbol_upper)
-            if not wanted_symbols and os.path.isdir(local_sym_dir):
+            if prune and not wanted_symbols and os.path.isdir(local_sym_dir):
                 shutil.rmtree(local_sym_dir)
 
     print(f"Hoàn tất: đã tải {downloaded} file từ Google Drive.")

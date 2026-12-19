@@ -126,6 +126,14 @@ def _norm_item(value) -> str:
     return " ".join(str(value).replace("\xa0", " ").split()).casefold()
 
 
+_CODE_SUFFIX_RE = re.compile(r"\[([a-z]+\d+)\]\s*$", re.IGNORECASE)
+
+
+def _extract_code(value) -> str | None:
+    m = _CODE_SUFFIX_RE.search(str(value or ""))
+    return m.group(1).lower() if m else None
+
+
 def _keys_with_occurrence(items):
     """Gán cho mỗi dòng khoá (tên chuẩn hoá, lần xuất hiện thứ k) để các
     khoản mục trùng tên trong cùng 1 báo cáo ghép được theo thứ tự thay vì
@@ -167,8 +175,12 @@ def merge_sheet(old_df: pd.DataFrame, new_df: pd.DataFrame):
 
         old_keys = _keys_with_occurrence(merged["item"])
         key_to_index = {}
+        code_to_index = {}
         for i, k in enumerate(old_keys):
             key_to_index.setdefault(k, i)
+            code = _extract_code(merged["item"].iloc[i])
+            if code:
+                code_to_index.setdefault(code, i)
 
         matched = set()
         matched_in_new_order = []
@@ -176,6 +188,11 @@ def merge_sheet(old_df: pd.DataFrame, new_df: pd.DataFrame):
         new_keys = _keys_with_occurrence(new_df["item"])
         for key, (_, row) in zip(new_keys, new_df.iterrows()):
             old_idx = key_to_index.get(key)
+            if old_idx is None:
+                code = _extract_code(row["item"])
+                if code and code in code_to_index and code_to_index[code] not in matched:
+                    old_idx = code_to_index[code]
+                    merged.at[old_idx, "item"] = row["item"]
             if old_idx is None:
                 unmatched_rows.append(row)
                 continue
@@ -314,63 +331,63 @@ def _write_dataframe(ws, df: pd.DataFrame) -> None:
         ws.append([None if pd.isna(v) else v for v in row])
 
 
-def _autofit_number_column_width(ws, col_idx, min_width=10, max_width=24, padding=2):
-    """Tính độ rộng vừa đủ cho 1 cột SỐ (năm) dựa trên nội dung thực tế
-    (số đã format dấu phân cách nghìn), để không cần mở file chỉnh tay."""
-    max_len = 4  # tối thiểu bằng độ dài tiêu đề năm, vd "2022"
-    for row in ws.iter_rows(min_row=1, max_row=ws.max_row, min_col=col_idx, max_col=col_idx):
-        for cell in row:
-            if cell.value is None:
-                continue
-            if isinstance(cell.value, (int, float)):
-                text = f"{cell.value:,.0f}"
-            else:
-                text = str(cell.value)
-            max_len = max(max_len, len(text))
-    return max(min_width, min(max_width, max_len + padding))
+_HEADER_FONT = Font(name=FONT_NAME, bold=True, color="FFFFFF")
+_BODY_FONT = Font(name=FONT_NAME, size=10)
+_ALIGN_HEADER_NUM = Alignment(horizontal="center")
+_ALIGN_HEADER_TEXT = Alignment(horizontal="left")
+
+
+def _is_num_value(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def _format_statement_sheet(ws) -> None:
     """Định dạng chuẩn cho 1 sheet báo cáo (balance_sheet/income_statement/
     cash_flow) vừa được ghi: font Tahoma, dòng tiêu đề (năm) in đậm/nền
     màu, số có dấu phân cách nghìn, cố định dòng 1 + cột A, viền mảnh cho
-    toàn vùng dữ liệu.
-    Độ rộng cột: cột A (khoản mục) giữ cố định vì tên khoản mục dài, không
-    autofit theo nội dung (sẽ ra cột quá rộng); các cột năm (số) thì autofit
-    theo nội dung thực tế để hiển thị đủ luôn, không cần mở file chỉnh tay."""
+    toàn vùng dữ liệu."""
     if ws.max_row < 1 or ws.max_column < 1:
         return
 
     ws.sheet_view.showGridLines = False
     ws.column_dimensions["A"].width = 80 if ws.title == "note" else 42
-    for col_idx in range(2, ws.max_column + 1):
-        width = _autofit_number_column_width(ws, col_idx)
-        ws.column_dimensions[get_column_letter(col_idx)].width = width
+
+    extra = set()
+    if ws.title == "balance_sheet":
+        extra = {bank_rows.norm(n) for n in bank_rows.extra_names(bank_rows.load_layout())}
+
+    col_max_lens = {c: 4 for c in range(2, ws.max_column + 1)}
+    is_note = (ws.title == "note")
 
     for row in ws.iter_rows(min_row=1, max_row=ws.max_row, max_col=ws.max_column):
+        r_idx = row[0].row
+        is_extra_row = bool(extra and r_idx > 1 and bank_rows.norm(row[0].value) in extra)
         for cell in row:
             cell.border = BORDER
-            if cell.row == 1:
-                cell.font = Font(name=FONT_NAME, bold=True, color="FFFFFF")
+            c_idx = cell.column
+            if r_idx == 1:
+                cell.font = _HEADER_FONT
                 cell.fill = HEADER_FILL
-                cell.alignment = Alignment(horizontal="center" if cell.column > 1 else "left")
+                cell.alignment = _ALIGN_HEADER_NUM if c_idx > 1 else _ALIGN_HEADER_TEXT
             else:
-                cell.font = Font(name=FONT_NAME, size=10)
-                if cell.column > 1:
-                    if (ws.title == "note" and isinstance(cell.value, (int, float))
-                            and abs(cell.value) < 1000 and cell.value != int(cell.value)):
+                cell.font = _BODY_FONT
+                if is_extra_row:
+                    cell.fill = EXTRA_FILL
+                if c_idx > 1:
+                    val = cell.value
+                    if is_note and _is_num_value(val) and abs(val) < 1000 and val != int(val):
                         # Thuyết minh lẫn số tiền và tỷ lệ (vd CAR = 0,1234): giữ số lẻ cho tỷ lệ.
                         cell.number_format = "0.0000"
                     else:
                         cell.number_format = "#,##0;(#,##0);\"-\""
+            if c_idx > 1 and cell.value is not None:
+                val = cell.value
+                text = f"{val:,.0f}" if _is_num_value(val) else str(val)
+                if len(text) > col_max_lens[c_idx]:
+                    col_max_lens[c_idx] = len(text)
 
-    if ws.title == "balance_sheet":
-        extra = {bank_rows.norm(n) for n in bank_rows.extra_names(bank_rows.load_layout())}
-        if extra:
-            for r in range(2, ws.max_row + 1):
-                if bank_rows.norm(ws.cell(r, 1).value) in extra:
-                    for c in range(1, ws.max_column + 1):
-                        ws.cell(r, c).fill = EXTRA_FILL
+    for col_idx, max_len in col_max_lens.items():
+        ws.column_dimensions[get_column_letter(col_idx)].width = max(10, min(24, max_len + 2))
 
     ws.freeze_panes = "B2"
 

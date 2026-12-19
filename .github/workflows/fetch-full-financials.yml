@@ -114,21 +114,6 @@ jobs:
       - name: Xoá CSV tạm (chỉ giữ lại file Excel)
         run: find financials -name "*.csv" -delete
 
-      - name: Đẩy các file Excel có thay đổi lên lại Google Drive
-        if: steps.merge.outputs.changed != '' || steps.link.outputs.changed != ''
-        run: python gdrive_upload.py "${{ steps.merge.outputs.changed }},${{ steps.link.outputs.changed }}"
-
-      - name: Thông báo - không có nội dung cập nhật
-        if: steps.sel.outputs.skip != 'true' && steps.merge.outputs.changed == '' && steps.link.outputs.changed == ''
-        run: echo "::notice::Không có nội dung cập nhật ở mã nào -> bỏ qua upload Google Drive."
-
-      - name: Upload Excel as artifact
-        if: steps.merge.outputs.changed != '' || steps.link.outputs.changed != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: full-financial-statements
-          path: "financials/**/*.xlsx"
-
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -144,6 +129,21 @@ jobs:
             done
             echo "Push thất bại sau 4 lần"; exit 1
           fi
+
+      - name: Đẩy các file Excel có thay đổi lên lại Google Drive
+        if: steps.merge.outputs.changed != '' || steps.link.outputs.changed != ''
+        run: python gdrive_upload.py "${{ steps.merge.outputs.changed }},${{ steps.link.outputs.changed }}"
+
+      - name: Thông báo - không có nội dung cập nhật
+        if: steps.sel.outputs.skip != 'true' && steps.merge.outputs.changed == '' && steps.link.outputs.changed == ''
+        run: echo "::notice::Không có nội dung cập nhật ở mã nào -> bỏ qua upload Google Drive."
+
+      - name: Upload Excel as artifact
+        if: steps.merge.outputs.changed != '' || steps.link.outputs.changed != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-financial-statements
+          path: "financials/**/*.xlsx"
 
       # Drive đã có file mới (bước upload ở trên) -> báo P đọc lại Drive để làm mới tab "Phân tích doanh nghiệp" ngay, khỏi chờ lượt DNSE 19:00 hôm sau.
       # P không tự chạy lại Update Stocks khi bị gọi bằng workflow_dispatch nên không có vòng lặp. Thiếu secret P_DISPATCH_TOKEN thì chỉ cảnh báo.

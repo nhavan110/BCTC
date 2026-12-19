@@ -122,19 +122,16 @@ def inject_extras(main: pd.DataFrame, extras: pd.DataFrame, layout: list):
     placed = {id(g) for gs in anchors.values() for g in gs}
     missing = [g["after"] for g in layout if id(g) not in placed]
 
-    pieces = []
-    for idx in range(len(main)):
-        pieces.append(main.iloc[[idx]])
+    rows = []
+    main_records = main.to_dict("records")
+    for idx, rec in enumerate(main_records):
+        rows.append(rec)
         for g in anchors.get(idx, []):
-            rows = [by_name[norm(n)] for n in g["rows"] if norm(n) in by_name]
-            if rows:
-                pieces.append(pd.DataFrame(rows).reindex(columns=columns))
+            rows.extend(by_name[norm(n)] for n in g["rows"] if norm(n) in by_name)
     for g in layout:
         if id(g) not in placed:
-            rows = [by_name[norm(n)] for n in g["rows"] if norm(n) in by_name]
-            if rows:
-                pieces.append(pd.DataFrame(rows).reindex(columns=columns))
-    out = pd.concat(pieces, ignore_index=True) if pieces else main.copy()
+            rows.extend(by_name[norm(n)] for n in g["rows"] if norm(n) in by_name)
+    out = pd.DataFrame(rows, columns=columns) if rows else main.copy()
     return out.reset_index(drop=True), missing
 
 
@@ -146,11 +143,14 @@ def fill_extras(extras: pd.DataFrame, note_values: dict, codes: dict, skip_zero_
       codes       : {tên dòng: mã nob}
     Trả về (extras mới, {"note": ô điền mới, "overwritten": ô số cũ bị thay}).
     """
+    import math
+
     out = extras.copy()
     stat = {"note": 0, "overwritten": 0}
     periods = [c for c in out.columns if c != "item"]
+    norm_codes = {norm(k): v for k, v in codes.items()}
     for i, name in out["item"].items():
-        code = codes.get(name)
+        code = codes.get(name) or norm_codes.get(norm(name))
         nv = (note_values.get(code) or {}) if code else {}
         for p in periods:
             note_v = nv.get(p)
@@ -159,7 +159,15 @@ def fill_extras(extras: pd.DataFrame, note_values: dict, codes: dict, skip_zero_
             cur = out.at[i, p]
             if pd.isna(cur):
                 stat["note"] += 1
-            elif float(cur) != float(note_v):
+            elif (
+                isinstance(cur, (int, float))
+                and not isinstance(cur, bool)
+                and isinstance(note_v, (int, float))
+                and not isinstance(note_v, bool)
+            ):
+                if not math.isclose(float(cur), float(note_v), rel_tol=1e-9, abs_tol=1e-6):
+                    stat["overwritten"] += 1
+            elif cur != note_v:
                 stat["overwritten"] += 1
             out.at[i, p] = note_v
     return out, stat

@@ -48,7 +48,7 @@ HEADER_LABEL = "Khoản mục"          # dòng tiêu đề của khối "DỮ L
 PERIOD_SUFFIXES = ("", "_Q")        # <MÃ>.xlsx (năm) và <MÃ>_Q.xlsx (quý)
 ZERO_IS_MISSING = {"nob151"}        # nguồn ghi 0 cho CAR khi không có số (giống dlck-vn)
 CODE_RE = re.compile(r"\[([a-z]+\d+)\]\s*$", re.IGNORECASE)
-HEADER_REF_RE = re.compile(r"^=\s*balance_sheet!\$?([A-Z]+)\$?1\s*$")
+HEADER_REF_RE = re.compile(r"^=\s*'?balance_sheet'?!\$?([A-Z]+)\$?1\s*$")
 
 
 def _norm(value) -> str:
@@ -116,7 +116,7 @@ def read_note_values(wb) -> tuple:
         code = m.group(1).lower()
         labels[code] = str(label)
         values[code] = {p: ws.cell(r, c).value for c, p in headers.items()
-                        if isinstance(ws.cell(r, c).value, (int, float))}
+                        if _is_num(ws.cell(r, c).value)}
     return values, labels
 
 
@@ -245,13 +245,14 @@ def link_ratio_sheet(wb, ws, header_row: int, cols: list, mapping: dict, bs_valu
     """Ghi công thức vào chi_so_tai_chinh. Trả về thống kê."""
     st = {"filled": 0, "manual_kept": 0, "formula_kept": 0, "already": 0, "bs_linked": 0, "car_filled": 0}
 
+    bs_values_norm = {_norm(k): v for k, v in bs_values.items()}
     # (a) các dòng đã chuyển vào balance_sheet -> công thức tra balance_sheet
     if bs_values:
         all_rows = {lb: "?" for lb in mapping["all_rows"]}
         tmpl_row = next((r for r in range(header_row + 1, ws.max_row + 1)
                          if _norm(ws.cell(r, 1).value) == _norm(TEMPLATE_LABEL)), None)
         for row, label, _ in _targets(ws, header_row, {"rows": all_rows, "ratio_rows": {}}):
-            have = bs_values.get(label)
+            have = bs_values.get(label) or bs_values_norm.get(_norm(label))
             if have is None:
                 continue
             for c in cols:
