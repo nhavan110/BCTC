@@ -1,9 +1,23 @@
 name: Fetch Full Financial Statements
 
+# Tên lượt chạy ghi rõ nguồn + mã (vd "Fetch BCTC (p-stocks) HPG,TCB") để dễ phân biệt lượt do repo P kích hoạt với bấm tay.
+run-name: Fetch BCTC (${{ inputs.source || 'manual' }}) ${{ inputs.symbols }}
+
 on:
-  # Chỉ chạy thủ công qua tab Actions - không có lịch tự động.
+  # Không có lịch tự động: chạy khi bấm tay trong tab Actions, hoặc khi repo P (workflow Update Stocks) phát hiện BCTC quý/năm mới
+  # và gọi vào đây kèm danh sách mã (input `symbols`).
   workflow_dispatch:
     inputs:
+      source:
+        description: "Nguồn kích hoạt (repo P gửi \"p-stocks\"; bấm tay để mặc định)"
+        type: string
+        required: false
+        default: "manual"
+      refresh_p:
+        description: "Xong thì báo repo P chạy Update Portfolio để làm mới tab Phân tích (companies.json) — repo P gửi true"
+        type: boolean
+        required: false
+        default: false
       symbols:
         description: "Mã chứng khoán, cách nhau bởi dấu phẩy (để trống = tự động đọc tất cả thư mục trong financials/)"
         required: false
@@ -16,6 +30,11 @@ on:
 
 permissions:
   contents: write
+
+# 2 lượt chạy không được chồng nhau (P báo liên tiếp / bấm tay đúng lúc đang chạy): chồng nhau sẽ ghi đè file Excel và tranh nhau push.
+concurrency:
+  group: fetch-bctc
+  cancel-in-progress: false
 
 env:
   PYTHONUNBUFFERED: "1"
@@ -40,22 +59,57 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Tải file Excel "chuẩn" (năm + quý, đã có sheet chỉ số tự tạo) từ Google Drive về
-        run: python gdrive_download.py "${{ github.event.inputs.symbols }}"
+        env:
+          REQ_SYMBOLS: ${{ github.event.inputs.symbols }}
+        run: python gdrive_download.py "$REQ_SYMBOLS"
+
+      # Danh sách mã P gửi sang gồm cả mã BCTC không quản lý (vd PNJ, DL1). Chỉ giữ mã đã có thư mục financials/<MÃ> (sau khi tải từ Drive);
+      # nếu không lọc, fetch_full_financials.py sẽ tự tạo file mới thiếu sheet chi_so_tai_chinh. Để trống symbols = chạy tất cả như cũ.
+      - name: Lọc mã (chỉ giữ mã đã có trong financials/)
+        id: sel
+        env:
+          REQ_SYMBOLS: ${{ github.event.inputs.symbols }}
+        run: |
+          KEEP=""; DROP=""
+          IFS=',' read -ra ARR <<< "$REQ_SYMBOLS"
+          for s in "${ARR[@]}"; do
+            s=$(echo "$s" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')
+            [ -z "$s" ] && continue
+            if [ -d "financials/$s" ]; then KEEP="$KEEP,$s"; else DROP="$DROP $s"; fi
+          done
+          KEEP="${KEEP#,}"
+          [ -n "$DROP" ] && echo "::notice::Bỏ qua mã chưa có thư mục financials/:$DROP"
+          echo "symbols=$KEEP" >> "$GITHUB_OUTPUT"
+          if [ -n "$(echo "$REQ_SYMBOLS" | tr -d '[:space:],')" ] && [ -z "$KEEP" ]; then
+            echo "::notice::Không còn mã nào để cập nhật -> bỏ qua."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Fetch BCTC trực tiếp từ Vietcap IQ (tự nhận diện năm / quý theo thư mục)
+        if: steps.sel.outputs.skip != 'true'
+        env:
+          SYMS: ${{ steps.sel.outputs.symbols }}
         run: |
           PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'auto' || 'year' }}"
-          python fetch_full_financials.py "${{ github.event.inputs.symbols }}" "$PERIOD"
+          python fetch_full_financials.py "$SYMS" "$PERIOD"
 
       - name: Merge CSV -> Excel (giữ lịch sử nhiều năm/quý & giữ nguyên sheet chi_so_tai_chinh)
         id: merge
+        if: steps.sel.outputs.skip != 'true'
+        env:
+          SYMS: ${{ steps.sel.outputs.symbols }}
         run: |
           PERIOD="${{ github.event.inputs.fetch_quarter != 'false' && 'auto' || 'year' }}"
-          python merge_financials.py "${{ github.event.inputs.symbols }}" "$PERIOD"
+          python merge_financials.py "$SYMS" "$PERIOD"
 
       - name: Điền nhóm nợ / tiền gửi vào balance_sheet của ngân hàng (từ sheet note) và nối chi_so_tai_chinh
         id: link
-        run: python link_bank_notes.py "${{ github.event.inputs.symbols }}"
+        if: steps.sel.outputs.skip != 'true'
+        env:
+          SYMS: ${{ steps.sel.outputs.symbols }}
+        run: python link_bank_notes.py "$SYMS"
 
       - name: Xoá CSV tạm (chỉ giữ lại file Excel)
         run: find financials -name "*.csv" -delete
@@ -65,7 +119,7 @@ jobs:
         run: python gdrive_upload.py "${{ steps.merge.outputs.changed }},${{ steps.link.outputs.changed }}"
 
       - name: Thông báo - không có nội dung cập nhật
-        if: steps.merge.outputs.changed == '' && steps.link.outputs.changed == ''
+        if: steps.sel.outputs.skip != 'true' && steps.merge.outputs.changed == '' && steps.link.outputs.changed == ''
         run: echo "::notice::Không có nội dung cập nhật ở mã nào -> bỏ qua upload Google Drive."
 
       - name: Upload Excel as artifact
@@ -84,5 +138,23 @@ jobs:
             echo "Không có thay đổi dữ liệu, bỏ qua commit."
           else
             git commit -m "chore: cập nhật BCTC đầy đủ $(date -u +'%Y-%m-%d')"
-            git push
+            for i in 1 2 3 4; do
+              git pull --rebase && git push && exit 0
+              echo "Push lần $i thất bại, thử lại…"; sleep $((i * 5))
+            done
+            echo "Push thất bại sau 4 lần"; exit 1
           fi
+
+      # Drive đã có file mới (bước upload ở trên) -> báo P đọc lại Drive để làm mới tab "Phân tích doanh nghiệp" ngay, khỏi chờ lượt DNSE 19:00 hôm sau.
+      # P không tự chạy lại Update Stocks khi bị gọi bằng workflow_dispatch nên không có vòng lặp. Thiếu secret P_DISPATCH_TOKEN thì chỉ cảnh báo.
+      - name: Báo P làm mới tab Phân tích (Update Portfolio)
+        if: github.event.inputs.refresh_p == 'true' && (steps.merge.outputs.changed != '' || steps.link.outputs.changed != '')
+        env:
+          GH_TOKEN: ${{ secrets.P_DISPATCH_TOKEN }}
+          P_REPO: ${{ vars.P_REPO || 'nhavan110/P' }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning title=Chưa cấu hình P_DISPATCH_TOKEN::Không báo được repo P làm mới tab Phân tích."; exit 0
+          fi
+          gh workflow run update.yml --repo "$P_REPO"
+          echo "Đã kích hoạt Update Portfolio ($P_REPO)"
